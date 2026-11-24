@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+<title id="title">CIFAR-10基线的形状变化与分类头</title>
+<desc id="desc">每张RGB图片3乘32乘32，经过卷积及ReLU成为6乘30乘30，池化成为6乘15乘15，第二次卷积成为16乘13乘13，池化成为16乘6乘6，展平576再经过120、84、10的线性层。批次轴N始终保留。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#46627a"/></marker></defs>
+<rect width="1000" height="480" rx="16" fill="#f5f8fc"/>
+<g font-family="sans-serif" fill="#183449" text-anchor="middle">
+<text x="500" y="40" font-size="24" font-weight="bold">从局部响应到十类分数</text>
+<text x="500" y="74" font-size="17">下方形状按每张图片表示；实际张量始终保留批次轴 N。</text>
+<g stroke="#46627a" fill="#e0effc"><rect x="25" y="120" width="155" height="90" rx="8"/><rect x="220" y="120" width="155" height="90" rx="8"/><rect x="415" y="120" width="155" height="90" rx="8"/><rect x="610" y="120" width="155" height="90" rx="8"/><rect x="805" y="120" width="170" height="90" rx="8"/></g>
+<g font-size="18"><text x="102" y="153">RGB 输入</text><text x="102" y="186">3 × 32 × 32</text><text x="297" y="153">卷积 + ReLU</text><text x="297" y="186">6 × 30 × 30</text><text x="492" y="153">最大池化</text><text x="492" y="186">6 × 15 × 15</text><text x="687" y="153">卷积 + ReLU</text><text x="687" y="186">16 × 13 × 13</text><text x="890" y="153">最大池化</text><text x="890" y="186">16 × 6 × 6</text></g>
+<g fill="none" stroke="#46627a" stroke-width="2">
+<path d="M180 165H215"/><path d="M375 165H410"/><path d="M570 165H605"/><path d="M765 165H800"/><path d="M890 210V276H150V310"/>
+</g>
+<text x="500" y="249" font-size="17">卷积：3 × 3、步长1、无补边；池化：2 × 2、步长2。</text>
+<g stroke="#46627a" fill="#e0f3e8"><rect x="70" y="315" width="160" height="75" rx="8"/><rect x="320" y="315" width="160" height="75" rx="8"/><rect x="570" y="315" width="160" height="75" rx="8"/><rect x="820" y="315" width="150" height="75" rx="8"/></g>
+<g font-size="19"><text x="150" y="346">展平</text><text x="150" y="376">576</text><text x="400" y="346">线性 + ReLU</text><text x="400" y="376">120</text><text x="650" y="346">线性 + ReLU</text><text x="650" y="376">84</text><text x="895" y="346">线性层</text><text x="895" y="376">10</text></g>
+<g stroke="#46627a" stroke-width="2">
+<path d="M230 353H313"/><path d="M480 353H563"/><path d="M730 353H813"/>
+</g>
+<text x="500" y="431" font-size="18">输出 [N,10] Logits → 训练时交叉熵比较标签 [N]；预测时 argmax 选类别。</text>
+<text x="500" y="461" font-size="16">形状连通不代表分类正确；参数是否有用，要由独立验证与测试证明。</text>
+</g>
+<polygon points="215,165 205,170 205,160" fill="#46627a"/>
+<polygon points="410,165 400,170 400,160" fill="#46627a"/>
+<polygon points="605,165 595,170 595,160" fill="#46627a"/>
+<polygon points="800,165 790,170 790,160" fill="#46627a"/>
+<polygon points="150,310 145,300 155,300" fill="#46627a"/>
+<polygon points="313,353 303,358 303,348" fill="#46627a"/>
+<polygon points="563,353 553,358 553,348" fill="#46627a"/>
+<polygon points="813,353 803,358 803,348" fill="#46627a"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">同一个卷积核读取不同窗口</title>
+<desc id="desc">三乘三输入数字1至9。左上二乘二窗口乘以全1卷积核求和得到12，右移一格得到16。输出为12、16、24、28，四个位置共用四个权重。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#46627a"/></marker></defs>
+<rect width="1000" height="420" rx="16" fill="#f5f8fc"/>
+<g font-family="sans-serif" fill="#183449" text-anchor="middle">
+<text x="500" y="38" font-size="24" font-weight="bold">窗口变了，权重不变</text>
+<text x="150" y="83" font-size="18">输入：3 × 3</text>
+<text x="455" y="83" font-size="18">共享核：2 × 2</text>
+<text x="785" y="83" font-size="18">输出：2 × 2</text>
+<rect x="60" y="105" width="180" height="180" fill="white" stroke="#46627a"/>
+<rect x="60" y="105" width="120" height="120" fill="#d5ebff"/>
+<path d="M120 105V285M180 105V285M60 165H240M60 225H240" stroke="#46627a" fill="none"/>
+<rect x="60" y="105" width="120" height="120" stroke="#1874b7" stroke-width="3" fill="none"/>
+<g font-size="25"><text x="90" y="144">1</text><text x="150" y="144">2</text><text x="210" y="144">3</text><text x="90" y="204">4</text><text x="150" y="204">5</text><text x="210" y="204">6</text><text x="90" y="264">7</text><text x="150" y="264">8</text><text x="210" y="264">9</text></g>
+<rect x="395" y="135" width="120" height="120" fill="#e0f3e8" stroke="#46627a"/>
+<path d="M455 135V255M395 195H515" stroke="#46627a"/>
+<g font-size="25"><text x="425" y="174">1</text><text x="485" y="174">1</text><text x="425" y="234">1</text><text x="485" y="234">1</text></g>
+<rect x="725" y="135" width="120" height="120" fill="white" stroke="#46627a"/>
+<rect x="725" y="135" width="60" height="60" fill="#d5ebff"/>
+<path d="M785 135V255M725 195H845" stroke="#46627a"/>
+<g font-size="25"><text x="755" y="174">12</text><text x="815" y="174">16</text><text x="755" y="234">24</text><text x="815" y="234">28</text></g>
+<path d="M255 195H375" stroke="#46627a" stroke-width="2"/>
+<path d="M535 195H705" stroke="#46627a" stroke-width="2"/>
+<text x="315" y="176" font-size="16">对应相乘</text><text x="620" y="176" font-size="16">再求和</text>
+<text x="500" y="329" font-size="20">左上窗口：1 × 1 + 2 × 1 + 4 × 1 + 5 × 1 = 12</text>
+<text x="500" y="363" font-size="18">右移后读取 2、3、5、6，仍使用同一个核，得到 16。</text>
+<text x="500" y="395" font-size="16">教学设置：单通道、步长1、无补边、无偏置；这是局部和，不是已学会的边缘检测器。</text>
+</g>
+<polygon points="375,195 365,200 365,190" fill="#46627a"/>
+<polygon points="705,195 695,200 695,190" fill="#46627a"/>
+</svg>

@@ -1,0 +1,100 @@
+# macOS Finder metadata is regenerated automatically and creates noisy commits.
+.DS_Store
+**/.DS_Store
+
+# Obsidian workspace state records open tabs and local UI layout, not note content.
+/.obsidian/
+.trash/
+
+# Processing contains Inbox originals, review metadata, source paths, recovery
+# snapshots, and possibly private course information. Keep the workflow local.
+/Processing/
+
+# Inbox and Processed attachments belong to the private workflow. Only attachment
+# copies referenced by published knowledge notes under Attachments/Notes are public.
+/Attachments/Processing/
+
+# Learning-tree rebuild: approved public knowledge is versionable; work-in-progress stays local.
+/学习树Notes/_Review/
+/学习树Notes/_工作区/
+/学习树Notes/_重构管理/
+/Attachments/学习树Notes/_Review/
+/Attachments/学习树Notes/_工作区/
+/Attachments/学习树Notes/_重构管理/
+/学习树Notes/**/课程与作业资料（Course Materials）/
+/Attachments/学习树Notes/**/课程与作业资料（Course Materials）/
+
+# Raw HTML imports and their attachments are source material retained only in
+# the local Vault after their knowledge has been absorbed into Notes.
+/HTML import/
+/Attachments/HTML import/
+
+# Course guides, assignment requirements, contact details, cloud-drive links,
+# access codes, and review-only material are local archives nested under each
+# topic overview, not public notes.
+/Notes/**/00-概览（Overview）/课程与作业资料（Course Materials）/
+/Attachments/Notes/**/00-概览（Overview）/课程与作业资料（Course Materials）/
+
+# Python environments and caches should be rebuilt from dependency files.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Temporary editor and operating-system files.
+*.tmp
+*.swp
+*~
+
+# Unified vault organization: private management and learning resources.
+/_管理/
+/Attachments/_管理/
+/学习树Notes/_新版改写工作区/
+/Attachments/学习树Notes/_新版改写工作区/
+/Work/01-学习资源（Learning Resources）/
+/Attachments/Work/01-学习资源（Learning Resources）/
+
+# Private career claims and evidence stay local.
+/Work/02-求职与面试（Career and Interviews）/私人素材（Private Materials）/
+/Attachments/Work/02-求职与面试（Career and Interviews）/私人素材（Private Materials）/
+
+# 原课程练习保留本地；公开许可与私人信息另行核对
+/Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/
+/Attachments/Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/
+
+# 历史课程题库继续本地保存
+/Work/02-求职与面试（Career and Interviews）/课程题库（Course Question Banks）/
+/Attachments/Work/02-求职与面试（Career and Interviews）/课程题库（Course Question Banks）/
+
+# Retained private course handout referenced by interview notes
+/Attachments/Work/02-求职与面试（Career and Interviews）/01-求职知识需求（Job Knowledge Requirements）/11-Optional 扩展技能（Optional Advanced Skills）/11-Optional 扩展技能（Optional Advanced Skills）-20261023193827355.pdf
+
+# Local learning map source, build dependencies and management evidence.
+/Work/00-导航（Overview）/学习地图（Learning Map）/
+
+# Legacy enterprise source evidence and recovery records remain private.
+/企业 AI 应用工程（Enterprise AI Application Engineering）/_工作区/
+/Attachments/企业 AI 应用工程（Enterprise AI Application Engineering）/_工作区/
+
+# Local learning map: private source, notes and management
+/Notes/00-学习导航/学习地图/
+
+# Temporary private materials awaiting user decisions
+/临时资料待确认/
+/Attachments/临时资料待确认/
+
+
+# 私有课程案例及原图（资源收尾）
+/Work/02-求职与面试（Career and Interviews）/04-面试须知与求职策略（Interview Preparation and Job Search Strategy）/课程案例辨析（Course Case Studies）/
+/Attachments/Work/02-求职与面试（Career and Interviews）/04-面试须知与求职策略（Interview Preparation and Job Search Strategy）/课程案例辨析（Course Case Studies）/
+
+# 2026-11-23: Work and dedicated attachments remain local.
+/Work/
+/Attachments/Work/
+
+# Local instructions are private; existing tracking is removed only during the authorized history switch.
+/AGENTS.md
+
+# Unreferenced HTML download mislabeled as SVG; retain locally, exclude from publication.
+/Attachments/Notes/数据科学（Data Science）/01-编程基础（Programming）/01-Python 编程（Python）/03-数据结构与算法（Data Structures and Algorithms）/13-算法图示索引（Algorithm Diagram Index）/13-算法图示索引（Algorithm Diagram Index）-stability_playing_cards.svg

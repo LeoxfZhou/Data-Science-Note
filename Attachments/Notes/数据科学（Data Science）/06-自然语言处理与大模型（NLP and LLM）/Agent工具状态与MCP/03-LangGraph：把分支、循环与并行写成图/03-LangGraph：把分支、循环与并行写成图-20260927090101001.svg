@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="670" viewBox="0 0 820 670">
+<rect width="820" height="670" fill="#fafcff"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34577c"/></marker></defs>
+<g font-family="sans-serif" text-anchor="middle" fill="#203850">
+<text x="410" y="35" font-size="24">从外部输入到图内状态，再到输出</text>
+<g stroke="#34577c" stroke-width="2" fill="#e9f1ff">
+<rect x="145" y="60" width="530" height="64" rx="10"/>
+<rect x="145" y="161" width="530" height="64" rx="10"/>
+<rect x="145" y="262" width="530" height="80" rx="10"/>
+<rect x="145" y="379" width="530" height="64" rx="10"/>
+<rect x="145" y="480" width="530" height="64" rx="10"/>
+<g><path d="M410 124 V154"/><path d="M410 225 V255"/><path d="M410 342 V372"/><path d="M410 443 V473"/></g><polygon points="405,146 415,146 410,154" fill="#34577c" stroke="none"/><polygon points="405,247 415,247 410,255" fill="#34577c" stroke="none"/><polygon points="405,364 415,364 410,372" fill="#34577c" stroke="none"/><polygon points="405,465 415,465 410,473" fill="#34577c" stroke="none"/></g>
+<g font-size="19"><text x="410" y="87">外部输入：question 等字段</text><text x="410" y="111">应用显式校验类型、业务条件与访问权限</text>
+<text x="410" y="188">输入模式选择进入状态的字段</text><text x="410" y="212">TypedDict 本身不是运行时验证器</text>
+<text x="410" y="290">START → 节点读取 State → 返回局部更新</text><text x="410" y="320">运行时按字段规则合并，再决定下一步</text>
+<text x="410" y="406">END：本次图执行结束</text><text x="410" y="430">不代表外部业务已自动获得成功保证</text>
+<text x="410" y="507">输出模式选择 invoke 返回的字段</text><text x="410" y="531">流式事件、日志和检查点另外控制暴露范围</text></g>
+<text x="410" y="590" font-size="18">字段选择 ≠ 类型验证 ≠ 身份授权</text>
+<text x="410" y="625" font-size="16">节点可以包含普通函数、模型调用或工具；图管理执行与状态。</text>
+</g></svg>
+

@@ -1,0 +1,7 @@
+path: /ABSOLUTE/PATH/TO/DATASET
+train: images/train
+val: images/val
+names:
+  0: smoke
+  1: helmet
+

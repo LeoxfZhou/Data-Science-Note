@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">连续坐标怎样读取四个格点</title>
+<desc id="desc">采样点横向四分之一、纵向二分之一。四邻点值0、10、20、30，权重分别0.375、0.125、0.375、0.125，结果12.5。</desc>
+<rect width="960" height="460" fill="#f8fafc"/>
+<g font-family="PingFang SC, sans-serif" fill="#0f172a">
+<text x="36" y="42" font-size="25" font-weight="600">不取整：在两个格点之间读取特征</text>
+<text x="36" y="73" font-size="16" fill="#475569">一个通道、一个采样点的教学数值；不是分类概率。</text>
+<path d="M100 130H420V370H100Z" fill="#e0f2fe" stroke="#64748b" stroke-width="2"/>
+<path d="M180 130V370 M100 250H420" stroke="#0284c7" stroke-dasharray="6 5" stroke-width="2"/>
+<g fill="#334155"><circle cx="100" cy="130" r="6"/><circle cx="420" cy="130" r="6"/><circle cx="100" cy="370" r="6"/><circle cx="420" cy="370" r="6"/></g>
+<circle cx="180" cy="250" r="9" fill="#ea580c"/>
+<text x="73" y="112" font-size="19">0</text><text x="411" y="112" font-size="19">10</text>
+<text x="72" y="402" font-size="19">20</text><text x="411" y="402" font-size="19">30</text>
+<text x="194" y="242" font-size="18" fill="#c2410c">采样点 (0.25, 0.5)</text>
+<text x="126" y="155" font-size="15">a=0.25</text><text x="109" y="202" font-size="15">b=0.5</text>
+<text x="510" y="132" font-size="21" font-weight="600">先左右，再上下</text>
+<text x="510" y="180" font-size="19">上边：0 × 0.75 + 10 × 0.25 = 2.5</text>
+<text x="510" y="223" font-size="19">下边：20 × 0.75 + 30 × 0.25 = 22.5</text>
+<path d="M510 246H910" stroke="#cbd5e1"/>
+<text x="510" y="284" font-size="19">中间：2.5 × 0.5 + 22.5 × 0.5</text>
+<text x="510" y="325" font-size="29" font-weight="600" fill="#c2410c">= 12.5</text>
+<text x="510" y="372" font-size="16" fill="#475569">RoIAlign 对每个采样点重复这个动作，</text>
+<text x="510" y="398" font-size="16" fill="#475569">再聚合为每个输出格；坐标错了仍会读错位置。</text>
+</g></svg>
