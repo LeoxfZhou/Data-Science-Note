@@ -77,6 +77,9 @@ Work整体及其专属附件仅在本地保留，不属于本仓库公开内容�
     - [01-Git、Linux、Docker 与 GPU 环境速查表（Git, Linux, Docker, and GPU Environments）](Notes/01-%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5/07-%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%83%A8%E7%BD%B2%EF%BC%88Engineering%20and%20Deployment%EF%BC%89/01-Git%E3%80%81Linux%E3%80%81Docker%20%E4%B8%8E%20GPU%20%E7%8E%AF%E5%A2%83%E9%80%9F%E6%9F%A5%E8%A1%A8%EF%BC%88Git%2C%20Linux%2C%20Docker%2C%20and%20GPU%20Environments%EF%BC%89.md)
     - [02-Python 项目结构、配置、日志与 pytest 速查表（Python Project Structure, Configuration, Logging, and pytest）](Notes/01-%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5/07-%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%83%A8%E7%BD%B2%EF%BC%88Engineering%20and%20Deployment%EF%BC%89/02-Python%20%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84%E3%80%81%E9%85%8D%E7%BD%AE%E3%80%81%E6%97%A5%E5%BF%97%E4%B8%8E%20pytest%20%E9%80%9F%E6%9F%A5%E8%A1%A8%EF%BC%88Python%20Project%20Structure%2C%20Configuration%2C%20Logging%2C%20and%20pytest%EF%BC%89.md)
     - [03-FastAPI、Flask、ONNX 与模型部署速查表（FastAPI, Flask, ONNX, and Model Deployment）](Notes/01-%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5/07-%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%83%A8%E7%BD%B2%EF%BC%88Engineering%20and%20Deployment%EF%BC%89/03-FastAPI%E3%80%81Flask%E3%80%81ONNX%20%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2%E9%80%9F%E6%9F%A5%E8%A1%A8%EF%BC%88FastAPI%2C%20Flask%2C%20ONNX%2C%20and%20Model%20Deployment%EF%BC%89.md)
+  - 08-提示词（Prompts）
+    - [项目启动](Notes/01-%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5/08-%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%88Prompts%EF%BC%89/%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8.md)
+    - [封神榜](Notes/01-%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5/08-%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%88Prompts%EF%BC%89/%E5%B0%81%E7%A5%9E%E6%A6%9C.md)
 - 数据科学（Data Science）
   - 00-概览（Overview）
     - 01-术语与技术生态图谱（Terminology and Technology Landscape）
