@@ -95,6 +95,7 @@ __pycache__/
 
 # Local instructions are private; existing tracking is removed only during the authorized history switch.
 /AGENTS.md
+/GEMINI.md
 
 # Unreferenced HTML download mislabeled as SVG; retain locally, exclude from publication.
 /Attachments/Notes/数据科学（Data Science）/01-编程基础（Programming）/01-Python 编程（Python）/03-数据结构与算法（Data Structures and Algorithms）/13-算法图示索引（Algorithm Diagram Index）/13-算法图示索引（Algorithm Diagram Index）-stability_playing_cards.svg
