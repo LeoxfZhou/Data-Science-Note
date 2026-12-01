@@ -181,7 +181,7 @@ for t in [.5,.8]:
 - 汇总全部预定运行，区分逐次结果、均值、标准差和置信区间；失败保留原因，不填零、不静默丢弃。
 - 每次运行绑定代码、配置、数据、权重、环境与日志；先查指标和数据口径，再查训练设置及实现差异。
 
-详细过程及确定输出例子：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照#6.1 先把论文结论变成一个可检查的问题（From Claims to Experiments）|论文阅读、对照实验与失败证据]]。
+详细过程及确定输出例子：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照#6.1 先把论文结论变成一个可检查的问题（From Claims to Experiments）|论文阅读、对照实验与失败证据]]。
 
 ## 切分与拟合状态检查（Split and Fit State）
 
@@ -204,9 +204,9 @@ for t in [.5,.8]:
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记|00-机器学习任务与可信实验知识笔记]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记|00-机器学习任务与可信实验知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
 ## 官方参考（Official References）
 - [scikit-learn 用户指南](https://scikit-learn.org/stable/user_guide)

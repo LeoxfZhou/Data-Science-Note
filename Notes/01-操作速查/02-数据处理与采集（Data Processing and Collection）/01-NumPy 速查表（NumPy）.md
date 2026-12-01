@@ -18,7 +18,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`numpy`，惯例别名为 `np`。
 - **安装命令（Installation）**：`python -m pip install -U numpy`。
 - **用途（Purpose）**：多维数组、向量化运算、线性代数、随机采样与数值 I/O。
-- **概念与学习**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy知识笔记]]；[[Notes/数据科学（Data Science）/01-编程基础（Programming）/NumPy数组与数值计算/01-一张传感器表怎样变成数组：形状、类型与内存布局|从传感器表开始学习]]。
+- **概念与学习**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy知识笔记]]；[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/NumPy数组与数值计算/01-一张传感器表怎样变成数组：形状、类型与内存布局|从传感器表开始学习]]。
 > [!important] 版本边界（Version Boundary）
 > 本页只整理公开、稳定或长期常用的接口。版本敏感行为以 `version_scope` 和文末官方文档为准；升级后核对受影响的接口与行为，按实际用途决定最小验证范围；本页短输出为预期模式，不代表本机重新运行。
 ## 创建、类型与形状（Creation, Dtype, and Shape）
@@ -204,15 +204,15 @@ print(waits.shape) # 期望输出: (4,)
 
 手写中心差分 `(f(x+eps)-f(x-eps))/(2*eps)` 前固定随机状态和输入。它是函数值的数值近似，不是自动微分；不可导点也可能给出看似稳定的数字。比较解析梯度时核对目标是否取sum/mean、参数轴和分支贡献，并结合绝对/相对容差；不要机械把eps越调越小。
 
-概念及推导入口：[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|线性代数]]；[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|微积分与梯度]]；[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|概率与随机变量]]。
+概念及推导入口：[[Notes/数学（Mathematics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|线性代数]]；[[Notes/数学（Mathematics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|微积分与梯度]]；[[Notes/数学（Mathematics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|概率与随机变量]]。
 
 ### 标准差、标准误与优化检查
 
 `sample.std(ddof=1)`先用N−1分母计算方差再开根；标准误不是这个值本身。独立同分布且方差有限的均值估计中，用`s / np.sqrt(n)`估计标准误，n须与有效样本一致。缺失、重复用户、聚类和时间相关不能直接拿总行数套用。
 
-例如[10,12,9,11,13]的样本方差2.5、标准差约1.5811、均值标准误约0.7071。`ddof=1`不是给任意统计量自动生成置信区间，临界值还要匹配模型、自由度和方向。完整条件见 [[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/统计估计与假设检验/00-统计估计、置信区间与假设检验知识笔记|00-统计估计、置信区间与假设检验知识笔记]]。
+例如[10,12,9,11,13]的样本方差2.5、标准差约1.5811、均值标准误约0.7071。`ddof=1`不是给任意统计量自动生成置信区间，临界值还要匹配模型、自由度和方向。完整条件见 [[Notes/数学（Mathematics）/统计估计与假设检验/00-统计估计、置信区间与假设检验知识笔记|00-统计估计、置信区间与假设检验知识笔记]]。
 
-手写更新先固定完整目标及sum/mean、正则系数，再算梯度；若目标为λ‖w‖²，梯度项是2λw，写成λ‖w‖²/2才是λw。核对更新前后目标与状态，不只检查代码能执行；约束边界最优也可能有非零普通梯度。详见 [[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/数值优化与目标函数/00-数值优化与机器学习目标函数知识笔记|00-数值优化与机器学习目标函数知识笔记]]。
+手写更新先固定完整目标及sum/mean、正则系数，再算梯度；若目标为λ‖w‖²，梯度项是2λw，写成λ‖w‖²/2才是λw。核对更新前后目标与状态，不只检查代码能执行；约束边界最优也可能有非零普通梯度。详见 [[Notes/数学（Mathematics）/数值优化与目标函数/00-数值优化与机器学习目标函数知识笔记|00-数值优化与机器学习目标函数知识笔记]]。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -225,9 +225,9 @@ print(waits.shape) # 期望输出: (4,)
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy知识笔记]]：概念、机制、条件与边界。
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/NumPy数组与数值计算/01-一张传感器表怎样变成数组：形状、类型与内存布局|从传感器表开始学习]]：逐步教学；后续讲义沿广播、数值运算、排序求解、实验重放展开。
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|用NumPy验证神经网络学习]]：独立的神经网络实践。
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy知识笔记]]：概念、机制、条件与边界。
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/NumPy数组与数值计算/01-一张传感器表怎样变成数组：形状、类型与内存布局|从传感器表开始学习]]：逐步教学；后续讲义沿广播、数值运算、排序求解、实验重放展开。
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|用NumPy验证神经网络学习]]：独立的神经网络实践。
 ## 官方参考（Official References）
 - [NumPy 参考手册](https://numpy.org/doc/stable/reference/routines.html)
 

@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`tensorflow`，惯例别名为 `tf`。
 - **安装命令（Installation）**：`python -m pip install -U tensorflow`；GPU 支持方式随平台变化，安装前核对 TensorFlow 官方平台矩阵。
 - **用途（Purpose）**：张量运算、自动微分、数据流水线、模型训练和部署。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|文本向量表示与 Word2Vec]] 中的 TensorFlow/Keras 对照。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|文本向量表示与 Word2Vec]] 中的 TensorFlow/Keras 对照。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -45,7 +45,7 @@ print(tape.gradient(y, x).numpy())  # 输出: 6.0
 - **导入模块（Import Module）**：`keras` 或 `tensorflow.keras`，同一项目避免混用来源不一致的对象。
 - **安装命令（Installation）**：`python -m pip install -U keras`，或直接安装匹配的 `tensorflow`。
 - **用途（Purpose）**：声明层、模型、损失、指标、优化器与高层训练循环。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/02-从固定摘要到按需读取的序列生成|Seq2Seq 与注意力机制]] 中的 Keras 实现对照。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/02-从固定摘要到按需读取的序列生成|Seq2Seq 与注意力机制]] 中的 Keras 实现对照。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -165,16 +165,16 @@ print(loss.ndim, all(p.grad is not None for p in m.parameters()))
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播|01-人工神经网络与前向传播（Artificial Neural Networks and Forward Propagation）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择#4. 先问标签是什么意思，再选损失|03-神经网络损失函数与输出契约（Neural Network Loss Functions and Output Contracts）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播#5. 怎样知道该改谁：沿计算过程传回梯度|04-反向传播与链式法则（Backpropagation and the Chain Rule）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择|02-神经网络激活函数（Neural Network Activation Functions）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/04-参数初始化与梯度流|02-神经网络参数初始化与梯度流（Neural Network Initialization and Gradient Flow）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/01-从循环状态到门控记忆与字符生成|01-循环神经网络、词嵌入与文本生成（RNN, Word Embedding, and Text Generation）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|基于 NumPy 的三层 BP 神经网络]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播|01-人工神经网络与前向传播（Artificial Neural Networks and Forward Propagation）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择#4. 先问标签是什么意思，再选损失|03-神经网络损失函数与输出契约（Neural Network Loss Functions and Output Contracts）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播#5. 怎样知道该改谁：沿计算过程传回梯度|04-反向传播与链式法则（Backpropagation and the Chain Rule）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择|02-神经网络激活函数（Neural Network Activation Functions）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/04-参数初始化与梯度流|02-神经网络参数初始化与梯度流（Neural Network Initialization and Gradient Flow）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/01-从循环状态到门控记忆与字符生成|01-循环神经网络、词嵌入与文本生成（RNN, Word Embedding, and Text Generation）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|基于 NumPy 的三层 BP 神经网络]]
 ## 官方参考（Official References）
 - [TensorFlow 安装文档](https://www.tensorflow.org/install)
 - [Keras 文档](https://keras.io/)

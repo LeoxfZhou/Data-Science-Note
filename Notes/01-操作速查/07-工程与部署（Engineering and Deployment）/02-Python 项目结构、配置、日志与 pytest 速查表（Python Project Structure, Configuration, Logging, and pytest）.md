@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`pytest`；常用入口为 `python -m pytest`。
 - **安装命令（Installation）**：`python -m pip install -U pytest`。
 - **用途（Purpose）**：测试发现、断言、参数化、fixture、临时目录与异常验证。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]] 中的测试环境约定。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]] 中的测试环境约定。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -45,7 +45,7 @@ def test_square(value: int, expected: int) -> None:
 - **导入模块（Import Module）**：`dotenv`。
 - **安装命令（Installation）**：`python -m pip install -U python-dotenv`。
 - **用途（Purpose）**：开发环境从 `.env` 加载环境变量；生产环境优先使用平台密钥管理。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -65,7 +65,7 @@ print(values["MODE"])  # 输出: dev
 - **导入模块（Import Module）**：`tqdm`。
 - **安装命令（Installation）**：`python -m pip install -U tqdm`。
 - **用途（Purpose）**：为可迭代对象、手动循环和 Pandas 操作增加低开销进度显示。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -85,7 +85,7 @@ print(values)  # 输出: [0, 2, 4]
 - **导入模块（Import Module）**：`wheel`；通常由构建前端间接调用。
 - **安装命令（Installation）**：`python -m pip install -U wheel`。
 - **用途（Purpose）**：支持构建和安装 `.whl` 二进制分发格式；不能把其他平台或 Python ABI 的 wheel 强行装入当前环境。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]。
 
 ```python
 import wheel
@@ -201,7 +201,7 @@ except ValueError as exc: print(str(exc))
 
 只替换外部服务，保留输入校验和异常转换；至少检查正常响应、约定超时、非法输入不调用外部服务、畸形响应。使用 `patch` 时替换被测模块实际查找的名称；修改依赖覆盖应在 `finally` 恢复先前状态，不能只在成功时清理。Mock 通过不代表真实鉴权、网络或 SDK 联调通过。
 
-详细示例：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/03-怎样证明改动没有破坏行为：测试替身与失败合同#4. 用Mock主动触发失败，而不是等待真实服务碰巧超时|Mock 的输入、输出、原因链与调用断言]]。
+详细示例：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/03-怎样证明改动没有破坏行为：测试替身与失败合同#4. 用Mock主动触发失败，而不是等待真实服务碰巧超时|Mock 的输入、输出、原因链与调用断言]]。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，确认数据、损失和指标链路正确。
@@ -219,8 +219,8 @@ except ValueError as exc: print(str(exc))
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
 
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/02-从脚本到可接手项目：分层、配置与运行合同#6. 从职责走到目录与启动，而不是把目录当作实现|项目安装、模块入口与数据路径]]：先安装 src 布局项目，再运行测试或启动入口；导入成功不代表相对模型路径正确。
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/02-从脚本到可接手项目：分层、配置与运行合同#7. README交付的是可验证路线，排错寻找第一处失败|README 的运行合同]]：交代环境、配置、制品、测试、启动和最小业务验收，不只给目录树。
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/02-从脚本到可接手项目：分层、配置与运行合同#6. 从职责走到目录与启动，而不是把目录当作实现|项目安装、模块入口与数据路径]]：先安装 src 布局项目，再运行测试或启动入口；导入成功不代表相对模型路径正确。
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/02-从脚本到可接手项目：分层、配置与运行合同#7. README交付的是可验证路线，排错寻找第一处失败|README 的运行合同]]：交代环境、配置、制品、测试、启动和最小业务验收，不只给目录树。
 
 > [!note] 本次增量验证边界
 > 2026-10-11 核对项目安装与测试节点命令；只做静态检查，未安装项目或运行服务。`test` 必须是项目已声明的可选组，不能机械把任意项目的 `dev` 改名为 `test`。

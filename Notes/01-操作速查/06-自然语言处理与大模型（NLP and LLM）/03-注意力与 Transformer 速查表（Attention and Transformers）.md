@@ -123,7 +123,7 @@ cache_bytes = 2 * 1 * 4096 * 32 * 2 * 128 * 2
 print(cache_bytes / 1024**3)  # 输出：0.125（GiB）
 ```
 
-机制与数值验证：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/01-长对话怎样继续读：位置表示与KV缓存|现代注意力、KV 压缩与长上下文（Modern Attention, KV Compression, and Long Context）]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/03-参数很多却不全算：混合专家与路由|混合专家模型与稀疏路由（Mixture of Experts and Sparse Routing）]]。
+机制与数值验证：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/01-长对话怎样继续读：位置表示与KV缓存|现代注意力、KV 压缩与长上下文（Modern Attention, KV Compression, and Long Context）]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/03-参数很多却不全算：混合专家与路由|混合专家模型与稀疏路由（Mixture of Experts and Sparse Routing）]]。
 
 
 ## 高频工作模式（Common Workflows）
@@ -141,19 +141,19 @@ print(cache_bytes / 1024**3)  # 输出：0.125（GiB）
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/00-序列状态与Transformer知识笔记|序列状态与Transformer知识笔记]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|07-SENet 通道注意力与特征重标定（SENet Channel Attention and Feature Recalibration）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/02-从固定摘要到按需读取的序列生成|Seq2Seq 与注意力机制]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|Transformer 架构与注意力]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/03-把预训练能力迁移到任务：冻结、微调与选型|04-NLP 迁移学习（NLP Transfer Learning）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/01-从固定词向量到上下文表示：ELMo与BERT|05-BERT 原理与模型族（BERT Principles and Family）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/01-从固定词向量到上下文表示：ELMo与BERT|06-ELMo 上下文词表示（ELMo Contextual Embeddings）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/02-从下一词预测到上下文学习：GPT与空白填充|07-GPT 模型演进（GPT Model Evolution）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/03-把预训练能力迁移到任务：冻结、微调与选型|08-BERT、GPT 与 ELMo 对比（BERT, GPT, and ELMo Comparison）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/00-序列状态与Transformer知识笔记|序列状态与Transformer知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|07-SENet 通道注意力与特征重标定（SENet Channel Attention and Feature Recalibration）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/02-从固定摘要到按需读取的序列生成|Seq2Seq 与注意力机制]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|Transformer 架构与注意力]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/03-把预训练能力迁移到任务：冻结、微调与选型|04-NLP 迁移学习（NLP Transfer Learning）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/01-从固定词向量到上下文表示：ELMo与BERT|05-BERT 原理与模型族（BERT Principles and Family）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/01-从固定词向量到上下文表示：ELMo与BERT|06-ELMo 上下文词表示（ELMo Contextual Embeddings）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/02-从下一词预测到上下文学习：GPT与空白填充|07-GPT 模型演进（GPT Model Evolution）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/预训练表示与任务迁移/03-把预训练能力迁移到任务：冻结、微调与选型|08-BERT、GPT 与 ELMo 对比（BERT, GPT, and ELMo Comparison）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/03-注意力 Seq2Seq 机器翻译（Attention Seq2Seq Translation）|03-注意力 Seq2Seq 机器翻译（Attention Seq2Seq Translation）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/04-Transformer 机器翻译（Transformer Machine Translation）|04-Transformer 机器翻译（Transformer Machine Translation）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/05-Transformer 语言模型（Transformer Language Model）|05-Transformer 语言模型（Transformer Language Model）]]

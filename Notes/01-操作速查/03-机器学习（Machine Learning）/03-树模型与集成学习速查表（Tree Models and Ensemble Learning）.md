@@ -147,7 +147,7 @@ print(r.importances_mean.shape)
 - 直方图提升的缺失/类别支持有输入契约，原生类别需要相应dtype和基数限制；早停的验证划分须符合时间/实体任务。
 - 不纯度重要性不证明因果，排列重要性也受相关特征替代影响。保存模型时同时保存编码、列顺序和版本，只加载可信来源。
 
-详细机制：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|00-决策树与集成学习知识笔记]]。
+详细机制：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|00-决策树与集成学习知识笔记]]。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -160,9 +160,9 @@ print(r.importances_mean.shape)
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
 ## 官方参考（Official References）
 - [scikit-learn 用户指南](https://scikit-learn.org/stable/user_guide)

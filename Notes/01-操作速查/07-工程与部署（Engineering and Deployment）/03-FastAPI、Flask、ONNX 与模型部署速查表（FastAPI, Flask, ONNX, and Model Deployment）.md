@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`fastapi`、`uvicorn`、`pydantic`；`python-multipart` 由 Starlette/FastAPI 间接使用，一般不直接导入。
 - **安装命令（Installation）**：`python -m pip install -U fastapi 'uvicorn[standard]' pydantic python-multipart`。
 - **用途（Purpose）**：FastAPI 提供 ASGI 路由与 OpenAPI，Uvicorn 运行 ASGI 应用，Pydantic 验证输入输出模型。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约]]、[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -63,7 +63,7 @@ print(isinstance(multipart.__version__, str))  # 输出: True
 - **导入模块（Import Module）**：`flask`。
 - **安装命令（Installation）**：`python -m pip install -U Flask`。
 - **用途（Purpose）**：轻量 WSGI Web 应用、路由、请求与响应处理。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -90,7 +90,7 @@ with app.test_client() as client:
 - **导入模块（Import Module）**：`onnx`、`onnxruntime`（惯例别名 `ort`）。
 - **安装命令（Installation）**：`python -m pip install -U onnx onnxruntime`；GPU 版本按官方兼容矩阵安装。
 - **用途（Purpose）**：ONNX 定义和校验模型图，ONNX Runtime 负责跨平台推理。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -114,7 +114,7 @@ print(isinstance(ort.get_available_providers(), list))  # 输出: True
 - **导入模块（Import Module）**：`coremltools`，惯例别名为 `ct`。
 - **安装命令（Installation）**：`python -m pip install -U coremltools`；受支持的 Python、macOS 与模型前端版本必须按官方矩阵核对。
 - **用途（Purpose）**：把 PyTorch/TensorFlow 模型转换为 Apple Core ML 格式并检查模型规格。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -134,7 +134,7 @@ print(isinstance(ct.__version__, str))  # 输出: True
 - **导入模块（Import Module）**：`texttable`。
 - **安装命令（Installation）**：`python -m pip install -U texttable`。
 - **用途（Purpose）**：在终端输出纯文本表格，某些模型导出/检查脚本将其作为辅助依赖。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]。
 
 ```python
 from texttable import Texttable
@@ -195,18 +195,30 @@ except ValidationError as exc:
 # Pydantic v2 示例；严格模式的不同输入类型规则不能泛化为“从不转换”。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/01-FastAPI：从请求到可信的数据契约#数字字符串能不能算数字：转换和严格模式|宽松转换与严格验证]]。
+详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/01-FastAPI：从请求到可信的数据契约#数字字符串能不能算数字：转换和严格模式|宽松转换与严格验证]]。
 
 ## 密码与流式响应入口（Passwords and Streaming）
 
-- 密码验证保存带算法参数和盐的完整哈希，不保存可还原的明文。`pwdlib` 提供哈希、验证与升级接口；升级保存还要防止覆盖并发密码重置。详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/02-身份与资源：依赖注入、授权和生命周期#4. 密码不是拿来解密的：保存验证材料|密码验证与升级]]。
-- SSE 是服务端持续推送文本事件的格式。应用先把事件编码为 `event`、`data` 和结束空行，再交给流式响应发送；HTTP 200 不等于生成完成。详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/03-流式响应：从增量文字到可靠结束#4. 把事件交给FastAPI，再让浏览器接收|SSE 编码、接收与终止]]。
+- 密码验证保存带算法参数和盐的完整哈希，不保存可还原的明文。`pwdlib` 提供哈希、验证与升级接口；升级保存还要防止覆盖并发密码重置。详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/02-身份与资源：依赖注入、授权和生命周期#4. 密码不是拿来解密的：保存验证材料|密码验证与升级]]。
+- SSE 是服务端持续推送文本事件的格式。应用先把事件编码为 `event`、`data` 和结束空行，再交给流式响应发送；HTTP 200 不等于生成完成。详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/03-流式响应：从增量文字到可靠结束#4. 把事件交给FastAPI，再让浏览器接收|SSE 编码、接收与终止]]。
 
 > [!question] 理解检查
 > SSE 连接断开且没有收到应用约定的完成事件，可以把已收到的半段文字标记为成功吗？
 
 > [!answer]- 参考答案
 > 不可以。连接结束只说明传输停止，应按协议判定未完成或失败；是否重连和重放还需单独设计，不能把 EOF 当作成功。
+
+## Cookie写入与浏览器请求边界
+
+|遇到的问题|先核对|不能当作修复|
+|---|---|---|
+|跨源请求没有Cookie|Fetch credentials、Cookie作用域/SameSite、浏览器政策|仅增加CORS响应头|
+|已有Cookie却仍401|会话有效期、撤销、服务端验证|把来源改成通配|
+|写请求返回403|CSRF令牌/来源及资源授权分别检查|看到登录成功就跳过校验|
+|允许CSRF自定义头仍失败|预检和实际服务端令牌验证是两关|把预检成功当写入授权|
+|取消请求后结果未知|查询操作状态，按同一业务键恢复|认定后端已回滚再新建请求键|
+
+同步令牌须绑定当前会话、显式回传并在副作用前验证，不放URL/日志；SameSite、HttpOnly与POST各有职责，不能替代完整防护。详细过程及拒绝用例：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/02-身份与资源：依赖注入、授权和生命周期#7.2 浏览器自动带来身份，为什么还要检查写入意图|Cookie会话与CSRF]]。
 
 ## 异步任务、幂等与恢复（Async Jobs, Idempotency, and Recovery）
 长时间解析或推理可先返回 `202 + job_id`，由持久后台任务完成；202 只表示接受处理，不代表成功或人工审核通过。Python 的 `async` 本身不提供重启恢复。
@@ -244,9 +256,9 @@ submit(scope, key, payload_hash):
 
 项目中的完整数据流与失败推演：[[Work/04-项目（Projects）/Fire Project/01-项目表达与复盘（Project Presentation and Retrospective）#9. 异步任务、幂等和故障恢复|Fire Project 异步任务与恢复]]。
 
-通用发布边界：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#6.2 迟到 Worker 为什么不能复活已删除文档（Stale Worker Protection）|版本化发布与删除防复活]]。
+通用发布边界：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#6.2 迟到 Worker 为什么不能复活已删除文档（Stale Worker Protection）|版本化发布与删除防复活]]。
 
-故障实验：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#5. 把“还欠一次发送”与任务一起保存|Outbox]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#6. 旧Worker醒来，为什么不能覆盖新结果|状态转换与执行代次]]；验收设计：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/02-身份与资源：依赖注入、授权和生命周期#8. 用测试证明“拒绝发生在副作用之前”|集成测试矩阵]]。
+故障实验：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#5. 把“还欠一次发送”与任务一起保存|Outbox]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#6. 旧Worker醒来，为什么不能覆盖新结果|状态转换与执行代次]]；验收设计：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/02-身份与资源：依赖注入、授权和生命周期#8. 用测试证明“拒绝发生在副作用之前”|集成测试矩阵]]。
 
 ## Flask 与服务生命周期（Flask and Lifecycle）
 Flask 核心轻量，验证、schema 和依赖管理需自行组合。
@@ -332,7 +344,7 @@ result = ai_client.call(validated_request, remaining_budget)
 # 结果：经合同校验的响应，或明确错误；不能把超时偷偷改为空字符串。
 ```
 
-详细代码和确定输出：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/00-Java与Python服务协作知识笔记|Java/Spring 与 Python AI 协作]]。
+详细代码和确定输出：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/00-Java与Python服务协作知识笔记|Java/Spring 与 Python AI 协作]]。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，确认数据、损失和指标链路正确。
@@ -349,40 +361,40 @@ result = ai_client.call(validated_request, remaining_budget)
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|基于 NumPy 的三层 BP 神经网络]]
+- [[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约]]、[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|基于 NumPy 的三层 BP 神经网络]]
 - [[Work/04-项目（Projects）/智能车闸/02-Mock教学模板/01-智能闸杆架构与Mock项目模板|智能闸杆系统架构与项目模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
 ## 文本上传的检查顺序（Text Upload Checks）
 
 先限定输入字节，再按约定编码解码、按明确格式解析、校验记录字段，最后清洗去重并由响应模型输出。CSV 用解析器处理引号和字段内换行；坏编码不使用 `errors="ignore"` 隐藏。路由读取上限不等于入口请求体上限，Multipart 暂存、上传时间和并发还需部署层控制。
 
-实操：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/01-FastAPI：从请求到可信的数据契约#同一种“文本”，三种文件格式怎样归一|三种文本格式到统一响应]]；示例明确区分纯函数离线验证与未运行的 HTTP 路由。
+实操：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/01-FastAPI：从请求到可信的数据契约#同一种“文本”，三种文件格式怎样归一|三种文本格式到统一响应]]；示例明确区分纯函数离线验证与未运行的 HTTP 路由。
 
-上传安全不能止于读取字节：先隔离，再按类型与资源预算解析，最后授权发布；超时停止等待不等于解析进程已终止。见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/06-安全边界：让不可信输入停在权限之外#3. 收到文件，只是接收完成，不是知识库发布完成|上传安全生命周期]]。
+上传安全不能止于读取字节：先隔离，再按类型与资源预算解析，最后授权发布；超时停止等待不等于解析进程已终止。见 [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/06-安全边界：让不可信输入停在权限之外#3. 收到文件，只是接收完成，不是知识库发布完成|上传安全生命周期]]。
 
-模型输出也属于不可信提案：Schema 正确后仍须检查工具与资源权限，身份和批准状态不能由文档或模型提供。见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/06-安全边界：让不可信输入停在权限之外#4. 文档可以提供事实，不能批准自己的工具调用|提示注入与执行边界]]。
+模型输出也属于不可信提案：Schema 正确后仍须检查工具与资源权限，身份和批准状态不能由文档或模型提供。见 [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/06-安全边界：让不可信输入停在权限之外#4. 文档可以提供事实，不能批准自己的工具调用|提示注入与执行边界]]。
 
 ## 日志与追踪关联（Logs and Trace Correlation）
 
 - 日志默认只接收必要元数据，未知字段和原始请求不直接记录；允许列表优于试图穷举秘密名称，但不能识别误放在合法字段里的密钥。
 - Request ID 是业务关联字符串，Trace ID/Span ID 表达追踪与操作关系；发送端注入上下文，接收端提取后建立 Span，不是每个服务都另起一个根。
 - 计时 print 只测本地耗时；完整追踪还需要插桩、上下文传播、采样与导出。外部 Trace Header 不能代替用户认证。
-- 详细示例：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#2. 先定义允许记录什么，再收集日志|安全日志字段]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#8. 从本地计时走到跨服务追踪|父子 Span 与传播]]。
+- 详细示例：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#2. 先定义允许记录什么，再收集日志|安全日志字段]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#8. 从本地计时走到跨服务追踪|父子 Span 与传播]]。
 
 ## 容量与成本口径（Capacity and Cost Measurement）
 
-- 量化验收分开看容量、速度、质量；`get_memory_footprint()` 不是推理请求的峰值显存。Scale 过大会增大舍入误差，范围过窄会截断；静态激活校准先跑浮点模型收集分布，再确定量化参数，最终测试集不参与选择。数值例与参数边界见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|量化与内存权衡]]。
+- 量化验收分开看容量、速度、质量；`get_memory_footprint()` 不是推理请求的峰值显存。Scale 过大会增大舍入误差，范围过窄会截断；静态激活校准先跑浮点模型收集分布，再确定量化参数，最终测试集不参与选择。数值例与参数边界见 [[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|量化与内存权衡]]。
 - 普通全注意力 KV 有效数据估算：`2 × 层数 × KV头数 × 每头维度 × 缓存元素字节数 × 活跃请求缓存长度之和`。使用 KV 头数而非 Query 头数；权重 4-bit 不表示缓存也是 4-bit，分页、共享、滑窗、压缩和多卡需另核实际布局。
-- 连续批处理在迭代边界移出完成请求、接纳等待请求；空出槽位仍须满足 Token/KV 预算，新请求 Prefill 也可能影响正在 Decode 的请求。详见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/04-LLM推理服务：从加载模型到并发容量#3. 先算状态，再讨论能接多少人|缓存计算与调度示例]]。
-- 限流控制进入速度，并发控制执行数量，队列限制等待数量；三个边界不能互相替代。见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#7. 限流、并发和排队，分别限制哪一段|令牌桶]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#8. 槽位满了，别把等待藏进无限协程|有界排队与降级]]。调用方超时不代表后台计算已经释放资源。
+- 连续批处理在迭代边界移出完成请求、接纳等待请求；空出槽位仍须满足 Token/KV 预算，新请求 Prefill 也可能影响正在 Decode 的请求。详见 [[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/04-LLM推理服务：从加载模型到并发容量#3. 先算状态，再讨论能接多少人|缓存计算与调度示例]]。
+- 限流控制进入速度，并发控制执行数量，队列限制等待数量；三个边界不能互相替代。见 [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#7. 限流、并发和排队，分别限制哪一段|令牌桶]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/04-服务保护：从超时未知到有界恢复#8. 槽位满了，别把等待藏进无限协程|有界排队与降级]]。调用方超时不代表后台计算已经释放资源。
 - P95 必须附时间窗、样本量与统计对象；成功请求变快可能只是慢请求变成超时。失败不从分母删除，缺失耗时不填零，不平均多个副本的 P95。
 - 一次业务任务可以包含多次调用，成本归集所有尝试后再除以成功任务数；未知 usage 标待对账，不能算免费。
 - 固定并发测试会随服务变慢而少发请求；固定到达速率还需记录没能发出的次数。报告计划、实际开始、成功完成三种数量，不能混称 QPS。
-- 示例与边界：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#5. 为什么成功请求变快，服务反而可能更差|分位数]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#6. 重试成功以后，账不能只算最后一次|重试成本]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#7. 压测先问“请求怎样来”，再问“每秒多少”|压测设计]]。
+- 示例与边界：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#5. 为什么成功请求变快，服务反而可能更差|分位数]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#6. 重试成功以后，账不能只算最后一次|重试成本]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/03-观测与容量：从一次慢请求到服务目标#7. 压测先问“请求怎样来”，再问“每秒多少”|压测设计]]。
 
 > [!question] 理解检查
 > 压测计划 20 QPS，实际仅开始 18 QPS，可以直接按 20 QPS 报告容量吗？

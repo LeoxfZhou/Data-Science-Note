@@ -37,7 +37,7 @@ verified_at: 2026-09-26
 
 `std::visit` 检查每个候选能否调用访问器，但允许隐式转换；需要新增类型强制补分支时，应显式限制兜底，不能假定总会自动报错。`enum class` 不自动验证外部整数属于命名项；`using` 不建立新的强类型。
 
-概念与完整推导：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++工具链与构建/00-C++工具链与构建知识笔记|00-C++工具链与构建知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++基础类型与控制流/00-C++基础类型与控制流知识笔记|00-C++基础类型与控制流知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++自定义类型与状态建模/00-C++自定义类型与状态建模知识笔记|00-C++自定义类型与状态建模知识笔记]]
+概念与完整推导：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++工具链与构建/00-C++工具链与构建知识笔记|00-C++工具链与构建知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++基础类型与控制流/00-C++基础类型与控制流知识笔记|00-C++基础类型与控制流知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++自定义类型与状态建模/00-C++自定义类型与状态建模知识笔记|00-C++自定义类型与状态建模知识笔记]]
 
 ## 值、引用、指针与生命周期（Values, References, Pointers, and Lifetime）
 C++ 资源安全依赖作用域与 RAII（Resource Acquisition Is Initialization）。
@@ -91,7 +91,7 @@ int main() {
 - 局部static的初始化并发保护不覆盖后续可变状态；thread_local也不是每个任务独立。
 - inline影响定义规则，不保证优化展开；默认实参按调用点声明补入。递归除终止条件外，还要有严格进展、深度和数值上限。
 
-概念与完整例子：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++指针引用与借用视图/00-C++指针引用与借用视图知识笔记|00-C++指针引用与借用视图知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++函数回调与递归/00-C++函数回调与递归知识笔记|00-C++函数回调与递归知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++存储期与资源所有权/00-C++存储期与资源所有权知识笔记|00-C++存储期与资源所有权知识笔记]]
+概念与完整例子：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++指针引用与借用视图/00-C++指针引用与借用视图知识笔记|00-C++指针引用与借用视图知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++函数回调与递归/00-C++函数回调与递归知识笔记|00-C++函数回调与递归知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++存储期与资源所有权/00-C++存储期与资源所有权知识笔记|00-C++存储期与资源所有权知识笔记]]
 
 ## 类接口、文件提交与泛型边界（Classes, Files, and Generic Contracts）
 
@@ -119,7 +119,7 @@ int main() {
 
 格式读取宜先明确分隔符、数量与范围，成功读到最后并不等于全部数据有效。模板“能调用”也不等于回调无副作用或结果独立拥有底层数据。
 
-概念与完整示例：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++类与运行时多态/00-C++类与运行时多态知识笔记|00-C++类与运行时多态知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++文件流与持久化/00-C++文件流与持久化知识笔记|00-C++文件流与持久化知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++模板与泛型接口/00-C++模板与泛型接口知识笔记|00-C++模板与泛型接口知识笔记]]
+概念与完整示例：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++类与运行时多态/00-C++类与运行时多态知识笔记|00-C++类与运行时多态知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++文件流与持久化/00-C++文件流与持久化知识笔记|00-C++文件流与持久化知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++模板与泛型接口/00-C++模板与泛型接口知识笔记|00-C++模板与泛型接口知识笔记]]
 
 ## 顺序容器（Sequence Containers）
 根据随机访问、两端操作、迭代器稳定性和内存连续性选择容器。
@@ -238,7 +238,7 @@ int main() {
 
 标准执行策略重载的回调未捕获异常按策略可触发terminate，包括seq对应重载；不能照搬无策略算法外层catch假设。unseq/par_unseq有向量化安全限制，加锁不是通用补救。普通示例不要求为查阅而安装并行运行环境。
 
-概念与完整推导：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++容器与迭代器/00-C++容器与迭代器知识笔记|00-C++容器与迭代器知识笔记]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++算法与惰性范围/00-C++算法与惰性范围知识笔记|00-C++算法与惰性范围知识笔记]]
+概念与完整推导：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++容器与迭代器/00-C++容器与迭代器知识笔记|00-C++容器与迭代器知识笔记]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++算法与惰性范围/00-C++算法与惰性范围知识笔记|00-C++算法与惰性范围知识笔记]]
 
 ## 泛型、可调用对象与现代语法（Templates and Modern C++）
 模板在编译期实例化；Concept 可让约束和错误信息更清晰。
@@ -312,18 +312,18 @@ int main() {
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++工具链与构建/00-C++工具链与构建知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++基础类型与控制流/00-C++基础类型与控制流知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++自定义类型与状态建模/00-C++自定义类型与状态建模知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++指针引用与借用视图/00-C++指针引用与借用视图知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++函数回调与递归/00-C++函数回调与递归知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++存储期与资源所有权/00-C++存储期与资源所有权知识笔记]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++类与运行时多态/00-C++类与运行时多态知识笔记|C++ 类、对象、继承与多态]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++文件流与持久化/00-C++文件流与持久化知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++模板与泛型接口/00-C++模板与泛型接口知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++容器与迭代器/00-C++容器与迭代器知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/C++算法与惰性范围/00-C++算法与惰性范围知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++工具链与构建/00-C++工具链与构建知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++基础类型与控制流/00-C++基础类型与控制流知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++自定义类型与状态建模/00-C++自定义类型与状态建模知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++指针引用与借用视图/00-C++指针引用与借用视图知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++函数回调与递归/00-C++函数回调与递归知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++存储期与资源所有权/00-C++存储期与资源所有权知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/01-模型制品与ONNX：从导出到数值验收]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++类与运行时多态/00-C++类与运行时多态知识笔记|C++ 类、对象、继承与多态]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++文件流与持久化/00-C++文件流与持久化知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++模板与泛型接口/00-C++模板与泛型接口知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++容器与迭代器/00-C++容器与迭代器知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/C++/C++算法与惰性范围/00-C++算法与惰性范围知识笔记]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/C++/系统案例（System Examples）/01-通讯录管理系统（Address Book Management System）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/C++/系统案例（System Examples）/02-职工管理系统（Employee Management System）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/C++/系统案例（System Examples）/03-机房预约系统（Computer Room Reservation System）]]

@@ -61,7 +61,7 @@ print(values, removed)  # 期望输出: [10, 15, 20] 30
 print(values[1], 20 in values)  # 期望输出: 15 True
 ```
 
-详细原理与实现：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/30-容量满了怎么办：动态数组的扩容与搬移]]
+详细原理与实现：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/30-容量满了怎么办：动态数组的扩容与搬移]]
 
 ## 3. 链表（Linked List）
 链表（Linked List）通过节点引用维护逻辑顺序，适合在已知节点附近执行插入和删除。按索引定位仍需从头或尾遍历，不能把链接修改的 $O(1)$ 误解为任意位置操作都是 $O(1)$。
@@ -106,7 +106,7 @@ while current is not None:
 print(values)  # 期望输出: [10, 20, 30]
 ```
 
-详细原理与完整实现：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/17-把链表做成容器：索引、删除与双向一致性]]
+详细原理与完整实现：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/17-把链表做成容器：索引、删除与双向一致性]]
 
 ## 4. 栈（Stack）
 栈（Stack）遵循后进先出（Last In, First Out, LIFO），适合函数调用、括号匹配、撤销操作和深度优先搜索（Depth-first Search, DFS）。Python 通常使用 `list` 的尾部操作实现。
@@ -130,7 +130,7 @@ print(stack.pop(), stack)  # 期望输出: B ['A']
 print(not stack)  # 期望输出: False
 ```
 
-详细原理与应用：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/22-待办该从哪端取：括号栈、两栈队列与循环数组]]
+详细原理与应用：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/22-待办该从哪端取：括号栈、两栈队列与循环数组]]
 
 ## 5. 队列、环形队列与双端队列（Queue, Circular Queue, and Deque）
 队列（Queue）遵循先进先出（First In, First Out, FIFO）；双端队列（Double-ended Queue, Deque）允许在两端插入和删除。普通 Python 队列优先使用 `collections.deque`，不要用 `list.pop(0)`，因为它需要移动后续元素。
@@ -187,7 +187,7 @@ queue.rotate(1)
 print(list(queue))  # 期望输出: ['task-B', 'urgent']
 ```
 
-详细原理与应用：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/22-待办该从哪端取：括号栈、两栈队列与循环数组]]
+详细原理与应用：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/22-待办该从哪端取：括号栈、两栈队列与循环数组]]
 
 ## 6. 优先队列与堆（Priority Queue and Heap）
 优先队列（Priority Queue）按优先级而不是进入顺序取出元素；`heapq` 使用 `list` 表示最小堆（Min-heap），最小元素始终位于 `heap[0]`。
@@ -220,7 +220,7 @@ print(tasks[0])  # 期望输出: (1, 'review')
 
 当优先级相同且任务对象不可比较时，应加入递增序号组成 `(priority, sequence, task)`，避免 Python 继续比较 `task` 并触发 `TypeError`。最大堆（Max-heap）可使用取负优先级的稳定写法，但取出后要恢复符号。
 
-详细原理与应用：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#5. 堆、优先队列与Top-K]]
+详细原理与应用：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#5. 堆、优先队列与Top-K]]
 
 ## 7. 哈希表与集合（Hash Table and Set）
 哈希表（Hash Table）通过键的哈希值定位存储位置。Python `dict` 保存键值映射，`set` 保存不重复元素；查找、插入和删除通常为平均 $O(1)$，但碰撞严重时最坏可退化为 $O(n)$。
@@ -275,7 +275,7 @@ print(sorted(train_ids - test_ids))  # 期望输出: [1, 2]
 
 集合是无序结构，不能依赖其直接打印顺序；示例用 `sorted()` 只为获得稳定输出。
 
-详细原理与应用：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#3. 哈希、集合与字典]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据类型与容器]]
+详细原理与应用：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#3. 哈希、集合与字典]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据类型与容器]]
 
 ## 8. 并查集（Disjoint-set Union, DSU）
 并查集（Disjoint-set Union, DSU）维护元素所属的互不相交集合，常用于连通性判断、Kruskal 最小生成树和动态合并。路径压缩（Path Compression）与按规模合并（Union by Size）同时使用时，单次操作的摊还复杂度接近 $O(1)$，严格写作 $O(\alpha(n))$。
@@ -302,7 +302,7 @@ print(groups.connected(0, 4))  # 期望输出: False
 
 此代码块展示自定义接口的调用方式；运行前需要复制详细笔记中的 `DSU` 类定义。当前详细实现提供 `find()`、`union()` 和 `connected()`；`component_size()` 是常见扩展接口，不应在未实现时直接调用。
 
-详细原理与完整实现：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/03-递归、遍历与集合连通性#7. 如果只关心同组，不必每次重走路径]]
+详细原理与完整实现：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/03-递归、遍历与集合连通性#7. 如果只关心同组，不必每次重走路径]]
 
 ## 9. 树与二叉搜索树（Tree and Binary Search Tree）
 树（Tree）表达层级关系；此处二叉搜索树（Binary Search Tree, BST）按无重复键约定左子树键小于当前节点、右子树键大于当前节点；重复键需另定计数或放置策略。未平衡BST的操作为O(h)，h是树高；随机插入等合适分布下期望高度可为O(log n)，不能对任意数据宣称平均对数，最坏仍为O(n)；AVL 树或红黑树等平衡搜索树可把查找、插入和删除维持在 $O(\log n)$。
@@ -358,7 +358,7 @@ print(contains(root, 10), contains(root, 7))  # 期望输出: True False
 
 删除具有两个子节点的节点时，通常用中序后继或中序前驱替换当前键，再删除替代节点；不能只断开当前节点，否则会丢失整棵子树。
 
-详细原理与完整实现：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/23-搜索树怎样增删：顺序、后继与根的替换]]
+详细原理与完整实现：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/23-搜索树怎样增删：顺序、后继与根的替换]]
 
 ## 10. 图（Graph）
 图（Graph）由顶点（Vertex）和边（Edge）组成。Python 标准库没有通用图容器；稀疏图通常用“顶点到邻居集合”的字典表示，带权图则把邻居映射为权重。
@@ -394,7 +394,7 @@ print("A" in graph["B"], len(graph["A"]))  # 期望输出: True 2
 
 遍历、拓扑排序、最短路径和最小生成树属于图算法，不在本速查表重复实现。
 
-详细原理与算法：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]
+详细原理与算法：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]
 
 ## 11. 设计型数据结构（Designed Data Structures）
 ### 11.1 LRU 缓存（Least Recently Used Cache）
@@ -465,7 +465,7 @@ print(index.search(20))  # 期望输出: B
 print(index.delete(20), index.search(20))  # 期望输出: True None
 ```
 
-LRU、LFU 与跳表的设计原理：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/13-缓存满了该删谁：从访问顺序到频率桶]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/14-随机性怎样帮助算法：跳表、洗牌与流式抽样]]
+LRU、LFU 与跳表的设计原理：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/13-缓存满了该删谁：从访问顺序到频率桶]]、[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/14-随机性怎样帮助算法：跳表、洗牌与流式抽样]]
 
 ## 12. 选择速查（Selection Guide）
 - **按索引快速读取、尾部追加**：优先选择 `list`，索引读取和尾部追加都很高效。
@@ -543,17 +543,17 @@ print(fibonacci(7))  # 期望输出: 13
 - 在递归遍历深树或深图时忽略 Python 递归深度限制，应根据输入规模改用显式栈。
 
 ## 15. 相关笔记（Related Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记|基础数据结构与算法知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/01-按操作选择容器与复杂度]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/02-搜索、排序与边界不变量]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/30-容量满了怎么办：动态数组的扩容与搬移]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/17-把链表做成容器：索引、删除与双向一致性]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#28. 链表删除、去重与合并的身份合同]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#32. 栈的待办与队列的逻辑顺序]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#5. 堆、优先队列与Top-K]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#9. 递归、树与二叉搜索树]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#7. 排序机制、稳定性与比较下界]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#11. 回溯与其他设计范式]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#8. 双指针与字符串窗口]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/01-按操作选择容器与复杂度|数据结构与算法基础]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记|基础数据结构与算法知识笔记]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/01-按操作选择容器与复杂度]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/02-搜索、排序与边界不变量]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/30-容量满了怎么办：动态数组的扩容与搬移]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/17-把链表做成容器：索引、删除与双向一致性]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#28. 链表删除、去重与合并的身份合同]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#32. 栈的待办与队列的逻辑顺序]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#5. 堆、优先队列与Top-K]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#9. 递归、树与二叉搜索树]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#7. 排序机制、稳定性与比较下界]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#11. 回溯与其他设计范式]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#8. 双指针与字符串窗口]]
+- [[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/01-按操作选择容器与复杂度|数据结构与算法基础]]

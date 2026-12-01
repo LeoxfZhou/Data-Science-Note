@@ -122,8 +122,8 @@ print(i.item(),u.item(),round((i/u).item(),3))
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/区域检测与像素分割/00-像素分割与多尺度特征知识笔记|对应知识笔记与讲义入口]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/01-从早期分类网络到深层与多尺度特征#4. 不只选择一种观察范围：Inception|04-GoogLeNet 与 Inception 多尺度融合（GoogLeNet and Inception Multi-scale Fusion）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/区域检测与像素分割/02-从多尺度特征到对齐的像素分割|01-目标检测关联视觉模块：FCN、实例分割、RoIAlign 与 FPN（Related Vision Modules）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/区域检测与像素分割/00-像素分割与多尺度特征知识笔记|对应知识笔记与讲义入口]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/01-从早期分类网络到深层与多尺度特征#4. 不只选择一种观察范围：Inception|04-GoogLeNet 与 Inception 多尺度融合（GoogLeNet and Inception Multi-scale Fusion）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/区域检测与像素分割/02-从多尺度特征到对齐的像素分割|01-目标检测关联视觉模块：FCN、实例分割、RoIAlign 与 FPN（Related Vision Modules）]]
 ## 官方参考（Official References）
 - [PyTorch 文档](https://docs.pytorch.org/docs/stable/)

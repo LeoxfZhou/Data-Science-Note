@@ -22,7 +22,7 @@ verified_at: 2026-09-27
 - **导入模块（Import Module）**：`langchain`、`langchain_core`。
 - **安装命令（Installation）**：`python -m pip install -U langchain langchain-core`。
 - **用途（Purpose）**：Agent 高层入口、可运行对象（Runnable）、提示模板、消息与输出解析器。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -48,7 +48,7 @@ print(chain.batch([" ai ", " nlp "]))  # 输出: ['AI', 'NLP']
 - **导入模块（Import Module）**：`langchain_openai`。
 - **安装命令（Installation）**：`python -m pip install -U langchain-openai`。
 - **用途（Purpose）**：在 LangChain 中调用 OpenAI 或兼容的聊天、嵌入接口。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -75,7 +75,7 @@ model = ChatOpenAI(
 - **导入模块（Import Module）**：`langchain_community`、`langchain_text_splitters`。
 - **安装命令（Installation）**：`python -m pip install -U langchain-community langchain-text-splitters`。
 - **用途（Purpose）**：社区维护的数据加载器/集成，以及独立文本切分器。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
 
 | 功能（Operation） | 实际写法（Python Usage）                                                 | 返回值与状态变化             |
 | ------------- | ------------------------------------------------------------------ | -------------------- |
@@ -99,7 +99,7 @@ print(chunks)  # 输出: ['abcdef', 'fghij']
 - **导入模块（Import Module）**：`langchain_ollama`。
 - **安装命令（Installation）**：`python -m pip install -U langchain-ollama`；服务端按 Ollama 官方方式安装并执行 `ollama serve`。
 - **用途（Purpose）**：从 LangChain 调用本地 Ollama 聊天模型和嵌入模型。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -119,7 +119,7 @@ model = ChatOllama(model="qwen3:8b", base_url="http://localhost:11434")
 - **导入模块（Import Module）**：`langchain_tavily`。
 - **安装命令（Installation）**：`python -m pip install -U langchain-tavily`。
 - **用途（Purpose）**：向 Agent 暴露 Tavily Web 搜索工具。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -139,7 +139,7 @@ tool = TavilySearch(max_results=3)
 - **导入模块（Import Module）**：`langgraph`。
 - **安装命令（Installation）**：`python -m pip install -U langgraph`。
 - **用途（Purpose）**：以有状态图组织 Agent 节点、条件路由、检查点和持久化记忆。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|LangGraph 状态、节点、边与执行模型]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|LangGraph 状态、节点、边与执行模型]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -175,7 +175,7 @@ print(graph.invoke({"count": 2}))  # 输出: {'count': 3}
 - **导入模块（Import Module）**：`mcp`、`langchain_mcp_adapters`。
 - **安装命令（Installation）**：`python -m pip install "mcp>=1.28,<2" langchain-mcp-adapters`。
 - **用途（Purpose）**：实现模型上下文协议（Model Context Protocol, MCP）服务/客户端，并把 MCP 工具转换为 LangChain Tool。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -218,7 +218,7 @@ client = MultiServerMCPClient({
 - **导入模块（Import Module）**：`from google import genai`、`langchain_google_genai`。
 - **安装命令（Installation）**：`python -m pip install -U google-genai langchain-google-genai`。
 - **用途（Purpose）**：直接调用 Gemini API，或把 Gemini 聊天/嵌入模型接入 LangChain。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -241,7 +241,7 @@ langchain_model = ChatGoogleGenerativeAI(model=os.environ["GEMINI_MODEL"])
 - **导入模块（Import Module）**：`langchain_huggingface`、`sentence_transformers`。
 - **安装命令（Installation）**：`python -m pip install -U langchain-huggingface sentence-transformers`。
 - **用途（Purpose）**：把 Hugging Face 本地/端点模型与 Sentence Transformers 嵌入接入 LangChain。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -283,7 +283,7 @@ Runnable 统一调用、批处理、流式和组合；管道运算符连接输�
 ## Agent、工具与 Middleware（Agents and Tools）
 Agent 让模型在循环中选择工具；大白话：模型负责决定下一步，工具负责真正执行。
 
-参数合法、身份授权、业务允许是三道不同检查；工具名走白名单，身份由可信会话提供。正常空结果不是超时；ToolMessage 的调用 ID 是消息配对标识，不是业务幂等键。[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#5.1 参数合法不等于允许执行（Validation and Authorization）|输入与授权]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#5.2 把无结果、拒绝与故障分开返回（Structured Tool Results）|结构化执行器与错误示例]]。
+参数合法、身份授权、业务允许是三道不同检查；工具名走白名单，身份由可信会话提供。正常空结果不是超时；ToolMessage 的调用 ID 是消息配对标识，不是业务幂等键。[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#5.1 参数合法不等于允许执行（Validation and Authorization）|输入与授权]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#5.2 把无结果、拒绝与故障分开返回（Structured Tool Results）|结构化执行器与错误示例]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -298,11 +298,11 @@ Agent 让模型在循环中选择工具；大白话：模型负责决定下一�
 |限调用|`ToolCallLimitMiddleware(...)`|限制工具调用次数；不等于完整金额或总时间预算|
 |待办中间件|`TodoListMiddleware()`|为复杂任务维护计划|
 
-串联练习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#8.1 把研究助手串成一条可检查的链（Research Assistant Control Flow）|研究助手的动作、观察、证据和答案]]。超时不是空命中，提出 finish 也不等于答案已经有证据支持。
+串联练习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#8.1 把研究助手串成一条可检查的链（Research Assistant Control Flow）|研究助手的动作、观察、证据和答案]]。超时不是空命中，提出 finish 也不等于答案已经有证据支持。
 
-预算在发起调用前检查，失败也可能计费：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#7.1 在执行前检查预算（Admission and Budget）|调用次数、截止时间与成本预留示例]]。
+预算在发起调用前检查，失败也可能计费：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#7.1 在执行前检查预算（Admission and Budget）|调用次数、截止时间与成本预留示例]]。
 
-批准不是永久权限，也不是外部副作用恰好一次的保证：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#11.1 批准的是哪一个动作版本（Approval Binding）|审批绑定、过期、版本变化与恢复边界]]。
+批准不是永久权限，也不是外部副作用恰好一次的保证：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#11.1 批准的是哪一个动作版本（Approval Binding）|审批绑定、过期、版本变化与恢复边界]]。
 
 ### 参数与边界（Parameters and Boundaries）
 - **形状与类型（Shape and Type）**：在模块边界写明批次轴、特征轴、数据类型和返回结构。
@@ -325,12 +325,12 @@ return evidence_review(results)
 # 结果：部分/冲突报告或待证据复核结果；不是自动宣布事实正确。
 ```
 
-确定输出与失败例子：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#8.2 多 Agent：分工、状态归属与结果汇总（Multi-agent Coordination）|多 Agent 状态与汇总]]。
+确定输出与失败例子：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权#8.2 多 Agent：分工、状态归属与结果汇总（Multi-agent Coordination）|多 Agent 状态与汇总]]。
 
 ## 状态、记忆与 MCP（State, Memory, and MCP）
 短期记忆属于线程状态，长期记忆写入外部存储；MCP 将工具和资源以协议暴露。
 
-thread ID 只定位状态，读取/恢复前仍须鉴权；长期记录按可信租户与用户划域，保存来源和有效期，修正同一逻辑键。到期不再读取不等于删除了全部副本。[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#1.1 长期记忆要能纠正、过期和删除（Memory Lifecycle）|记忆生命周期示例]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#3.1 知道 thread ID 不等于能恢复它（Thread Authorization）|会话授权示例]]。
+thread ID 只定位状态，读取/恢复前仍须鉴权；长期记录按可信租户与用户划域，保存来源和有效期，修正同一逻辑键。到期不再读取不等于删除了全部副本。[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#1.1 长期记忆要能纠正、过期和删除（Memory Lifecycle）|记忆生命周期示例]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核#3.1 知道 thread ID 不等于能恢复它（Thread Authorization）|会话授权示例]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -365,13 +365,13 @@ thread ID 只定位状态，读取/恢复前仍须鉴权；长期记录按可信
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件]]
 ## 官方参考（Official References）
 - [LangChain Agents 文档](https://docs.langchain.com/oss/python/langchain/agents)
 - [LangChain Middleware 文档](https://docs.langchain.com/oss/python/langchain/middleware/built-in)

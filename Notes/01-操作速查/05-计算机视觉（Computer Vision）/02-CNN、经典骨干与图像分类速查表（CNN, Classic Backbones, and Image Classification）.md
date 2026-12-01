@@ -125,7 +125,7 @@ print(round(((larger_n + 1) / (n + 1)) ** 2, 2))  # 输出: 15.88，分数关系
 # 结果不表示总运行时间必然增长15.88倍；MLP、投影、实现和硬件也有影响。
 ```
 
-改变分辨率须检查位置网格及模型输入约束；改变P还会改变投影权重形状。预训练权重需配套预处理；随机模型只能验证形状，不能证明分类能力。完整CPU例子：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/视觉Transformer/01-从图像分块到ViT分类|ViT分块、编码与分类]]。
+改变分辨率须检查位置网格及模型输入约束；改变P还会改变投影权重形状。预训练权重需配套预处理；随机模型只能验证形状，不能证明分类能力。完整CPU例子：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/视觉Transformer/01-从图像分块到ViT分类|ViT分块、编码与分类]]。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，排查数据、损失和指标链路；小样本能过拟合不证明全流程正确。
@@ -142,9 +142,9 @@ print(round(((larger_n + 1) / (n + 1)) ** 2, 2))  # 输出: 15.88，分数关系
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/00-CNN分类与特征知识笔记|对应知识笔记与讲义入口]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/02-CIFAR-10分类训练与推理实践|CIFAR-10 图像分类实践]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|05-ResNet 残差学习与快捷连接（ResNet Residual Learning and Shortcut Connections）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/00-CNN分类与特征知识笔记|对应知识笔记与讲义入口]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/02-CIFAR-10分类训练与推理实践|CIFAR-10 图像分类实践]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|05-ResNet 残差学习与快捷连接（ResNet Residual Learning and Shortcut Connections）]]
 ## 官方参考（Official References）
 - [PyTorch 文档](https://docs.pytorch.org/docs/stable/)
 

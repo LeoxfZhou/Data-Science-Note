@@ -32,7 +32,7 @@ updated: 2026-09-29
 
 第一次必须掌握 Authentication、Authorization、Argon2id、Salt、Pepper、Session、Cookie、JWT、OAuth、OIDC、RBAC 和最小权限。
 
-完整身份、接口与任务机制见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务知识笔记]]；部署侧输入与秘密边界见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|交付安全与运行恢复知识笔记]]。
+完整身份、接口与任务机制见[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务知识笔记]]；部署侧输入与秘密边界见[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|交付安全与运行恢复知识笔记]]。
 
 ## 1. Identity、Credential、Authentication 与 Authorization
 
@@ -242,7 +242,7 @@ RBAC 易管理但细粒度有限；ABAC 灵活但策略、测试和审计更复�
 - 认证（Authentication）确认用户是谁，授权（Authorization）确认用户能做什么。密码应使用专用慢哈希算法并带盐，不可明文或使用普通快速哈希。
 - 多租户查询必须在可信代码或数据库策略中同时限定资源 ID 和租户 ID。只验证“用户已登录”不足以阻止用户 A 访问用户 B 的对象。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ### 已登录以后，为什么还要查资源权限
 
@@ -276,14 +276,14 @@ print(allowed)  # 期望输出: False；认证成功不等于能读其他租户�
 - 检索文档、网页和工具结果都是不可信数据，不能因为它们位于“知识库”就拥有指令权限。
 - 防护依赖最小权限、工具白名单、参数验证、数据隔离、输出校验和人工审批，不能只靠 System Prompt。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ### 文件上传、认证、限流与脱敏（Uploads, Authentication, Rate Limiting, and Redaction）
 
 - 上传接口限制大小、扩展名、实际内容类型、文件数量、解压规模和存储路径，随机化服务端文件名，防止路径穿越和压缩炸弹。
 - 对外接口需要认证、资源级授权和速率限制；日志和错误响应应移除密钥、密码、Token、个人数据和内部堆栈。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 深入资料：[OWASP GenAI Security Project](https://genai.owasp.org/)。
 

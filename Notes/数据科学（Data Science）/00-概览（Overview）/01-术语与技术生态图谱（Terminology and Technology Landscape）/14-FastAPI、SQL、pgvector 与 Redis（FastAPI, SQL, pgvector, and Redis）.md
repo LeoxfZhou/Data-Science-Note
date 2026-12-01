@@ -15,7 +15,7 @@ updated: 2026-09-29
 
 适合已经接触过相关技术、需要恢复功能与操作思路的读者。前置是基本 Python 阅读能力；先读每节的场景与机制，再推演最小示例，完整实现沿小节末尾的详细笔记链接继续学习。
 
-完整机制见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL与Redis存储知识笔记]]及[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务知识笔记]]。
+完整机制见[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL与Redis存储知识笔记]]及[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务知识笔记]]。
 
 ## SQL、约束、索引与事务（SQL, Constraints, Indexes, and Transactions）
 
@@ -36,7 +36,7 @@ COMMIT;
 
 真实请求中的值用数据库驱动参数绑定，不能拼接 SQL 字符串。事务不能自动覆盖另一个独立向量服务。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
 
 ## FastAPI Router、Dependency 与 Pydantic（FastAPI Routing, Dependencies, and Pydantic）
 
@@ -63,7 +63,7 @@ def search(request: SearchRequest):
 
 字段合法不等于有权限；真实检索还需从可信身份获得 tenant_id，不能信任客户端任意指定的租户。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]、[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
 
 ## REST 接口、SSE、OpenAPI 与健康检查（REST APIs, SSE, OpenAPI, and Health Checks）
 
@@ -71,7 +71,7 @@ def search(request: SearchRequest):
 - OpenAPI 描述请求、响应、认证和错误契约，可生成客户端并驱动接口测试。
 - 存活检查（Liveness）回答“进程是否活着”，就绪检查（Readiness）回答“是否可以接收流量”；后者可检查必要依赖，但不应执行昂贵全链路请求。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ## 关系模型、约束、迁移与事务（Relational Modeling, Constraints, Migrations, and Transactions）
 
@@ -81,7 +81,7 @@ def search(request: SearchRequest):
 
 PostgreSQL 和 MySQL 都是关系型数据库；这里的数据 Schema 指表结构及约束，Migration 是按版本执行结构变更。注意 PostgreSQL 还用 schema 表示容纳表等对象的命名空间，不要把两个语境混淆。先增加兼容字段、部署兼容代码，再清理旧字段，通常比一次破坏性替换更利于回滚。数据库连接池复用连接，但不应让不同请求意外共享未结束事务。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
 
 ## pgvector 与向量检索（pgvector and Vector Search）
 
@@ -100,7 +100,7 @@ SELECT id FROM demo_items ORDER BY embedding <=> '[1,0,0]' LIMIT 1;
 
 `vector(3)` 的 3 必须匹配编码模型输出维度。近似索引的过滤可能在候选扫描后生效，从而不足 K 条；需要结合版本和执行计划调整扫描预算或迭代扫描。无论过滤实现在哪一步，未授权正文都不能返回模型。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector#P1. 扩展、模型与数据库分别做什么（Responsibilities）|PostgreSQL 与 pgvector 向量检索]]。通用链路仍见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector#P1. 扩展、模型与数据库分别做什么（Responsibilities）|PostgreSQL 与 pgvector 向量检索]]。通用链路仍见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理]]。
 
 ## 查询计划与慢查询（Query Plans and Slow Queries）
 
@@ -116,7 +116,7 @@ EXPLAIN SELECT id FROM documents WHERE tenant_id = 7;
 -- 此语句只解释计划；EXPLAIN ANALYZE 会实际执行被解释的语句。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化（SQL and MySQL Persistence）]]。
 
 ## Redis 数据结构、Key 与 TTL（Redis Data Structures, Keys, and TTL）
 
@@ -135,7 +135,7 @@ answer = client.get("demo:tenant7:answer:v1")
 
 这个 Key 只是示例；真实模型响应缓存还应包含问题、模型参数与知识版本，防止错用旧答案或串租户。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性]]。
 
 ## 缓存穿透、击穿与一致性（Cache Penetration, Breakdown, and Consistency）
 
@@ -160,7 +160,7 @@ return value
 # 结果：锁内再次检查，避免排队请求重复回源；锁超时与缺失值策略需单独设计。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性]]。
 
 ## 后台任务、状态机、幂等与删除一致性（Background Jobs, State Machines, Idempotency, and Deletion Consistency）
 
@@ -194,20 +194,20 @@ if claim is not None:
 
 任务被取消或文档已删除时，迟到Worker不能重新发布可见索引；版本、删除标记与执行资格必须在受保护的提交/发布步骤检查，仅“先查一次再无条件写入”仍有竞态。上面函数名只描述必须实现的合同；Outbox仍可能重复投递，稳定ID不替代执行代次与版本隔离。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]、[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ## 单元、集成与故障测试（Unit, Integration, and Failure Testing）
 
 - 单元测试验证切块、权限和状态转换等纯逻辑；集成测试验证 API、数据库迁移、约束与事务；外部 LLM/Embedding 使用契约一致的 Mock，另保留少量受控真实联调。
 - 必须覆盖权限越界、重复上传、解析失败、超时、模型不可用和删除后不可检索。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]、[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
 
-深入资料：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|03-FastAPI 机器学习推理服务模板（FastAPI ML Inference Service Template）]]。
+深入资料：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|03-FastAPI 机器学习推理服务模板（FastAPI ML Inference Service Template）]]。
 
-深入资料：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|01-FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
+深入资料：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|01-FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
 
-深入资料：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|02-FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
+深入资料：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|02-FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
 
 深入资料：[pgvector 官方文档](https://github.com/pgvector/pgvector)。
 

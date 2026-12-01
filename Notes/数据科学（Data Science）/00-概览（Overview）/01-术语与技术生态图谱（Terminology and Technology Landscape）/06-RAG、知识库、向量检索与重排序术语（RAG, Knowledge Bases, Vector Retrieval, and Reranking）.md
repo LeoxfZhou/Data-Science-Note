@@ -27,7 +27,7 @@ RAG 在生成时检索外部资料作为依据，不是“把文档丢给大模�
 查询链：问题 → 检索 → 可选重排序 → Context → LLM → 带证据回答或说明缺证据
 ```
 
-Embedding、向量库和重排不是RAG定义中的必需组件；也可用关键词、结构化查询或实时搜索取回资料。采用哪条路径，都需要保留来源并检查证据是否足够。完整原理见[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/00-RAG检索证据与评估知识笔记|RAG检索证据与评估知识笔记]]。
+Embedding、向量库和重排不是RAG定义中的必需组件；也可用关键词、结构化查询或实时搜索取回资料。采用哪条路径，都需要保留来源并检查证据是否足够。完整原理见[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/00-RAG检索证据与评估知识笔记|RAG检索证据与评估知识笔记]]。
 
 第一次必须掌握 RAG、知识库、Chunk、Embedding Model、Vector Store、Retriever、Reranker 和 Context Assembly。
 
@@ -60,7 +60,7 @@ RAG 负责“按请求提供外部证据”，不自动保证检索正确、证�
 > [!tip] 大白话理解（Plain-language Intuition）
 > RAG 像开卷考试：检索系统负责找资料，生成模型负责依据资料组织答案。找错页是检索问题，看到了正确页却答错是生成问题。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 2. 知识库、关系型数据库与向量数据库
 
@@ -99,7 +99,7 @@ PDF
 - 页眉页脚、乱码、重复文本和空内容会污染检索。没有可用文本层的扫描PDF需要光学字符识别（Optical Character Recognition, OCR）；已有OCR文本层时也要检查其质量；不能把解析得到的空字符串当成“没有内容”。
 - 解析失败应记录状态与原因，不应向索引写入空 Chunk。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### Chunking 策略（Chunking Strategies）
 
@@ -119,7 +119,7 @@ chunks = splitter.split_text(document_text)
 
 若要页码、权限和版本随块走，应使用带元数据的 Document 流程，而不只保存字符串列表。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 4. Embedding Pipeline、Index 与 Vector Store
 
@@ -159,7 +159,7 @@ Retriever 接收查询，返回候选文档或 Chunk 及分数。它负责高召
 - 查询与文档必须使用配套且语义空间兼容的编码方案、版本和预处理；非对称检索模型可分别使用查询与文档编码入口。维度相同不代表兼容。Top-K 是候选数量上限：太小可能漏证据，太大会增加噪声与重排成本。
 - Metadata Filter 应在检索阶段强制执行租户、权限、文档版本和时间条件，不能先跨用户召回再依赖模型忽略越权内容。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### BM25、向量检索与混合检索（BM25, Dense Retrieval, and Hybrid Search）
 
@@ -170,7 +170,7 @@ Retriever 接收查询，返回候选文档或 Chunk 及分数。它负责高召
 > [!tip] 大白话理解（Plain-language Intuition）
 > BM25 像按原词查目录，向量检索像按意思找近义内容。一个擅长“字面完全命中”，一个擅长“换了说法也能找到”，混合检索同时保留两条线索。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 6. Reranker（重排序器）
 
@@ -197,7 +197,7 @@ Reranker 不负责从全库高效搜索，也不负责生成答案。若 Retriev
 
 数据库内部可采用先过滤或先取候选再过滤的执行计划，影响召回与延迟；无论采用哪种计划，越权内容都不能离开可信检索边界进入模型或未获授权的重排服务。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### 一次召回与重排分别改变什么
 
@@ -237,7 +237,7 @@ evidence = ranked[:5]  # 取排序后的前 5 条；不足 5 条则全部保留�
 - 上下文组装应去除重复片段、保留来源边界、控制 Token 预算，并明确区分指令与不可信文档内容。
 - 引用必须指向真正支持结论的原文，不能只列“检索到的文档”。资料不足时应返回缺少的证据和可继续查询的方向，而不是编造答案。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 8. RAG 评估与故障分层（Evaluation and Failure Layers）
 
@@ -259,7 +259,7 @@ RAG 至少要分开评估：
   └─ 有：查 Prompt、上下文冲突、生成与引用
 ```
 
-完整诊断见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+完整诊断见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### 评测集、标注与数据隔离（Evaluation Sets, Labels, and Data Separation）
 
@@ -267,7 +267,7 @@ RAG 至少要分开评估：
 - 题型至少覆盖直接事实、跨段综合、歧义、时效冲突和无答案问题。开发集（Development Set）用于调参数，测试集（Test Set）只在方案固定后使用。
 - 评测用参考答案和相关性标签不能作为被测系统的额外提示；测试问题当然要作为查询输入，正常语料中的正确证据也应可以被检索。泄漏是把题库答案作为额外知识喂入，或绕过检索直接把标注的标准 Chunk 塞给生成器，却仍宣称测量了端到端检索效果。若故意提供标准证据，应明确这是只评生成的对照实验。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### Recall@K、MRR 与 NDCG（Retrieval Metrics）
 
@@ -288,21 +288,21 @@ print(recall_at_3, reciprocal_rank)  # 输出: 0.5 0.5
 
 没有相关文档的拒答样本不能直接套用分母为零的 Recall；应单列拒答指标和明确评测约定。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### 生成正确性、忠实度、引用与拒答（Correctness, Faithfulness, Citations, and Abstention）
 
 - 正确性（Correctness）比较答案与可信事实；忠实度（Faithfulness）检查答案陈述是否得到提供上下文支持；引用准确性检查引用片段是否真正支撑相邻结论。
 - 无答案评测检查证据不足时是否拒答。模型可能正确地引用了材料，却回答了错误问题；也可能答案事实正确，但不受本次上下文支持，因此指标必须分开。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### LLM-as-a-Judge 与人工抽查（LLM-as-a-Judge and Human Review）
 
 - LLM-as-a-Judge 使用模型按量表评价答案，适合大规模初筛复杂语言质量，但会受提示、模型偏好、答案长度、位置和自我偏好影响。
 - 量表必须定义评分标准和示例；评审模型、版本和 Prompt 应固定并记录；关键样本和分歧样本需要人工抽查。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### Bad Case 分类与受控实验（Bad-case Taxonomy and Controlled Experiments）
 
@@ -310,11 +310,11 @@ print(recall_at_3, reciprocal_rank)  # 输出: 0.5 0.5
 - 每次实验只改变少量变量，记录数据版本、模型、Chunk 配置、Top-K、重排、Prompt、随机参数、指标、延迟和成本。
 - 回归测试（Regression Test）检查已覆盖案例是否因改动退化；通过这些案例不保证所有未覆盖请求都正确。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 9. 框架位置（Framework Placement）
 
-LlamaIndex 偏向连接数据、Document/Node、索引、Retriever 和 Query Engine；LangChain 可组合模型、Retriever、Tool 和工作流。框架简化对象连接，但不会替你决定 Chunk 策略、权限模型和评估标准。实践见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|06-RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]] 与 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|01-Milvus 向量存储与检索（Milvus Vector Storage and Retrieval）]]。
+LlamaIndex 偏向连接数据、Document/Node、索引、Retriever 和 Query Engine；LangChain 可组合模型、Retriever、Tool 和工作流。框架简化对象连接，但不会替你决定 Chunk 策略、权限模型和评估标准。实践见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|06-RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]] 与 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|01-Milvus 向量存储与检索（Milvus Vector Storage and Retrieval）]]。
 
 **知识库平台（Knowledge-base Platform）**在检索组件上增加资料上传、解析配置、权限、版本、评估和应用发布界面；它是产品层，不等于某个 Vector Store。
 
@@ -323,7 +323,7 @@ LlamaIndex 偏向连接数据、Document/Node、索引、Retriever 和 Query Eng
 - 无大型框架版本用于理解并测试每个接口：解析器、切块器、Embedder、Retriever、Reranker 和 Generator。
 - LangChain 或 LlamaIndex 可提供连接器、索引封装、工作流和追踪集成，但抽象层可能随版本变化。业务代码应依赖自己的稳定接口，并保留替换核心组件的能力。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 深入资料：[pgvector 混合检索与重排说明](https://github.com/pgvector/pgvector#hybrid-search)。
 

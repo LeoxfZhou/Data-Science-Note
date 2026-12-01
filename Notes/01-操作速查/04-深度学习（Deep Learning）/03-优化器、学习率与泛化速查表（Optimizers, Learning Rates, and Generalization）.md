@@ -106,8 +106,8 @@ print(torch.equal(d(x),x))
 ```
 ## 高频工作模式（Common Workflows）
 
-- AMP 累积窗口保持同一个 Scale，窗口结束才 unscale、裁剪、step、update；避免将还原后的梯度与新缩放梯度混加。尾批按有效样本/Token 数核对权重，成功更新步与 Micro Step 分开计数。详见 [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复#2. 加入AMP，检查的是顺序而不只是能否运行|累积顺序与算例]]。
-- DeepSpeed 默认托管累积时每个 Micro Step 调 engine.step，不额外手动更新；ZeRO 检查点所有 Rank 协同保存/恢复，ZeRO-3 恢复前重新初始化 Engine。Adapter/完整权重文件不替代完整训练状态。详见 [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复#6. 保存权重和恢复训练不是同一件事|检查点边界]]。
+- AMP 累积窗口保持同一个 Scale，窗口结束才 unscale、裁剪、step、update；避免将还原后的梯度与新缩放梯度混加。尾批按有效样本/Token 数核对权重，成功更新步与 Micro Step 分开计数。详见 [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复#2. 加入AMP，检查的是顺序而不只是能否运行|累积顺序与算例]]。
+- DeepSpeed 默认托管累积时每个 Micro Step 调 engine.step，不额外手动更新；ZeRO 检查点所有 Rank 协同保存/恢复，ZeRO-3 恢复前重新初始化 Engine。Adapter/完整权重文件不替代完整训练状态。详见 [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复#6. 保存权重和恢复训练不是同一件事|检查点边界]]。
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，排查数据、损失和指标链路；小样本能过拟合不证明全流程正确。
 - **训练（Training）**：固定随机种子，记录数据版本、超参数、权重、指标与环境。
 - **验证（Validation）**：验证集只用于选型与调参，最终测试集只评估一次。
@@ -122,11 +122,11 @@ print(torch.equal(d(x),x))
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/04-参数初始化与梯度流|02-神经网络参数初始化与梯度流（Neural Network Initialization and Gradient Flow）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/06-泛化诊断与正则化|03-模型欠拟合、过拟合与泛化（Model Underfitting, Overfitting, and Generalization）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/05-归一化层与运行状态|04-批归一化与常见归一化方法（Batch Normalization and Common Normalization Methods）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/04-参数初始化与梯度流|02-神经网络参数初始化与梯度流（Neural Network Initialization and Gradient Flow）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/06-泛化诊断与正则化|03-模型欠拟合、过拟合与泛化（Model Underfitting, Overfitting, and Generalization）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/05-归一化层与运行状态|04-批归一化与常见归一化方法（Batch Normalization and Common Normalization Methods）]]
 ## 官方参考（Official References）
 - [PyTorch 文档](https://docs.pytorch.org/docs/stable/)
 

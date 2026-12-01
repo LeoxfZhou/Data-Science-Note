@@ -64,9 +64,9 @@ spec:
 # 本例没有Service，未定义稳定的服务访问入口。
 ```
 
-Secret 对象不是“默认已经端到端安全保管”的保证；还要配置访问控制与存储加密。生产服务需补资源请求、探针、版本固定及滚动策略。逐步讲义见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/02-Kubernetes：让副本、流量与更新持续协调|Kubernetes副本与流量协调]]。深入学习：[Kubernetes 概念](https://kubernetes.io/docs/concepts/)，容器前置见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+Secret 对象不是“默认已经端到端安全保管”的保证；还要配置访问控制与存储加密。生产服务需补资源请求、探针、版本固定及滚动策略。逐步讲义见[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/02-Kubernetes：让副本、流量与更新持续协调|Kubernetes副本与流量协调]]。深入学习：[Kubernetes 概念](https://kubernetes.io/docs/concepts/)，容器前置见 [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ## 数学基础（Mathematical Foundations）
 
@@ -83,24 +83,24 @@ y = x @ w
 print(y.tolist())  # 期望输出: [[8.0]]；(1, 2) @ (2, 1) -> (1, 1)
 ```
 
-梯度下降用 $w \leftarrow w-\eta\nabla L(w)$：$w$ 为参数，$\eta$ 为学习率，$L$ 为损失。减去梯度只是局部下降策略，步长过大仍可能发散。详细学习：[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|01-线性代数与张量运算（Linear Algebra and Tensor Operations）]]、[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|02-微积分、梯度与矩阵求导（Calculus, Gradients, and Matrix Calculus）]]、[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|03-概率、随机变量与常见分布（Probability, Random Variables, and Distributions）]]。
+梯度下降用 $w \leftarrow w-\eta\nabla L(w)$：$w$ 为参数，$\eta$ 为学习率，$L$ 为损失。减去梯度只是局部下降策略，步长过大仍可能发散。详细学习：[[Notes/数学（Mathematics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|01-线性代数与张量运算（Linear Algebra and Tensor Operations）]]、[[Notes/数学（Mathematics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|02-微积分、梯度与矩阵求导（Calculus, Gradients, and Matrix Calculus）]]、[[Notes/数学（Mathematics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|03-概率、随机变量与常见分布（Probability, Random Variables, and Distributions）]]。
 
-详细学习：[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|线性代数与张量运算（Linear Algebra and Tensor Operations）]]、[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|微积分、梯度与矩阵求导（Calculus, Gradients, and Matrix Calculus）]]、[[Notes/数据科学（Data Science）/02-数学与统计基础（Mathematics and Statistics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|概率、随机变量与常见分布（Probability, Random Variables, and Distributions）]]。
+详细学习：[[Notes/数学（Mathematics）/线性代数与张量运算/00-线性代数与张量运算知识笔记|线性代数与张量运算（Linear Algebra and Tensor Operations）]]、[[Notes/数学（Mathematics）/微积分与矩阵求导/00-微积分、梯度与矩阵求导知识笔记|微积分、梯度与矩阵求导（Calculus, Gradients, and Matrix Calculus）]]、[[Notes/数学（Mathematics）/概率与随机变量/00-概率、随机变量与常见分布知识笔记|概率、随机变量与常见分布（Probability, Random Variables, and Distributions）]]。
 
 ## ViT 与扩展算法（Vision Transformer and Advanced Algorithms）
 
 - ViT 把图像切成 Patch，映射为 Token 序列并使用 Transformer 编码。位置编码保留空间顺序，分类 Token 或池化表示用于分类。
 - **思考：ViT 为什么通常更依赖数据或预训练？**
 - **判断依据：**CNN 内置局部性和平移相关归纳偏置，ViT 的结构先验更弱，需要更多数据学习这些规律；大规模预训练后，ViT 可获得强表征能力。
-- **相关笔记**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+- **相关笔记**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 ### 动态规划、图与并查集（Dynamic Programming, Graphs, and Disjoint Sets）
 - 动态规划通过状态、转移和计算顺序复用重叠子问题；图算法处理节点关系与路径；并查集高效处理集合合并与连通查询；普通并查集不直接支持删边后的任意动态连通维护。
 - **思考：什么时候使用动态规划？**
 - **判断依据：**先定义能概括后续决策所需信息的状态、边界与合法依赖顺序，再复用子问题结果。优化型问题需要合适的最优子结构；计数或可达性DP并非在求最优值，不能把“最优”当作所有DP的必要目标。状态遗漏条件或依赖成环未处理时，缓存也不能修复错误转移。
-- **相关笔记**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#12. 并查集与持续合并]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/00-基础数据结构与算法知识笔记#11. 回溯与其他设计范式]]。
+- **相关笔记**：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#12. 并查集与持续合并]]、[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/04-图上的依赖、最短路径与最小连接]]、[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/00-基础数据结构与算法知识笔记#11. 回溯与其他设计范式]]。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
 
 ## 复习与推演（Recall and Walkthrough）
 

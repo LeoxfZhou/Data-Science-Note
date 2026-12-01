@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`jieba`、`jieba.analyse`、`jieba.posseg`。
 - **安装命令（Installation）**：`python -m pip install jieba`。
 - **用途（Purpose）**：中文分词、关键词提取与词性标注。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|02-Jieba 中文分词、词典、关键词与词性（Jieba Tokenization and Keywords）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|02-Jieba 中文分词、词典、关键词与词性（Jieba Tokenization and Keywords）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -67,7 +67,7 @@ print([(item.word, item.flag) for item in pseg.lcut("机器学习")])
 - **导入模块（Import Module）**：`gensim`。
 - **安装命令（Installation）**：`python -m pip install --upgrade gensim`。
 - **用途（Purpose）**：词典、词袋（Bag of Words, BoW）、TF-IDF、Word2Vec 与相似度检索。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/02-从词频计数到TF-IDF文档表示|03-Gensim 词典、词袋与 TF-IDF（Gensim Dictionary, BoW, and TF-IDF）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/02-从词频计数到TF-IDF文档表示|03-Gensim 词典、词袋与 TF-IDF（Gensim Dictionary, BoW, and TF-IDF）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -95,7 +95,7 @@ print(len(list(tfidf[corpus])))  # 输出: 2
 - **导入模块（Import Module）**：本地包使用`hanlp`；REST客户端从`hanlp_restful`导入`HanLPClient`，两者命名空间不同。
 - **安装命令（Installation）**：`python -m pip install hanlp`；REST 客户端为 `python -m pip install hanlp-restful`。
 - **用途（Purpose）**：分词、词性、命名实体识别、依存句法与多任务 NLP。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -144,7 +144,7 @@ print([token.text for token in doc])  # 输出: ['Data', 'science', 'works', '.'
 - **导入模块（Import Module）**：`fasttext`。
 - **安装命令（Installation）**：`python -m pip install fasttext`。
 - **用途（Purpose）**：子词词向量、监督文本分类和模型量化。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -168,7 +168,7 @@ import fasttext
 - **导入模块（Import Module）**：`wordcloud`。
 - **安装命令（Installation）**：`python -m pip install wordcloud`。
 - **用途（Purpose）**：按词频生成可视化词云；中文通常需要显式字体路径。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/01-从评论表到数据决策：文本语料探索与泄漏检查|01-文本语料探索性分析（Exploratory Text Corpus Analysis）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/01-从评论表到数据决策：文本语料探索与泄漏检查|01-文本语料探索性分析（Exploratory Text Corpus Analysis）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -290,16 +290,16 @@ print(round(f1_score(y,p,average="macro"),3))
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/00-文本表示与分词知识笔记|对应知识笔记与讲义入口]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/任务契约与学习路线/00-NLP任务与模型选择知识笔记|自然语言处理概览]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|NLP 预处理与信息抽取]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|Jieba 中文分词、词典、关键词与词性]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/02-从词频计数到TF-IDF文档表示|Gensim 词典、词袋与 TF-IDF]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|文本向量表示与 Word2Vec]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/01-从评论表到数据决策：文本语料探索与泄漏检查|文本语料探索性分析]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/03-分数究竟证明了什么：NLP任务基准与评测合同|NLP 标准数据集与任务基准]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/00-文本表示与分词知识笔记|对应知识笔记与讲义入口]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/任务契约与学习路线/00-NLP任务与模型选择知识笔记|自然语言处理概览]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|NLP 预处理与信息抽取]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/01-从原始文本到分词与实体边界|Jieba 中文分词、词典、关键词与词性]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/02-从词频计数到TF-IDF文档表示|Gensim 词典、词袋与 TF-IDF]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|文本向量表示与 Word2Vec]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/01-从评论表到数据决策：文本语料探索与泄漏检查|文本语料探索性分析]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/03-分数究竟证明了什么：NLP任务基准与评测合同|NLP 标准数据集与任务基准]]
 ## 官方参考（Official References）
 - [Hugging Face Tokenizer 文档](https://huggingface.co/docs/transformers/main_classes/tokenizer)
 - [Jieba 官方仓库](https://github.com/fxsjy/jieba)

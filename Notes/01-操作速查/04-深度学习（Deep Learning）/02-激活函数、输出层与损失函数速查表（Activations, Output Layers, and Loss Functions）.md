@@ -121,9 +121,9 @@ print(nn.MSELoss()(pred,y).item())
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择#4. 先问标签是什么意思，再选损失|03-神经网络损失函数与输出契约（Neural Network Loss Functions and Output Contracts）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择|02-神经网络激活函数（Neural Network Activation Functions）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择#4. 先问标签是什么意思，再选损失|03-神经网络损失函数与输出契约（Neural Network Loss Functions and Output Contracts）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/02-激活函数、输出与损失的选择|02-神经网络激活函数（Neural Network Activation Functions）]]
 ## 官方参考（Official References）
 - [PyTorch 文档](https://docs.pytorch.org/docs/stable/)
 

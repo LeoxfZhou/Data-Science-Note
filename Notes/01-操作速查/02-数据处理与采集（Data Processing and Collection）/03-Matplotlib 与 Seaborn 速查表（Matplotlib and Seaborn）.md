@@ -19,7 +19,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`matplotlib`，常用 `matplotlib.pyplot as plt`。
 - **安装命令（Installation）**：`python -m pip install -U matplotlib`。
 - **用途（Purpose）**：底层绘图、坐标轴精细控制、导出静态图。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -41,7 +41,7 @@ plt.close(fig)
 - **导入模块（Import Module）**：`seaborn`，惯例别名为 `sns`。
 - **安装命令（Installation）**：`python -m pip install -U seaborn`。
 - **用途（Purpose）**：基于 DataFrame 的统计可视化与语义映射。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]中的长表、统计聚合与分面章节。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]中的长表、统计聚合与分面章节。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -230,14 +230,14 @@ plt.close(fig)
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/01-四个损失值怎样变成一张图：对象与生命周期|对象与生命周期]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/02-同一颜色为什么不代表同一个数：选图与视觉编码|选图与颜色]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/03-两条曲线怎样让人读懂：坐标、布局与交付|布局与完整绘图函数]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/04-四条记录为什么只剩两个点：统计聚合与分面|聚合与分面]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/05-柱子越高概率越大吗：分布、密度与区间|分布与区间]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/06-换刻度会改变数据吗：日期、双轴与栅格|日期与辅助坐标]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/01-四个损失值怎样变成一张图：对象与生命周期|对象与生命周期]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/02-同一颜色为什么不代表同一个数：选图与视觉编码|选图与颜色]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/03-两条曲线怎样让人读懂：坐标、布局与交付|布局与完整绘图函数]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/04-四条记录为什么只剩两个点：统计聚合与分面|聚合与分面]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/05-柱子越高概率越大吗：分布、密度与区间|分布与区间]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/06-换刻度会改变数据吗：日期、双轴与栅格|日期与辅助坐标]]
 
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/数据可视化与图形表达/00-数据可视化与图形表达知识笔记|Matplotlib 数据可视化]]
 ## 官方参考（Official References）
 - [Matplotlib Axes 指南](https://matplotlib.org/stable/users/explain/axes/index.html)
 - [Seaborn lineplot](https://seaborn.pydata.org/generated/seaborn.lineplot.html)

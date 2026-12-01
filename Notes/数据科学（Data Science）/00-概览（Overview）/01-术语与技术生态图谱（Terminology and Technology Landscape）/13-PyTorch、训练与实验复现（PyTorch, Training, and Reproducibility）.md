@@ -15,7 +15,7 @@ updated: 2026-09-29
 
 适合已经接触过相关技术、需要恢复功能与操作思路的读者。前置是基本 Python 阅读能力；先读每节的场景与机制，再推演最小示例，完整实现沿小节末尾的详细笔记链接继续学习。
 
-完整概念与逐步讲义见[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/张量形状与数据批次/00-张量形状与数据批次知识笔记|张量形状与数据批次]]及[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证]]。
+完整概念与逐步讲义见[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/张量形状与数据批次/00-张量形状与数据批次知识笔记|张量形状与数据批次]]及[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/00-神经网络学习与训练验证知识笔记|神经网络学习与训练验证]]。
 
 ## PyTorch 设备、驱动与 CUDA（PyTorch Device, Driver, and CUDA）
 
@@ -35,7 +35,7 @@ x = torch.ones(2, 3, device=device)
 
 张量`x.to(device)`需接住返回值；`Module.to()`会迁移参数与已注册缓冲区并返回模块本身，不会自动移动外部标签、数据集或所有普通属性。MPS、CUDA 和 CPU 的可用算子及精度支持也可能不同。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|PyTorch 张量基础（PyTorch Tensor Fundamentals）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|Git、Linux 与 GPU 工程环境（Git, Linux, and GPU Environments）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|PyTorch 张量基础（PyTorch Tensor Fundamentals）]]、[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|Git、Linux 与 GPU 工程环境（Git, Linux, and GPU Environments）]]。
 
 ## 性能计时与基准测试（Timing and Benchmarking）
 
@@ -58,7 +58,7 @@ elapsed = time.perf_counter() - start
 
 不要为 CPU 或 MPS 直接照搬 CUDA 同步调用。重复测量时固定输入规模、模型模式和设备，并说明是否包含传输。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/03-TensorRT：从模型图到硬件执行计划|TensorRT Engine、INT8 校准与基准测试（TensorRT Engines, INT8 Calibration, and Benchmarking）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/03-TensorRT：从模型图到硬件执行计划|TensorRT Engine、INT8 校准与基准测试（TensorRT Engines, INT8 Calibration, and Benchmarking）]]。
 
 ## 张量、形状、数据类型与设备（Tensor, Shape, Dtype, and Device）
 
@@ -77,7 +77,7 @@ print(mean.tolist())  # 期望输出: [1.0, 4.0]
 
 `reshape` 改变元素组织，`transpose` 交换轴；两者不能只看最终尺寸就互相替代。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|PyTorch 张量基础（PyTorch Tensor Fundamentals）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|PyTorch 张量基础（PyTorch Tensor Fundamentals）]]。
 
 ## Dataset、DataLoader 与 Batch（Dataset, DataLoader, and Batch）
 
@@ -97,7 +97,7 @@ print(sizes)  # 期望输出: [2, 2, 1]
 
 若默认组批遇到不同长度张量而失败，首先检查样本形状与 collate_fn，不应通过随意删除样本来解决。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
 
 ## 训练、验证与测试流程（Training, Validation, and Testing Flow）
 
@@ -120,7 +120,7 @@ optimizer.step()
 
 这里清梯度放在前向之前，和“计算损失后、反向之前清空”在普通训练中都可行；关键是不能在梯度累积尚未完成时清掉需要保留的梯度。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
 
 ## train()、eval() 与梯度控制（Training Mode, Evaluation Mode, and Gradient Control）
 
@@ -140,7 +140,7 @@ with torch.no_grad():
 
 `eval()` 不会自动加载最佳检查点；那是另一个显式加载步骤。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
 
 ## 可复现性、泛化与数据问题（Reproducibility, Generalization, and Data Problems）
 
@@ -158,28 +158,28 @@ best_epoch = min(range(len(valid_loss)), key=valid_loss.__getitem__) + 1
 print(best_epoch)  # 输出: 2；最后一轮训练更好但验证反而恶化。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/06-泛化诊断与正则化|模型欠拟合、过拟合与泛化（Model Underfitting, Overfitting, and Generalization）]]、[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏（Experimental Workflow and Data Leakage）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/06-泛化诊断与正则化|模型欠拟合、过拟合与泛化（Model Underfitting, Overfitting, and Generalization）]]、[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏（Experimental Workflow and Data Leakage）]]。
 
 ## 典型项目模型追问（Common Project-model Questions）
 ### BP 网络与 MNIST（BP Network and MNIST）
 - **原理**：全连接层产生 logits，损失函数衡量预测与标签差异，反向传播依据链式法则计算梯度。
 - **思考：为什么保存验证集最佳模型，而不是最后一轮模型？**
 - **判断依据：**最后一轮可能已经过拟合；按预先定义的验证指标保存最佳检查点，能把模型选择与测试集隔离。
-- **相关笔记**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|03-基于 NumPy 的三层 BP 神经网络（Three-layer BP Neural Network with NumPy）]]。
+- **相关笔记**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/03-用NumPy验证神经网络学习|03-基于 NumPy 的三层 BP 神经网络（Three-layer BP Neural Network with NumPy）]]。
 
 ### AlexNet、ResNet 与迁移学习（AlexNet, ResNet, and Transfer Learning）
 - **原理**：卷积提取局部共享特征，池化或步幅压缩空间；残差连接让网络学习残差映射并提供更直接的梯度路径；迁移学习复用预训练表征。
 - **思考：冻结主干和微调主干如何选择？**
 - **判断依据：**数据少、领域相近或算力有限时先冻结主干，只训练分类头；数据更多、领域差异较大时逐步解冻并使用较小学习率，同时监控过拟合和灾难性遗忘。
-- **相关笔记**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/01-从早期分类网络到深层与多尺度特征#2. 图片变复杂以后：AlexNet|02-AlexNet 与大规模 GPU 视觉训练（AlexNet and Large-scale GPU Vision Training）]]、[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|05-ResNet 残差学习与快捷连接（ResNet Residual Learning and Shortcut Connections）]]。
+- **相关笔记**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/01-从早期分类网络到深层与多尺度特征#2. 图片变复杂以后：AlexNet|02-AlexNet 与大规模 GPU 视觉训练（AlexNet and Large-scale GPU Vision Training）]]、[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN骨干结构与取舍/02-深层网络怎样保留与复用信息|05-ResNet 残差学习与快捷连接（ResNet Residual Learning and Shortcut Connections）]]。
 
 ### 语言建模与生成策略（Language Modeling and Decoding）
 - **原理**：因果语言模型根据此前 Token 预测下一个 Token。Greedy 每步选最高概率；Temperature 调整分布尖锐度；Top-k 和 Top-p 限制候选集合。
 - **思考：为什么生成会重复？**
 - **判断依据：**模型可能进入高概率循环，过低 Temperature 或过窄候选集合会加剧确定性重复；训练数据、上下文和停止条件也有影响。可调整采样、重复惩罚、停止序列，并检查提示与模型能力。
-- **相关笔记**：[[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/05-Transformer 语言模型（Transformer Language Model）|05-Transformer 语言模型（Transformer Language Model）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
+- **相关笔记**：[[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/05-Transformer 语言模型（Transformer Language Model）|05-Transformer 语言模型（Transformer Language Model）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 ## Hugging Face Trainer（Hugging Face Trainer）
 
@@ -195,9 +195,9 @@ trainer = Trainer(model=model, args=args,
 # 执行 trainer.train() 才会训练并可能写检查点，耗时与资源由任务决定。
 ```
 
-`args` 是 TrainingArguments 实例，控制批次、学习率、保存与评估策略；不同任务还要提供数据整理和指标逻辑。详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
+`args` 是 TrainingArguments 实例，控制批次、学习率、保存与评估策略；不同任务还要提供数据整理和指标逻辑。详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers（Hugging Face Transformers）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers（Hugging Face Transformers）]]。
 
 ## 论文阅读与实验复现（Paper Reading and Experiment Reproduction）
 
@@ -205,7 +205,7 @@ trainer = Trainer(model=model, args=args,
 - 区分论文报告配置与代码仓库默认配置；记录数据版本、随机种子、硬件、依赖、指标计算和偏差。
 - 复现失败也要报告与论文的差异和排查证据，不能只挑选成功结果。
 
-详细学习：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏（Experimental Workflow and Data Leakage）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏（Experimental Workflow and Data Leakage）]]。
 
 深入资料：[Hugging Face Trainer](https://huggingface.co/docs/transformers/trainer)。
 

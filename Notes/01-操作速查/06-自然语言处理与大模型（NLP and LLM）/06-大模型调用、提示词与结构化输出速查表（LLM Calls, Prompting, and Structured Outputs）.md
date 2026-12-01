@@ -24,14 +24,14 @@ verified_at: 2026-09-26
 - 无证据、截断、拒绝和无效结构必须分开处理；修复次数与总时间有上限，不用伪造字段把失败包装成成功。
 - 原始 Prompt/响应可能敏感，默认只记错误类别、版本与请求标识。模型自报 confidence 高不等于事实已经核验。
 
-离线消息例子与完整校验函数：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验#1. 先说清任务，再用例子划清边界|Few-shot 消息构造]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验#3. 回答还要过三道门：解析、字段与业务证据|三层校验]]。
+离线消息例子与完整校验函数：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验#1. 先说清任务，再用例子划清边界|Few-shot 消息构造]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验#3. 回答还要过三道门：解析、字段与业务证据|三层校验]]。
 
 ## 2. OpenAI Python SDK（OpenAI Python SDK）
 - **安装包（Distribution）**：`openai`。
 - **导入模块（Import Module）**：`openai`；当前客户端入口为 `from openai import OpenAI, AsyncOpenAI`。
 - **安装命令（Installation）**：`python -m pip install -U openai`。
 - **用途（Purpose）**：调用 Responses、Chat Completions、Embeddings、Files 等 OpenAI 或兼容接口。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -61,7 +61,7 @@ client = OpenAI(
 - **导入模块（Import Module）**：`vllm`；常用服务入口为 `vllm serve`。
 - **安装命令（Installation）**：按 vLLM 官方 GPU/平台矩阵安装 `vllm`，不能跨 CUDA/PyTorch 构建机械复制 wheel。
 - **用途（Purpose）**：高吞吐本地/服务器大模型推理，并暴露 OpenAI 兼容 HTTP API。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]。
 
 ```bash
 vllm serve /models/local-model --host 127.0.0.1 --port 8000 --api-key "$VLLM_API_KEY"
@@ -72,7 +72,7 @@ vllm serve /models/local-model --host 127.0.0.1 --port 8000 --api-key "$VLLM_API
 
 用替身分别注入认证、限流、超时、模型不可用、畸形返回与截断；断言类别、调用次数和实际模型标识，不能只有成功文本测试。Mock 证明应用如何处理预设结果，不证明实际 SDK 错误映射、供应商质量或计费。
 
-可运行的离线矩阵：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/03-怎样证明改动没有破坏行为：测试替身与失败合同#5. 一个“模型失败”太模糊：保留类别与完成状态|模型适配器失败测试]]。
+可运行的离线矩阵：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/03-怎样证明改动没有破坏行为：测试替身与失败合同#5. 一个“模型失败”太模糊：保留类别与完成状态|模型适配器失败测试]]。
 
 ### 流式交付不是完成证明（Stream Completion Contract）
 
@@ -81,7 +81,7 @@ vllm serve /models/local-model --host 127.0.0.1 --port 8000 --api-key "$VLLM_API
 - 取消需继续向上抛出并关闭事件源；本地关闭不保证远端停止计费。下游慢时限制队列/读取，且设置总输出与超时上限。
 - 收尾或校验失败不能提交完整结果；半成品与新请求不能直接拼接。
 
-独立离线示例：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/03-流式响应：从增量文字到可靠结束#1. 先显示一点：文字增量还不是完整结果|流式状态与取消收尾]]。
+独立离线示例：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/03-流式响应：从增量文字到可靠结束#1. 先显示一点：文字增量还不是完整结果|流式状态与取消收尾]]。
 
 ## 请求、消息与参数（Requests, Messages, and Parameters）
 系统约束、用户数据和工具结果分角色隔离；不把不可信文本当指令。
@@ -216,15 +216,15 @@ except ValidationError: print("invalid")
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数]]、[[Notes/数据科学（Data Science）/00-概览（Overview）/01-术语与技术生态图谱（Terminology and Technology Landscape）/05-大语言模型推理、量化与运行时术语（LLM Inference, Quantization, and Runtimes）|大语言模型推理、量化与运行时术语]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|提示词、结构化输出与 LCEL]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、Python SDK 与 LangChain 集成]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]
 ## 官方参考（Official References）
 - [OpenAI API 快速开始](https://platform.openai.com/docs/quickstart)
 - [vLLM 官方文档](https://docs.vllm.ai/)

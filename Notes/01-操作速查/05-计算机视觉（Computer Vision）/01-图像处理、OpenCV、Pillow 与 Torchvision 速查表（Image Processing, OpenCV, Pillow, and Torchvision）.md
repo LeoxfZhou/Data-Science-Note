@@ -22,7 +22,7 @@ OpenCV 默认 BGR，Pillow 常用 RGB，Torchvision 张量通常为 `(C,H,W)`；
 - **导入模块（Import Module）**：`cv2`。
 - **安装命令（Installation）**：`python -m pip install -U opencv-python`。
 - **用途（Purpose）**：图像/视频读取、颜色转换、几何变换、滤波、特征与传统视觉算法。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|03-OpenCV 图像处理原理（OpenCV Image Processing Principles）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|03-OpenCV 图像处理原理（OpenCV Image Processing Principles）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -45,7 +45,7 @@ print(rgb.tolist())  # 输出: [[[0, 0, 255]]]
 - **导入模块（Import Module）**：`PIL`。
 - **安装命令（Installation）**：`python -m pip install -U Pillow`。
 - **用途（Purpose）**：图像文件解码、模式转换、裁剪、缩放、绘制与保存。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -67,7 +67,7 @@ print(image.mode, image.size, image.getpixel((0, 0)))  # 输出: RGB (2, 1) (255
 - **导入模块（Import Module）**：`torchvision`。
 - **安装命令（Installation）**：按 PyTorch 官方安装选择器安装匹配的 `torch torchvision` 组合。
 - **用途（Purpose）**：视觉数据集、图像/视频变换、预训练模型和检测算子。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -90,7 +90,7 @@ print(y.flatten().tolist())  # 输出: [0.0, -0.5, -1.0]
 - **导入模块（Import Module）**：`albumentations`，惯例别名为 `A`。
 - **安装命令（Installation）**：`python -m pip install -U albumentations`。
 - **用途（Purpose）**：对图像、边界框、关键点和分割掩码执行同步增强。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]] 中的同步增强原则；Albumentations具体接口另查文末官方参考。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]] 中的同步增强原则；Albumentations具体接口另查文末官方参考。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -237,17 +237,17 @@ print(scaled.tolist(), z.tolist())
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|图像输入、区域与特征：概念参考]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/00-CNN分类与特征知识笔记#1. 图像、通道与分类输入|模型输入与增强：概念参考]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/01-从图像文件到颜色与坐标|文件、颜色与几何讲义]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/02-从噪声像素到边缘与区域|滤波、形态学与边缘讲义]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|变换、模型输入与同步标注讲义]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|图像输入、区域与特征：概念参考]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/00-CNN分类与特征知识笔记#1. 图像、通道与分类输入|模型输入与增强：概念参考]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/01-从图像文件到颜色与坐标|文件、颜色与几何讲义]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/02-从噪声像素到边缘与区域|滤波、形态学与边缘讲义]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|变换、模型输入与同步标注讲义]]
 
 以下旧路径继续保留兼容与尚未切换的来源入口：
 
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|02-OpenCV Python 工具箱（OpenCV Python Toolbox）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|03-OpenCV 图像处理原理（OpenCV Image Processing Principles）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|02-OpenCV Python 工具箱（OpenCV Python Toolbox）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/00-图像输入、区域与特征知识笔记|03-OpenCV 图像处理原理（OpenCV Image Processing Principles）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/图像输入与经典处理链/04-从图像变换到模型输入与同步标注|04-Pillow 与 Torchvision 图像变换（Pillow and Torchvision Image Transforms）]]
 ## 官方参考（Official References）
 - [OpenCV Python 教程](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html)
 - [Pillow 文档](https://pillow.readthedocs.io/)

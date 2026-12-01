@@ -19,7 +19,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`jupyterlab`、`ipykernel`；通常通过 CLI 启动而非在业务代码中导入。
 - **安装命令（Installation）**：`python -m pip install -U jupyterlab ipykernel`。
 - **用途（Purpose）**：JupyterLab 提供交互式开发界面，ipykernel提供Python执行内核；install子命令另行注册启动规格，注册不等于已选择或启动。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记#2. 环境隔离、依赖声明与重建证据|环境隔离、依赖与重建]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记#2. 环境隔离、依赖声明与重建证据|环境隔离、依赖与重建]]。
 
 |功能（Operation）|实际写法（Usage）|返回值与状态变化|
 |---|---|---|
@@ -193,7 +193,7 @@ with StringIO('{"id":1}\ninvalid\n{"id":2}\n') as stream:
 # {'id': 2}
 ```
 
-写出时用 `json.dumps(record, ensure_ascii=False) + "\n"`，不要使用多行缩进。逐行处理仍须限制单条大小、避免下游累计全部结果；文件关闭前必须完成消费。完整清洗与错误策略见 [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记#9. JSON、JSONL、CSV与记录合同|JSONL 数据合同]]。
+写出时用 `json.dumps(record, ensure_ascii=False) + "\n"`，不要使用多行缩进。逐行处理仍须限制单条大小、避免下游累计全部结果；文件关闭前必须完成消费。完整清洗与错误策略见 [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记#9. JSON、JSONL、CSV与记录合同|JSONL 数据合同]]。
 
 ## 日志、命令行与配置（Logging, CLI, and Configuration）
 命令行参数承载显式配置；日志用于诊断，不得记录密码或令牌。
@@ -311,7 +311,7 @@ python -m pip --version
 
 直接依赖声明→解析/锁定→干净环境安装→最小导入/项目检查，各步产物不同。`pip freeze`是环境快照，不推断项目依赖；`pip install -r`不自动删除所有清单外包。新版本Conda导出参数按本机`conda export --help`确认，传统env export条目保留供既有版本使用。
 
-完整机制与步骤：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|从解释器身份到环境重建]]。依据：[Conda导出](https://docs.conda.io/projects/conda/en/stable/commands/export.html)、[IPython内核](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)。本次仅核对环境相关条目，未执行安装、注册、启动或删除命令。
+完整机制与步骤：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|从解释器身份到环境重建]]。依据：[Conda导出](https://docs.conda.io/projects/conda/en/stable/commands/export.html)、[IPython内核](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)。本次仅核对环境相关条目，未执行安装、注册、启动或删除命令。
 
 ### Conda 镜像配置与诊断
 
@@ -371,12 +371,12 @@ URL 不要包在 `<...>` 中交给 Shell，尖括号有重定向含义。安装�
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记#2. 环境隔离、依赖声明与重建证据|环境隔离、依赖与重建]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记#2. 环境隔离、依赖声明与重建证据|环境隔离、依赖与重建]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
 ## 官方参考（Official References）
 - [Python 3 文档](https://docs.python.org/3/)

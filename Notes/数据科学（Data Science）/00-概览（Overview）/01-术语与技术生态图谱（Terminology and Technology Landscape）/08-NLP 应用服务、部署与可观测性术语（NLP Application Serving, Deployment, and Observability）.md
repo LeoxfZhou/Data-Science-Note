@@ -33,7 +33,7 @@ updated: 2026-09-29
 
 第一次必须掌握 API、网关、应用服务与模型服务、容器、Queue、Cache、Timeout、Retry、Rate Limit、Circuit Breaker、Load Balancer 和 Observability。
 
-完整机制可按问题进入[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务]]或[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|交付安全与运行恢复]]。
+完整机制可按问题进入[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|API身份与后台任务]]或[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|交付安全与运行恢复]]。
 
 ## 1. API、SDK 与 OpenAI-compatible API
 
@@ -54,7 +54,7 @@ updated: 2026-09-29
 → SDK 转成语言对象
 ```
 
-SDK 不是服务本身；卸载 SDK 不会让远端 API 消失。兼容接口也不保证所有模型名、参数、流事件和 Tool Calling 细节完全一致。详见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+SDK 不是服务本身；卸载 SDK 不会让远端 API 消失。兼容接口也不保证所有模型名、参数、流事件和 Tool Calling 细节完全一致。详见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ### HTTP、超时、幂等与退避（HTTP, Timeouts, Idempotency, and Backoff）
 
@@ -62,14 +62,14 @@ SDK 不是服务本身；卸载 SDK 不会让远端 API 消失。兼容接口也
 - 连接超时（Connect Timeout）限制建立连接的等待；读取超时（Read Timeout）常限制相邻数据到达之间的等待，具体语义依客户端。它不一定覆盖整个下载或多次重试，端到端还需总时间预算。例如[Requests的timeout](https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts)不是完整响应下载的总时限。
 - 幂等（Idempotency）表示同一请求重复执行的预期业务效果与一次相同，不要求响应码或日志完全相同。重试非幂等写操作需真正实现去重、原子认领等保护；只传一个名为幂等键的字段不够。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载]]。
+详细学习：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载]]。
 
 ### Provider 抽象与模型 API（Provider Abstraction and Model APIs）
 
 - Provider 抽象应统一应用真正依赖的能力，例如普通生成、流式生成、结构化输出、模型标识、Token 统计和错误分类，而不是强行假设所有供应商参数完全相同。
 - 适配层负责把供应商响应转换为内部数据结构，并保留原始请求 ID、模型版本和结束原因，便于追踪。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 2. API Gateway 与反向代理（Gateway and Reverse Proxy）
 
@@ -141,7 +141,7 @@ docker run --name recall-web -d -p 127.0.0.1:8080:80 nginx:alpine
 
 这里只演示端口，未保存业务数据。数据库数据应另挂卷；Docker Desktop 的 Linux 容器通常运行在受管理的 Linux 虚拟机中。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ### Dockerfile、.dockerignore 与最小权限（Dockerfile, Build Context, and Least Privilege）
 
@@ -149,7 +149,7 @@ docker run --name recall-web -d -p 127.0.0.1:8080:80 nginx:alpine
 - `.dockerignore` 缩小构建上下文，避免 `.git`、虚拟环境、缓存、数据集、密钥和本机配置进入镜像。
 - 多阶段构建（Multi-stage Build）可把编译工具留在构建阶段，只复制运行产物到最终镜像。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ### Docker Compose、网络、健康检查与持久化（Compose, Networking, Health Checks, and Persistence）
 
@@ -174,14 +174,14 @@ volumes:
 
 这是 PostgreSQL 17 的路径示例，不应不查版本就改用任意新主版本。Compose 可以通过健康检查及 `condition: service_healthy` 等待依赖健康，但应用仍要处理依赖之后变得不可用。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ### CI/CD、质量门禁与回滚（CI/CD, Quality Gates, and Rollback）
 
 - 持续集成（Continuous Integration, CI）在提交或合并请求上自动执行 lint、类型检查和测试；持续交付/部署（Continuous Delivery/Deployment, CD）把通过验证的同一构建产物推进到环境。
 - 失败测试应阻止发布。密钥通过 CI Secret 注入，不能写入仓库或打印到日志。回滚应使用已知可用的不可变镜像或版本，而不是在线手改容器；还要核对数据Schema、配置与模型兼容，换回镜像不会撤销已经发生的外部副作用。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ## 5. 同步、异步、Queue 与 Worker
 
@@ -240,14 +240,14 @@ Queue 能削峰和解耦，但会引入重复投递、顺序、幂等和状态�
 - 常见错误包括鉴权、限流、连接、读取超时、无效请求、内容安全拒绝、模型不可用和无效结构化输出。
 - 记录模型、供应商、请求 ID、延迟、输入/输出 Token、结束原因和错误类别；不要记录密钥或默认记录完整敏感 Prompt。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ### 超时、重试、并发、缓存与降级（Timeouts, Retries, Concurrency, Caching, and Degradation）
 
 - 每个下游调用需要连接、读取和总时间预算；重试必须有限且只处理适合的短暂故障；并发上限保护数据库、模型与自身资源。
 - 缓存适合重复且允许陈旧的结果，Key 必须包含模型、参数、权限域和知识版本。降级策略可以是返回检索结果、切换明确标记的模型或稍后重试，不能静默伪造完整成功。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ## 8. Rate Limit、Quota 与 Circuit Breaker
 
@@ -295,7 +295,7 @@ Queue 能削峰和解耦，但会引入重复投递、顺序、幂等和状态�
 - 普通响应在模型完成后一次返回，接口简单但首字节延迟较高；流式响应逐块传输，可降低用户感知等待，但必须处理断开、取消、半成品、背压和最终统计。
 - 服务端发送事件（Server-Sent Events, SSE）适合服务器单向推送文本事件；WebSocket 适合需要双向持续通信的场景。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 11. Logs、Metrics、Traces 与 Observability
 
@@ -342,7 +342,7 @@ Queue 能削峰和解耦，但会引入重复投递、顺序、幂等和状态�
 > [!tip] 大白话理解（Plain-language Intuition）
 > 指标告诉你“系统整体哪里不对”，追踪告诉你“这一次请求卡在哪一步”，日志告诉你“那一步具体发生了什么”。三者相互补充。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ### 从“用户说很慢”走到可检验结论
 
@@ -355,7 +355,7 @@ request_id=r42, total=2400ms
 # 还需检查多个请求，不能由这一条记录推断全系统瓶颈。
 ```
 
-这不是实际压测结果，也不能由一次轨迹推出 p95。并行子步骤的耗时不能简单相加当总延迟；Token 和费用也应说明计数来源，日志中不保留原始密钥。详见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+这不是实际压测结果，也不能由一次轨迹推出 p95。并行子步骤的耗时不能简单相加当总延迟；Token 和费用也应说明计数来源，日志中不保留原始密钥。详见 [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 追踪采样与记录范围见[OpenTelemetry Sampling](https://opentelemetry.io/docs/concepts/sampling/)；采样后的轨迹不能直接当作全部请求的无偏统计。
 

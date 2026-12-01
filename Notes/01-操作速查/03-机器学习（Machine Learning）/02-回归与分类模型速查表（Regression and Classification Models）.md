@@ -146,7 +146,7 @@ print(params["C"], params["max_iter"])
 - 提高阈值使固定分数上的报正集合缩小，召回不增，精确率却不保证提高。校准改概率映射，阈值改行动，类别权重改训练目标，不能相互替代。
 - `SGDClassifier.partial_fit`首调用声明完整classes；一次调用不保证收敛，特征编号与缩放状态须维持可解释的一致性。
 
-完整知识：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/线性回归与正则化/00-线性回归与正则化知识笔记|线性回归与正则化]]、[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/逻辑回归与线性分类/00-逻辑回归与线性分类知识笔记|逻辑回归与线性分类]]。版本参数依据：[LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)。
+完整知识：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/线性回归与正则化/00-线性回归与正则化知识笔记|线性回归与正则化]]、[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/逻辑回归与线性分类/00-逻辑回归与线性分类知识笔记|逻辑回归与线性分类]]。版本参数依据：[LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -159,19 +159,19 @@ print(params["C"], params["max_iter"])
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/朴素贝叶斯与条件独立分类/00-朴素贝叶斯与条件独立分类知识笔记|朴素贝叶斯：条件独立、计数平滑与对数推断]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/近邻分类与距离投票/00-近邻分类与距离投票知识笔记|近邻分类：距离、投票、选 k 与失败边界]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/02-CIFAR-10分类训练与推理实践|CIFAR-10 图像分类实践]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|04-锚框、样本匹配与边界框回归（Anchors, Label Assignment, and Box Regression）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/朴素贝叶斯与条件独立分类/00-朴素贝叶斯与条件独立分类知识笔记|朴素贝叶斯：条件独立、计数平滑与对数推断]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/近邻分类与距离投票/00-近邻分类与距离投票知识笔记|近邻分类：距离、投票、选 k 与失败边界]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/决策树与集成学习/00-决策树与集成学习知识笔记|集成学习方法（Ensemble Learning Methods）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/CNN局部特征与分类/02-CIFAR-10分类训练与推理实践|CIFAR-10 图像分类实践]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|04-锚框、样本匹配与边界框回归（Anchors, Label Assignment, and Box Regression）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/04-从评论特征到fastText分类结果|FastText 文本分类与词向量]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/01-新闻主题分类实践（News Topic Classification Practice）|01-新闻主题分类实践（News Topic Classification Practice）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/02-RNN 人名语言分类器（RNN Name Language Classifier）|02-RNN 人名语言分类器（RNN Name Language Classifier）]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/自然语言处理（NLP）/07-电商评论情感分类演进（E-commerce Review Sentiment Classification Evolution）|07-电商评论情感分类演进（E-commerce Review Sentiment Classification Evolution）]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
 ## 官方参考（Official References）
 - [scikit-learn 用户指南](https://scikit-learn.org/stable/user_guide)

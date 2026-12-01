@@ -18,13 +18,13 @@ verified_at: 2026-10-02
 > 本页只整理公开、稳定或长期常用的接口。版本敏感行为以 `version_scope` 和文末官方文档为准；升级后核对受影响接口，重要疑点再做最小验证，不默认逐块运行；下列输出为条件成立时的预期，不是本机实测记录。
 ## 2. 包级安装与导入索引（Package Installation and Import Index）
 
-Trainer 快查：`Trainer(...)` 只构造；`train()` 更新参数；`evaluate()` 返回指标；`compute_metrics` 不替代训练损失。`processing_class` 不替你完成所有任务预处理，Collator 接样本列表返回批次张量。`save_model()` 用于导出，完整续训使用检查点与 `train(resume_from_checkpoint=path)`，同时核对数据和优化器状态。详见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/02-从原始样本到训练批次：Tokenizer、Datasets与Trainer#6. 批次交出去以后：Trainer负责循环，不负责猜任务|Trainer 输入输出与代码]]。
+Trainer 快查：`Trainer(...)` 只构造；`train()` 更新参数；`evaluate()` 返回指标；`compute_metrics` 不替代训练损失。`processing_class` 不替你完成所有任务预处理，Collator 接样本列表返回批次张量。`save_model()` 用于导出，完整续训使用检查点与 `train(resume_from_checkpoint=path)`，同时核对数据和优化器状态。详见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/02-从原始样本到训练批次：Tokenizer、Datasets与Trainer#6. 批次交出去以后：Trainer负责循环，不负责猜任务|Trainer 输入输出与代码]]。
 ### 2.1 Transformers 模型接口（Transformers Model APIs）
 - **安装包（Distribution）**：`transformers`。
 - **导入模块（Import Module）**：`transformers`。
 - **安装命令（Installation）**：`python -m pip install -U transformers`；需要 PyTorch 后端时可安装 `transformers[torch]`。
 - **用途（Purpose）**：统一加载预训练配置、分词器、模型、任务流水线和训练器。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -47,7 +47,7 @@ print(config.model_type, config.hidden_size)  # 输出: bert 64
 - **导入模块（Import Module）**：`datasets`。
 - **安装命令（Installation）**：`python -m pip install -U datasets`。
 - **用途（Purpose）**：表格式数据集、映射处理、批处理、缓存和 Hub 数据读取。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Tokenizer 与 Datasets 数据管线]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Tokenizer 与 Datasets 数据管线]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -71,7 +71,7 @@ print(len(dataset), len(long_text), long_text[0]["text"])  # 输出: 2 1 bb
 - **导入模块（Import Module）**：`tokenizers`。
 - **安装命令（Installation）**：`python -m pip install -U tokenizers`。
 - **用途（Purpose）**：训练、保存和运行 Rust 加速的完整分词流水线。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/05-从词与字符到子词编码|子词分词算法：BPE、WordPiece 与 Unigram]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/05-从词与字符到子词编码|子词分词算法：BPE、WordPiece 与 Unigram]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -95,7 +95,7 @@ print(tokenizer.get_vocab_size())  # 输出: 2
 - **导入模块（Import Module）**：`sentencepiece`，惯例别名为 `spm`。
 - **安装命令（Installation）**：`python -m pip install sentencepiece`。
 - **用途（Purpose）**：从原始文本训练BPE或Unigram子词模型；解码受规范化、空白和未知字符处理约束，不保证原字节可逆。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/05-从词与字符到子词编码|子词分词算法：BPE、WordPiece 与 Unigram]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/05-从词与字符到子词编码|子词分词算法：BPE、WordPiece 与 Unigram]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -116,7 +116,7 @@ import sentencepiece as spm
 - **导入模块（Import Module）**：`peft`。
 - **安装命令（Installation）**：`python -m pip install -U peft`。
 - **用途（Purpose）**：LoRA 等参数高效微调、适配器保存与加载。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -149,7 +149,7 @@ print(config.init_r, config.target_r, config.total_step)
 # 期望输出：12 8 1000；只创建配置，没有创建模型或执行训练。
 ```
 
-配置不是完整训练器，还需真实模型的目标模块、任务类型与预算调度。权重分片、配置、Tokenizer 和模板应来自匹配快照；不要为修复加载错误盲目启用 `trust_remote_code=True`。接口依据：[PEFT AdaLoRA](https://huggingface.co/docs/peft/main/en/package_reference/adalora)。详细机制：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/02-参数高效适配：从冻结基座到LoRA与软提示#6. 固定预算怎样分配：AdaLoRA与Compacter|AdaLoRA 与 Compacter]]；文件合同：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/01-从模型目录到预测结果：Hugging Face加载与任务接口#1. 拿到的不是一个权重文件|模型目录组成]]。
+配置不是完整训练器，还需真实模型的目标模块、任务类型与预算调度。权重分片、配置、Tokenizer 和模板应来自匹配快照；不要为修复加载错误盲目启用 `trust_remote_code=True`。接口依据：[PEFT AdaLoRA](https://huggingface.co/docs/peft/main/en/package_reference/adalora)。详细机制：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/02-参数高效适配：从冻结基座到LoRA与软提示#6. 固定预算怎样分配：AdaLoRA与Compacter|AdaLoRA 与 Compacter]]；文件合同：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/01-从模型目录到预测结果：Hugging Face加载与任务接口#1. 拿到的不是一个权重文件|模型目录组成]]。
 
 ### 2.6 可选分词与云存储依赖（Optional Tokenization and Cloud Dependencies）
 #### regex 增强正则（regex Enhanced Regular Expressions）
@@ -157,7 +157,7 @@ print(config.init_r, config.target_r, config.total_step)
 - **导入模块（Import Module）**：`regex`。
 - **安装命令（Installation）**：`python -m pip install -U regex`。
 - **用途（Purpose）**：为部分 tokenizer 提供 Unicode 属性、可变长后行断言等增强正则能力。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -175,7 +175,7 @@ print(regex.findall(r"\p{Han}+", "NLP 与中文分词"))  # 输出: ['与中文�
 - **导入模块（Import Module）**：`sacremoses`。
 - **安装命令（Installation）**：`python -m pip install -U sacremoses`。
 - **用途（Purpose）**：提供 Moses 分词、去分词和规范化的 Python 实现，供部分旧模型 tokenizer 使用。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -194,7 +194,7 @@ print(tokens)  # 输出: ['It', "'s", 'useful', '.']
 - **导入模块（Import Module）**：`boto3`。
 - **安装命令（Installation）**：`python -m pip install -U boto3`。
 - **用途（Purpose）**：旧版模型/数据分发或项目代码访问 Amazon Web Services（AWS）对象存储等服务；不是 Transformers 核心推理必需包。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]] 的历史依赖清单。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]] 的历史依赖清单。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -299,10 +299,10 @@ Dataset 使用 Arrow 列式存储；`map` 返回新数据集并可缓存。
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Tokenizer 与 Datasets 数据管线]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/03-分数究竟证明了什么：NLP任务基准与评测合同|03-NLP 标准数据集与任务基准（NLP Datasets and Benchmarks）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Transformers]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|Hugging Face Tokenizer 与 Datasets 数据管线]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语料质量与任务评测/03-分数究竟证明了什么：NLP任务基准与评测合同|03-NLP 标准数据集与任务基准（NLP Datasets and Benchmarks）]]
 ## 官方参考（Official References）
 - [Hugging Face Tokenizer 文档](https://huggingface.co/docs/transformers/main_classes/tokenizer)
 - [Transformers 快速开始](https://huggingface.co/docs/transformers/quicktour)

@@ -70,7 +70,7 @@ updated: 2026-09-29
 - **测试重点（Test Focus）**：正常文件、空文件、编码错误、异常行、重复记录、超限文件、并发上传与外部依赖失败。
 - **排错与边界（Troubleshooting and Boundaries）**：哪些操作会阻塞事件循环？文件读取、Pandas 清洗和 CPU 密集统计都可能阻塞；应根据规模选择线程池、进程池、流式处理或后台任务。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]、[[Notes/01-操作速查/01-编程基础（Programming）/03-Python 并发与网络编程速查表（Python Concurrency and Network Programming）]]。
+详细学习：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]、[[Notes/01-操作速查/01-编程基础（Programming）/03-Python 并发与网络编程速查表（Python Concurrency and Network Programming）]]。
 
 ## 3. LLM 在线推理服务（Online LLM Inference）
 
@@ -102,7 +102,7 @@ updated: 2026-09-29
 - **测试（Testing）**：Mock 供应商边界，覆盖成功、超时、`429`、无效 JSON、客户端取消和模型不可用。
 - **排错与边界（Troubleshooting and Boundaries）**：为什么不自动切换模型？静默切换会改变质量、价格、隐私边界和可复现性；若业务需要降级，必须显式记录策略与实际使用模型。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 4. RAG 索引链（RAG Indexing Pipeline）
 
@@ -150,7 +150,7 @@ PDF / HTML / 数据库
 - **测试（Testing）**：至少包含直接事实、跨段、歧义和无答案问题；追踪每个答案到原文。
 - **排错与边界（Troubleshooting and Boundaries）**：更换 Embedding 为什么需要重建索引？因为新模型产生的向量空间不同，旧文档向量与新查询向量不可直接比较。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ### 多用户 RAG 后端的设计与验收（Multi-user RAG Backend Design and Validation）
 
@@ -159,7 +159,7 @@ PDF / HTML / 数据库
 - **安全（Security）**：每次查询带租户过滤，密码安全哈希，上传限制，密钥不入库不入日志。
 - **证据（Evidence）**：两名测试用户隔离、故障重试、删除后不可召回、Mock 模型失败、端到端数据流图。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|01-FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|01-FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
 
 ### 可评测企业级 RAG 的设计与验收（Evaluated RAG Design and Validation）
 
@@ -169,7 +169,7 @@ PDF / HTML / 数据库
 - **证据（Evidence）**：保存配置、结果、图表和至少 20 个 Bad Case；不能只展示挑选出的成功示例。
 - **排错与边界（Troubleshooting and Boundaries）**：指标下降如何定位？先看检索命中和排名，再检查最终上下文，最后检查生成与引用，按阶段缩小范围。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 6. Agent、Tool Calling 与 MCP（Agent Tool Flow）
 
@@ -215,7 +215,7 @@ answer = compose_with_citations(state)
 # 结果：答案附证据来源；达到预算或证据不足时明确说明限制。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ## 7. 异步文档处理（Asynchronous Document Processing）
 
@@ -233,7 +233,7 @@ Upload API
 → 客户端轮询、SSE 或回调获取状态
 ```
 
-**为什么需要Queue**：它把“接受上传”和“耗时处理”解耦，支持削峰和独立扩容Worker。事务发件箱（Outbox）使任务与待投递事件一起提交，避免数据库已有任务而消息永久漏发；投递仍可能重复，消费者仍需幂等。多处写入不自动构成一个事务，旧Worker、删除后迟到结果和部分索引必须被版本与发布资格约束。详见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记#10. 持久后台任务、幂等与恢复|后台任务与发布合同]]。
+**为什么需要Queue**：它把“接受上传”和“耗时处理”解耦，支持削峰和独立扩容Worker。事务发件箱（Outbox）使任务与待投递事件一起提交，避免数据库已有任务而消息永久漏发；投递仍可能重复，消费者仍需幂等。多处写入不自动构成一个事务，旧Worker、删除后迟到结果和部分索引必须被版本与发布资格约束。详见[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记#10. 持久后台任务、幂等与恢复|后台任务与发布合同]]。
 
 **第一失败检查点**：按 `job_id` 查状态流转；若重复处理，检查消息确认、幂等键和重试边界。
 
@@ -264,7 +264,7 @@ Upload API
 - **观测（Observability）**：Request ID 串联 API、检索、数据库与模型；记录错误、P50/P95、Token 和成本。
 - **可靠性（Reliability）**：超时、有限重试、并发限制、幂等、明确降级、持久化和回滚。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|01-Docker Desktop、容器、存储、网络与 Compose（Docker Desktop, Containers, Storage, Networks, and Compose）]]。
 
 ## 9. 可观测性与故障定位（Observability Flow）
 

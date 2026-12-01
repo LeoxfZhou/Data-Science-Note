@@ -34,7 +34,7 @@ print(sys.executable)  # 输出模式：当前解释器的绝对路径；应与�
 
 依赖管理可以按“直接需求声明 → 工具解析直接与间接依赖 → 固定版本结果 → 干净环境安装并测试”理解。直接需求是项目主动选择的包，间接依赖是这些包需要的其他包；`pip-tools` 的 `pip-compile` 可执行解析，`requirements.in` 与生成的 `requirements.txt` 分别表达意图和结果。锁定还要考虑 Python 版本、平台和外部系统库，不是跨机器完全相同的保证。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python 环境配置（Environment Setup）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python 环境配置（Environment Setup）]]。
 
 ## 项目复现、入口与敏感信息（Reproducibility, Entry Point, and Secrets）
 
@@ -55,7 +55,7 @@ if __name__ == "__main__":
 
 `.gitignore` 不会使已经提交的秘密消失；如果秘密已经泄露，需要撤销或轮换，不能只补忽略规则。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
 
 ## 网络采集的可靠性与合规边界（Reliable and Compliant Data Collection）
 
@@ -75,7 +75,7 @@ text = response.text
 
 批处理还要设置总体时间预算、次数上限和限速；不要对权限拒绝无限重试。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载]]。
+详细学习：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载]]。
 
 ## Python 对象、复制与函数参数（Objects, Copying, and Function Parameters）
 
@@ -96,7 +96,7 @@ print(copy_rows[0] is rows[0])  # 输出: True
 
 因此函数想创建每次独立的新列表时，用 `None` 作为默认值，再在函数体内创建列表；不要把深拷贝当作所有共享状态问题的通用修复。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、参数与状态]]。
+详细学习：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、参数与状态]]。
 
 ## 数据建模、类型提示与模块边界（Data Modeling, Type Hints, and Modules）
 
@@ -117,7 +117,7 @@ print(query.model_dump())  # 期望输出: {'top_k': 3}
 
 模型字段约束不验证数据库中的文档是否属于当前用户；那是后续授权与业务校验的职责。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
+详细学习：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]、[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 请求、响应与数据契约（FastAPI Requests, Responses, and Data Contracts）]]。
 
 ## 异常、重试、日志与配置（Exceptions, Retries, Logging, and Configuration）
 
@@ -140,7 +140,7 @@ print(parse_limit("3"))  # 输出: 3
 
 只在知道如何恢复的层捕获异常；日志可以记录错误类型和请求 ID，但公开响应不应返回完整内部堆栈。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/01-异常与资源生命周期|错误与异常（Errors and Exceptions）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
+详细学习：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/01-异常与资源生命周期|错误与异常（Errors and Exceptions）]]、[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]。
 
 ## 文件格式、流式处理与数据清洗（File Formats, Streaming, and Cleaning）
 
@@ -156,9 +156,9 @@ means = df.groupby("team")["score"].mean()
 print(means.to_dict())  # 期望输出: {'A': 3.0, 'B': 9.0}
 ```
 
-DataFrame 通常驻留内存；生成器逐条生产数据，与一次构造完整表的内存行为不同。深入学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]。
+DataFrame 通常驻留内存；生成器逐条生产数据，与一次构造完整表的内存行为不同。深入学习：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|文件、路径、模块与包（Files Paths Modules and Packages）]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]。
+详细学习：[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|文件、路径、模块与包（Files Paths Modules and Packages）]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]。
 
 ## 协程、事件循环与并发限制（Coroutines, Event Loop, and Concurrency Limits）
 
@@ -183,7 +183,7 @@ async def fetch_all(client, urls):
 
 这个Semaphore只限制进入请求区的并发数；`gather`仍会为全部URL安排任务并保存结果，大输入时任务数和内存并未被限制为3。应按需要用有界队列或分批消费；生产实现还要处理单个失败、总超时和取消。`gather` 默认抛出异常不等于你已完成所有其他任务的取消与资源清理。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]。
+详细学习：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]。
 
 ## 测试、Mock、调试与 Git（Testing, Mocking, Debugging, and Git）
 
@@ -208,7 +208,7 @@ test_normalize()
 
 测试模型超时要让替身抛出真实接口约定的超时异常，而非总是返回成功文本。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|项目结构、配置、日志与测试（Project Structure, Configuration, Logging, and Testing）]]、[[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/00-API身份与后台任务知识笔记|FastAPI 依赖、安全、路由与测试（FastAPI Dependencies, Security, Routing, and Testing）]]。
 
 ## 复杂度与高频数据结构（Complexity and Common Data Structures）
 
@@ -229,7 +229,7 @@ print(counts)  # 输出: {'rag': 2, 'agent': 1}
 
 哈希操作的平均复杂度依赖分布与实现；不能据此说任何输入下都严格 O(1)。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/01-按操作选择容器与复杂度]]。
+详细学习：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/01-按操作选择容器与复杂度]]。
 
 ## Python 与后端复习入口（Python and Backend Recall Entry Points）
 
@@ -247,7 +247,7 @@ print(counts)  # 输出: {'rag': 2, 'agent': 1}
 4. 用空输入、单元素、重复值、最大规模和错误输入验证。
 5. 主动说明时间和空间复杂度。
 
-详细学习：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/基础数据结构与算法/01-按操作选择容器与复杂度]]。
+详细学习：[[Notes/计算机科学（Computer Science）/数据结构与算法（Data Structures and Algorithms）/基础数据结构与算法/01-按操作选择容器与复杂度]]。
 
 ## 复习与推演（Recall and Walkthrough）
 

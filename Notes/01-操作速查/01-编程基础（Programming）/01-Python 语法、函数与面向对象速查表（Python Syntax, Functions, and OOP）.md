@@ -213,14 +213,14 @@ for raw in ["3", "0"]:
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|对象、数据与资源]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|对象协议与组合设计]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|对象、数据与资源]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|对象协议与组合设计]]
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
 ## 官方参考（Official References）
 - [Python 3 文档](https://docs.python.org/3/)

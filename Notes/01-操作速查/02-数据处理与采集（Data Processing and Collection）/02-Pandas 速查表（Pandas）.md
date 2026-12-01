@@ -18,7 +18,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`pandas`，惯例别名为 `pd`。
 - **安装命令（Installation）**：`python -m pip install -U pandas`。
 - **用途（Purpose）**：表格数据读取、清洗、连接、聚合、时间序列和导出。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/01-同一行是谁：标签对齐、索引与安全赋值|Pandas Series、DataFrame 与索引]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/02-订单为什么越合越多：清洗、连接与分组|Pandas 清洗、分组、重塑与合并]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态|Pandas 文件读写、时间序列与性能]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/01-同一行是谁：标签对齐、索引与安全赋值|Pandas Series、DataFrame 与索引]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/02-订单为什么越合越多：清洗、连接与分组|Pandas 清洗、分组、重塑与合并]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态|Pandas 文件读写、时间序列与性能]]。
 > [!important] 版本边界（Version Boundary）
 > 本页只整理公开、稳定或长期常用的接口。版本敏感行为以 `version_scope` 和文末官方文档为准；真实工程升级依赖后按影响范围验证；本页教学示例不默认逐块运行，预期输出与实际执行区分。
 ## 创建、读取与检查（Creation, I/O, and Inspection）
@@ -218,7 +218,7 @@ print(after < before)
 - 内存：同时考虑块大小与不同分组数；分组键几乎唯一时，累计字典仍会越来越大。
 - 资源：用 `with pd.read_csv(...) as reader:` 关闭读取器；大文件直接传路径，别先读成整个字符串。
 
-完整输入、代码与确定结果：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态#4. 一千万行，为什么只需保存一个小字典|按城市跨块累计（输出 BJ=60、SH=40）]]。
+完整输入、代码与确定结果：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态#4. 一千万行，为什么只需保存一个小字典|按城市跨块累计（输出 BJ=60、SH=40）]]。
 
 ## 时间、重采样与指数窗口（Time, Resampling, and EWM）
 
@@ -233,7 +233,7 @@ print(after < before)
 
 `closed`决定桶端点，`label`决定结果标签；两者不互相替代。ewm默认adjust=True，起始结果不同。窗口包含当前值是否合理取决于任务，预测任务还需核对泄漏。升采样新增位置不新增事实，订单总额不能机械ffill。
 
-推导见 [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/05-同一笔订单属于哪一天：时区、重采样与窗口|05-同一笔订单属于哪一天：时区、重采样与窗口]]。
+推导见 [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/05-同一笔订单属于哪一天：时区、重采样与窗口|05-同一笔订单属于哪一天：时区、重采样与窗口]]。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -246,8 +246,8 @@ print(after < before)
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|完整概念参考]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/03-一格为什么有两个值：重塑与分组结果的形状|重塑与结果形状]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/05-同一笔订单属于哪一天：时区、重采样与窗口|时间与窗口讲义]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/01-同一行是谁：标签对齐、索引与安全赋值|Pandas Series、DataFrame 与索引]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/02-订单为什么越合越多：清洗、连接与分组|Pandas 清洗、分组、重塑与合并]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态|Pandas 文件读写、时间序列与性能]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|完整概念参考]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/03-一格为什么有两个值：重塑与分组结果的形状|重塑与结果形状]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/05-同一笔订单属于哪一天：时区、重采样与窗口|时间与窗口讲义]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/01-同一行是谁：标签对齐、索引与安全赋值|Pandas Series、DataFrame 与索引]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/02-订单为什么越合越多：清洗、连接与分组|Pandas 清洗、分组、重塑与合并]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/04-文件能读为什么还不够：数据合同与分块状态|Pandas 文件读写、时间序列与性能]]
 ## 官方参考（Official References）
 - [pandas 用户指南](https://pandas.pydata.org/docs/user_guide/)
 - [pivot关键字参数](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html)

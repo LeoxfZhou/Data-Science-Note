@@ -155,7 +155,7 @@ LangGraph 的图表示执行节点和控制边；图数据库的图表示实体�
 → 应用平台：怎样加入业务、权限和工作流
 ```
 
-单独的权重文件可能还依赖配置、模型代码、Tokenizer与外部权重，改扩展名不会转换模型。完整交付边界见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/00-推理运行时与容量知识笔记|模型制品与运行时]]。
+单独的权重文件可能还依赖配置、模型代码、Tokenizer与外部权重，改扩展名不会转换模型。完整交付边界见[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/00-推理运行时与容量知识笔记|模型制品与运行时]]。
 
 ### 6.2 Transformers 与 PyTorch
 

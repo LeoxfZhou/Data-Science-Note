@@ -21,7 +21,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`sklearn`。
 - **安装命令（Installation）**：`python -m pip install -U scikit-learn`。
 - **用途（Purpose）**：预处理、特征工程、经典机器学习模型、评估、模型选择与流水线。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/00-机器学习任务与可信实验知识笔记]]。
 
 ```python
 from sklearn.preprocessing import StandardScaler
@@ -163,7 +163,7 @@ print(sel.get_support().tolist())
 - `ColumnTransformer`按分支顺序拼接；最终是否稀疏还受`sparse_threshold`影响，不能仅凭某一分支判断。用`get_feature_names_out()`核对列语义。
 - 搜索器包住完整预处理与模型Pipeline，才能在搜索的每折重新拟合变换；模型内部CV并不自动重拟合外层缩放器。
 
-机制与完整例子：[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|00-数据预处理与特征工程知识笔记]]。
+机制与完整例子：[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|00-数据预处理与特征工程知识笔记]]。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -176,11 +176,11 @@ print(sel.get_support().tolist())
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏]]
-- [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|数据预处理与特征工程]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/07-从预测到可信分数：分类、回归与评估边界|分类与回归评估]]、[[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/机器学习任务与实验设计/03-怎样选模型并解释结果：搜索、曲线与特征依赖|调参、曲线与解释]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy数组与数值计算]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/02-实验分数怎样才可信：时间、状态与对照|实验流程与数据泄漏]]
+- [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|数据预处理与特征工程]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/07-从预测到可信分数：分类、回归与评估边界|分类与回归评估]]、[[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/机器学习任务与实验设计/03-怎样选模型并解释结果：搜索、曲线与特征依赖|调参、曲线与解释]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/NumPy数组与数值计算/00-NumPy数组与数据布局知识笔记|NumPy数组与数值计算]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/Pandas表格与数据处理/00-Pandas表格与数据处理知识笔记|Pandas表格与数据处理]]
 ## 官方参考（Official References）
 - [scikit-learn 用户指南](https://scikit-learn.org/stable/user_guide)

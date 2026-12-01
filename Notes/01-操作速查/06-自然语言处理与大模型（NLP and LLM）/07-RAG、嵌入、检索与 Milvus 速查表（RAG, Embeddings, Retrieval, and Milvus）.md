@@ -22,7 +22,7 @@ verified_at: 2026-09-27
 - **导入模块（Import Module）**：统一从 `llama_index` 命名空间导入，例如 `llama_index.core`。
 - **安装命令（Installation）**：`python -m pip install -U llama-index`；生产环境按实际组件改用最小拆分包并固定版本。
 - **用途（Purpose）**：文档读取、节点切分、索引、检索、查询和存储持久化。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -46,7 +46,7 @@ print(document.metadata["source"], len(document.text))  # 输出: demo 38
 - **导入模块（Import Module）**：`FlagEmbedding`。
 - **安装命令（Installation）**：`python -m pip install -U FlagEmbedding`。
 - **用途（Purpose）**：BGE 系列稠密嵌入、重排序和检索模型。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -68,7 +68,7 @@ from FlagEmbedding import FlagModel
 - **导入模块（Import Module）**：`pymilvus`。
 - **安装命令（Installation）**：`python -m pip install -U pymilvus`。
 - **用途（Purpose）**：连接 Milvus、管理集合、写入向量并执行近似最近邻检索。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -91,7 +91,7 @@ print(DataType.FLOAT_VECTOR.name)  # 输出: FLOAT_VECTOR
 - **导入模块（Import Module）**：`unstructured`、`markdown`。
 - **安装命令（Installation）**：`python -m pip install -U 'unstructured[md,docx]' Markdown`；部分格式还需系统级解析器。
 - **用途（Purpose）**：Unstructured 把多种文档拆为语义元素；Python-Markdown 把 Markdown 转为 HTML，供加载器或预处理流程使用。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]。
 
 ```python
 import markdown
@@ -124,20 +124,20 @@ print(html, len(elements))  # 输出: <h1>Title</h1> 2
 - **失败边界（Failure Boundary）**：对空输入、长度不齐、越界标签、数值溢出和版本差异给出检查。
 ### 切块后的来源合同（Chunk Provenance）
 
-PDF 提取到文字只得到待审核候选；空页须区分空白、扫描或解析失败。页码与来源身份在切块前保留，OCR 后仍检查数字、单位与阅读顺序。代码入口：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#3.3 从 PDF 页面到可审核文本（Page Extraction）|PDF 逐页提取与 OCR 分流]]。
+PDF 提取到文字只得到待审核候选；空页须区分空白、扫描或解析失败。页码与来源身份在切块前保留，OCR 后仍检查数字、单位与阅读顺序。代码入口：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#3.3 从 PDF 页面到可审核文本（Page Extraction）|PDF 逐页提取与 OCR 分流]]。
 
-授权范围由服务端身份确定，再在范围内取 Top-K；先取全库 Top-K 再过滤可能漏掉合法证据。对照代码：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.3 先限定可见范围，再取 Top-K（Authorization before Ranking）|授权与排序顺序]]。
+授权范围由服务端身份确定，再在范围内取 Top-K；先取全库 Top-K 再过滤可能漏掉合法证据。对照代码：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.3 先限定可见范围，再取 Top-K（Authorization before Ranking）|授权与排序顺序]]。
 
 每个块保留正文、source_id、version、页码/标题路径、可信权限域、位置和切分配置。字符偏移应指向实际保存的解析文本；清洗后不能假称它仍是原 PDF 字节偏移。内容哈希辅助判断文本变化，不代替文档 ID、租户或授权。
 
-空解析先查空白页、OCR 或解析失败，不写入空块；跨页条件和表格需保留结构。独立代码与输出：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#4.3 让每个块都能回到来源（Provenance-preserving Chunks）|带元数据的切块]]。
+空解析先查空白页、OCR 或解析失败，不写入空块；跨页条件和表格需保留结构。独立代码与输出：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#4.3 让每个块都能回到来源（Provenance-preserving Chunks）|带元数据的切块]]。
 
 ## 检索、重排与上下文（Retrieval and Reranking）
 召回先广泛找候选，重排再精确排序；生成只接收预算内证据。
 
-[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.1.1 BM25 为什么不只是数关键词（Lexical Scoring）|BM25 因子的数值示例]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.2.1 RRF 如何把两路候选合成一列（Fusion Walkthrough）|RRF 教学函数定义与合并过程]]。先保证每路授权和稳定 ID 一致；RRF 只用名次，不校准真假概率。每路候选深度、融合后条数、重排输入和最终证据数分别记录。
+[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.1.1 BM25 为什么不只是数关键词（Lexical Scoring）|BM25 因子的数值示例]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.2.1 RRF 如何把两路候选合成一列（Fusion Walkthrough）|RRF 教学函数定义与合并过程]]。先保证每路授权和稳定 ID 一致；RRF 只用名次，不校准真假概率。每路候选深度、融合后条数、重排输入和最终证据数分别记录。
 
-引用校验使用**实际入选上下文**的 ID，而不是所有候选 ID。预算不足不能截掉关键例外条件；空证据与服务故障分别处理。独立示例：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#7.1 组装后才知道模型真正看到了什么（Evidence Assembly）|上下文组装与引用边界]]。
+引用校验使用**实际入选上下文**的 ID，而不是所有候选 ID。预算不足不能截掉关键例外条件；空证据与服务故障分别处理。独立示例：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#7.1 组装后才知道模型真正看到了什么（Evidence Assembly）|上下文组装与引用边界]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -158,7 +158,7 @@ PDF 提取到文字只得到待审核候选；空页须区分空白、扫描或�
 - **训练与推理（Train and Inference）**：区分训练态、评估态、梯度记录和随机层行为。
 - **资源与副作用（Resources and Side Effects）**：显式管理设备、显存、文件、网络和外部服务。
 - **失败边界（Failure Boundary）**：对空输入、长度不齐、越界标签、数值溢出和版本差异给出检查。
-重排示例与改写边界：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.2.2 重排器看到的是问题与片段对（Reranker Input and Output）|真实接口与离线排序测试]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.4 改写、多个查询与假设文档（Query Transformation）|查询变换]]。模型的配对长度限制与推理 batch_size 不等于最终证据条数；分数不是事实概率，改写不增加权限。
+重排示例与改写边界：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.2.2 重排器看到的是问题与片段对（Reranker Input and Output）|真实接口与离线排序测试]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答#6.4 改写、多个查询与假设文档（Query Transformation）|查询变换]]。模型的配对长度限制与推理 batch_size 不等于最终证据条数；分数不是事实概率，改写不增加权限。
 
 ## Milvus 索引与评估（Milvus and Evaluation）
 向量维度、距离类型和索引参数必须与嵌入模型一致。
@@ -177,17 +177,17 @@ PDF 提取到文字只得到待审核候选；空页须区分空白、扫描或�
 |MRR@k|`逐题 RR@k 求平均`|首条相关结果越靠前越好；只检查前 k 条|
 |nDCG@k|`实际 DCG@k / 全部合格标签的理想 DCG@k`|分级相关性排序质量；固定收益与折损公式，不适用样本单列|
 
-统计边界：空标准证据需区分资料外与标签缺失；固定分母 Precision@k 在返回不足 k 条时仍除以 k。RR@k 只看前 k，先逐题计算再平均；不能把系统超时样本静默删掉。实现与数值示例：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#3. 证据有没有找到、排得怎样：先手算再命名|检索指标的输入与统计合同]]。
+统计边界：空标准证据需区分资料外与标签缺失；固定分母 Precision@k 在返回不足 k 条时仍除以 k。RR@k 只看前 k，先逐题计算再平均；不能把系统超时样本静默删掉。实现与数值示例：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#3. 证据有没有找到、排得怎样：先手算再命名|检索指标的输入与统计合同]]。
 
-标签必须绑定语料快照、权限和标注版本；换切分器时检查标准证据映射，不能继续硬比旧 Chunk ID。[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#2.1 标签要绑定什么版本和权限（Label Provenance and Scope）|标签版本与范围]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#3.1 用 nDCG 比较相关程度和顺序（Graded Ranking Example）|nDCG 计算示例]]：等级 A=3、B=1、C=0，按指数收益计算，B/A/C 得 0.7098，A/B/C 得 1。
+标签必须绑定语料快照、权限和标注版本；换切分器时检查标准证据映射，不能继续硬比旧 Chunk ID。[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#2.1 标签要绑定什么版本和权限（Label Provenance and Scope）|标签版本与范围]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#3.1 用 nDCG 比较相关程度和顺序（Graded Ranking Example）|nDCG 计算示例]]：等级 A=3、B=1、C=0，按指数收益计算，B/A/C 得 0.7098，A/B/C 得 1。
 
-生成评估另看声明是否受最终上下文支持、引用是否真支持对应声明、是否漏答与误拒答。模型裁判先固定量表，再做结构检查和人工校准；合法 JSON 不代表判断正确。[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#4.1 先拆声明，再计算支持与引用（Claim-level Evaluation）|声明与引用计分]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#4.2 让模型辅助判分，而不是宣布真相（LLM Judge and Human Review）|模型裁判与人工复核]]。
+生成评估另看声明是否受最终上下文支持、引用是否真支持对应声明、是否漏答与误拒答。模型裁判先固定量表，再做结构检查和人工校准；合法 JSON 不代表判断正确。[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#4.1 先拆声明，再计算支持与引用（Claim-level Evaluation）|声明与引用计分]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#4.2 让模型辅助判分，而不是宣布真相（LLM Judge and Human Review）|模型裁判与人工复核]]。
 
 ### 参数与边界（Parameters and Boundaries）
 - 先固定按文档还是 Chunk 计分、k、标签集合及收益公式，再比较方案。
 - 未标注不等于不相关；越权证据不能因相关而被奖励，系统失败不能静默剔除。
 - 排名指标不证明生成答案正确，需另外检查忠实度、引用和拒答。
-实验报告先按固定 question_id 配对，检查改善和退步，再汇总分类指标；漏跑、超时不能从分母中悄悄消失。[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#5.1 从同一批问题做逐题对照（Paired Regression Comparison）|对照代码与报告口径]]；[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#8.1 一条坏例怎样追到丢失证据的位置（Bad-case Trace）|证据丢失的排错示例]]。
+实验报告先按固定 question_id 配对，检查改善和退步，再汇总分类指标；漏跑、超时不能从分母中悄悄消失。[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#5.1 从同一批问题做逐题对照（Paired Regression Comparison）|对照代码与报告口径]]；[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位#8.1 一条坏例怎样追到丢失证据的位置（Bad-case Trace）|证据丢失的排错示例]]。
 
 ## Dify、Coze 与 Ollama（Application Platforms and Local Models）
 Dify 和 Coze 用于编排模型、知识库、工具与工作流；Ollama 负责在本机启动和提供模型推理接口。平台不是模型本身，模型服务也不会自动完成 RAG 的切块、索引和引用管理。
@@ -291,12 +291,12 @@ print(len(nodes) <= 2)  # True
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/01-从循环状态到门控记忆与字符生成|01-循环神经网络、词嵌入与文本生成（RNN, Word Embedding, and Text Generation）]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|Ollama 本地模型服务与客户端调用]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|AI 应用平台中的知识库、Agent 与工作流]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/循环状态与结构化序列/01-从循环状态到门控记忆与字符生成|01-循环神经网络、词嵌入与文本生成（RNN, Word Embedding, and Text Generation）]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|RAG 原理、文档切分、嵌入与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector|Milvus 向量存储与检索]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|Ollama 本地模型服务与客户端调用]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|AI 应用平台中的知识库、Agent 与工作流]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践]]
 - [[Work/03-工程学习（Engineering Learning）/技术练习（Technical Exercises）/AI工作流（AI Workflows）/01-批量业务分析与多模态内容生产工作流（Batch Business Analysis and Multimodal Content Production Workflows）|批量业务分析与多模态内容生产工作流]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|RAG 框架实践：LangChain-Chatchat 与 LlamaIndex]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|RAG 框架实践：LangChain-Chatchat 与 LlamaIndex]]
 ## 官方参考（Official References）
 - [LlamaIndex 文档](https://docs.llamaindex.ai/)
 - [Milvus PyMilvus 安装文档](https://milvus.io/docs/install-pymilvus.md)

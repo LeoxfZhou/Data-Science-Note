@@ -30,7 +30,7 @@ updated: 2026-09-29
 
 第一次必须掌握 Chain、Workflow、Agent、Tool、Function Calling、State、LangChain、LangGraph 和 MCP。
 
-完整机制与配套讲义见[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/00-Agent工具状态与MCP知识笔记|Agent工具状态与MCP知识笔记]]；本页用于按职责定位术语。
+完整机制与配套讲义见[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/00-Agent工具状态与MCP知识笔记|Agent工具状态与MCP知识笔记]]；本页用于按职责定位术语。
 
 ## 1. Chain、Workflow 与 Agent
 
@@ -77,7 +77,7 @@ Agent：目标 → 模型选择 Tool → 执行 → Observation
 > [!tip] 大白话理解（Plain-language Intuition）
 > 工作流像按清单做事，Agent 像根据现场情况决定下一步。能用清单稳定解决的问题，不必增加一个会自由选择步骤的决策者。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|05-MCP 协议、Python SDK 与 LangChain 集成（MCP Protocol, Python SDK, and LangChain Integration）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|01-LangGraph 状态、节点、边与执行模型（LangGraph State, Nodes, Edges, and Execution Model）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|05-MCP 协议、Python SDK 与 LangChain 集成（MCP Protocol, Python SDK, and LangChain Integration）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|01-LangGraph 状态、节点、边与执行模型（LangGraph State, Nodes, Edges, and Execution Model）]]。
 
 ### LLM、RAG 与 Agent 复习入口（LLM, RAG, and Agent Recall Entry Points）
 
@@ -92,7 +92,7 @@ Agent：目标 → 模型选择 Tool → 执行 → Observation
 - 多供应商接入需要能力发现、错误映射、价格与速率限制、模型版本和数据边界；不能静默假设参数完全等价。
 - 多 Agent 把职责分配给多个模型角色，会增加消息、状态、一致性、成本和评测难度。只有可证明的角色分工和并行收益才值得采用。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
 
 ## 2. Tool 与 Function Calling
 
@@ -136,14 +136,14 @@ print(estimate_days.invoke({"distance_km": 600}))  # 期望输出: 2
 # 结果：Tool 包装名称、说明和参数信息；本例直接调用工具，不经过模型选择。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
 
 ### 工具执行结果与结构化错误（Tool Results and Structured Errors）
 
 - 工具执行层应返回成功数据、明确失败或结果尚未确认的状态，并说明错误类别、可否安全重试和用户可见消息。请求超时可能只是响应丢失，外部动作仍可能已经完成；先按稳定业务操作标识查真实状态，不把超时直接解释成“没有执行”，也不伪造成功。工具调用ID负责消息配对，业务操作ID负责识别同一业务意图；幂等保护还需要执行端实现。
 - 工具结果重新进入上下文时应限制长度、去除敏感字段并保留来源标识。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
 
 ## 3. Planning、State、Memory 与 Checkpoint
 
@@ -164,7 +164,7 @@ print(estimate_days.invoke({"distance_km": 600}))  # 期望输出: 2
 - 对话历史（Conversation History）记录消息；短期状态（Working State）记录当前任务的中间变量、已调用工具和剩余步骤；长期记忆（Long-term Memory）保存跨会话可复用的信息。
 - 长期记忆写入需要用户范围、来源、有效期、隐私和删除能力。不能把所有对话自动永久保存，也不能把模型总结当作未经验证的事实。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件（Agent State, Short-term Memory, and Middleware）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|Agent 状态、短期记忆与中间件（Agent State, Short-term Memory, and Middleware）]]。
 
 ## 4. LangChain
 
@@ -204,7 +204,7 @@ answer = chain.invoke({"topic": "RAG"})
 
 不要把“三个产品”记成从简单到复杂必须依次替换的三代框架。当前 LangChain 的高层 Agent 构建在 LangGraph 之上；需要直接控制节点、边和恢复策略时可以直接使用 LangGraph，也可以在节点中调用普通函数而不用 LangChain。[官方职责说明](https://docs.langchain.com/oss/python/langchain/overview)。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 组件与模型调用]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|Prompt、结构化输出与 LCEL]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 组件与模型调用]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/02-提示词、结构化输出与结果校验|Prompt、结构化输出与 LCEL]]。
 
 ## 5. LangGraph
 
@@ -222,7 +222,7 @@ START
 
 LangGraph 不是图数据库。这里的“图”描述执行控制流，不负责存储实体关系。
 
-进一步学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|LangGraph 状态、节点、边与执行模型]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核]]。
+进一步学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/03-LangGraph：把分支、循环与并行写成图|LangGraph 状态、节点、边与执行模型]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核]]。
 
 ### 5.1 State、Node、Edge 与 Reducer 怎样合作
 
@@ -280,7 +280,7 @@ evaluate(answer, reference, rubric) # 根据参考答案和量表评分；这与
 # 一次请求包含检索与生成两个子步骤；评测另产生质量分数。
 ```
 
-使用 LangChain/LangGraph 时可接入追踪；不用它们的普通应用也可以接入 LangSmith。追踪只能看到已接入/埋点的边界，不会自动知道所有底层操作或模型内部推理。发送生产输入前先做脱敏、权限和留存判断；不要把完整客户文档默认上传。[可观测性接入](https://docs.langchain.com/langsmith/observability-quickstart)。进一步学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+使用 LangChain/LangGraph 时可接入追踪；不用它们的普通应用也可以接入 LangSmith。追踪只能看到已接入/埋点的边界，不会自动知道所有底层操作或模型内部推理。发送生产输入前先做脱敏、权限和留存判断；不要把完整客户文档默认上传。[可观测性接入](https://docs.langchain.com/langsmith/observability-quickstart)。进一步学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
 ## 6. LlamaIndex、Dify 与 Coze
 
@@ -297,14 +297,14 @@ LangChain/LlamaIndex 更偏代码框架；Dify/Coze 更偏应用平台。平台�
 - Dify、Coze 等平台可快速提供模型连接、知识库、工作流、UI 和观测能力，适合原型、演示和标准流程。
 - 代码实现通常具有更强的数据契约、版本控制、测试、部署和底层调试能力。平台版本应作为对照，不替代对检索、权限和工具执行链路的理解。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践（Dify, Coze, and Coze Studio Platform Practice）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践（Dify, Coze, and Coze Studio Platform Practice）]]。
 
 ### Dify、Coze、LangChain 与 LlamaIndex（Low-code and RAG Platforms）
 
 - Dify/Coze 提供可视化编排、模型连接和发布能力；LangChain/LlamaIndex 提供代码层组件与工作流抽象。深入学习应能解释它们封装的解析、检索、状态、工具、追踪和部署步骤。
 - 同时掌握多个框架的目标不是记忆 API，而是比较数据契约、可测试性、可观测性、版本稳定性和供应商锁定。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践（Dify, Coze, and Coze Studio Platform Practice）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用（LangChain Architecture, Messages, and Model Calls）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain|Dify、Coze 与 Coze Studio 平台实践（Dify, Coze, and Coze Studio Platform Practice）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/01-从模型到应用：固定工作流与 LangChain#6. LangChain 到底解决什么问题|LangChain 架构、消息与模型调用（LangChain Architecture, Messages, and Model Calls）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]]。
 
 ### 在同一个知识库问答场景里比较
 
@@ -316,7 +316,7 @@ question -> retriever -> evidence -> response_synthesis -> answer
 # Index 支持检索；Query Engine 协调检索与答案合成。
 ```
 
-在平台上拖出“LLM 节点”，仍要指定模型、输入变量和输出合同；拖出“知识检索节点”也仍要处理切分、权限和无结果情况。图形化只是配置方式，不会取消这些知识。详见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|06-RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]]。
+在平台上拖出“LLM 节点”，仍要指定模型、输入变量和输出合同；拖出“知识检索节点”也仍要处理切分、权限和无结果情况。图形化只是配置方式，不会取消这些知识。详见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/03-LlamaIndex 与 Chatchat 的可观察实践|06-RAG 框架实践：LangChain-Chatchat 与 LlamaIndex（RAG Framework Practice with LangChain-Chatchat and LlamaIndex）]]。
 
 ## 7. MCP（Model Context Protocol）
 
@@ -366,7 +366,7 @@ result = client.call_tool(proposal.name, proposal.arguments)
 
 这些是职责级伪代码，不对应某个 SDK 的逐字调用。工具定义来自外部服务也不能视为可信指令；服务端同样需要鉴权与业务校验。没有批准执行时，系统状态应是“待确认”而不是伪造成功结果。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、SDK 与集成]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/05-MCP：让工具跨应用与进程复用|MCP 协议、SDK 与集成]]。
 
 ## 8. Agent 安全边界（Agent Safety Boundaries）
 
@@ -383,14 +383,14 @@ result = client.call_tool(proposal.name, proposal.arguments)
 - Agent 必须设置最大步骤、总超时、Token/金额预算、单工具并发和重复调用检测。每一步保存输入、工具、参数、结果、延迟和决策理由的安全摘要。
 - 重复调用要区分有界轮询、可安全重试与无进展循环。已提交任务返回运行标识时，可在时间预算内查询同一任务；一次观察超时不等于任务结束。无法确认状态的写操作先查询或核实，不重新发起副作用；无有效任务且持续无进展时再终止、换策略或请求帮助。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/02-工具调用与 Agent：让程序掌握执行权|LangChain Agent 与本地工具（LangChain Agents and Local Tools）]]。
 
 ### 高风险工具与人工确认（High-risk Tools and Human Approval）
 
 - 发送消息、删除文件、付款、写数据库、执行代码和修改权限可能产生副作用，应按实际风险设置最小权限、白名单、参数预览及必要人工确认。已明确授权范围内的普通操作不必每次重复询问；高风险或越出授权范围的动作仍须确认，操作系统或平台强制许可也不能由业务授权代替。
 - 确认必须绑定具体工具、参数和过期时间；用户批准“查看订单”不能被复用为“取消订单”。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核（LangGraph Persistence, Recovery, Streaming, and Human Review）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Agent工具状态与MCP/04-Agent 状态、记忆、恢复与人工审核|LangGraph 持久化、恢复、流式输出与人工审核（LangGraph Persistence, Recovery, Streaming, and Human Review）]]。
 
 ## 9. 复习题（Review Questions）
 

@@ -21,7 +21,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`torch`。
 - **安装命令（Installation）**：CPU、CUDA 与 ROCm 的 wheel 不同，应使用 PyTorch 官方安装选择器生成命令，不盲目复制固定 CUDA 索引。
 - **用途（Purpose）**：张量计算、自动微分、神经网络模块、优化器和设备加速。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]。
 
 ```python
 import torch
@@ -148,7 +148,7 @@ print((predictions - targets.unsqueeze(1)).tolist())  # 输出: [[1.0], [1.0]]
 
 普通多分类的类别标签合同是分数 `(N,C)`、标签 `(N,)`、标签类型 `long`，类别编号在 `[0,C)`。不适用于所有软标签或分割任务。CPU 零维标量的部分加法例外也不意味着一维单元素 CPU 张量能任意参与 GPU 运算。
 
-详细排查：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储#模型上了GPU，不代表标签也上去了|设备遗漏与标量边界]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储#在损失前把合同写成可检查的条件|批次错误与静默广播]]。
+详细排查：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储#模型上了GPU，不代表标签也上去了|设备遗漏与标量边界]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储#在损失前把合同写成可检查的条件|批次错误与静默广播]]。
 
 ## 模块、容器与保存（Modules, Containers, and Serialization）
 自定义模块在 `__init__` 注册子模块，在 `forward` 定义计算。
@@ -204,7 +204,7 @@ print(total, seconds >= 0)  # 输出: 49995000 True
 # 这里只测 CPU 求和；CUDA 必须在开始前和结束读时钟前按测量边界同步。
 ```
 
-完整 CUDA/CPU 示例：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/06-训练故障与性能诊断#7. 程序正确后，再决定“快”怎么量|预热、重复测量和同步]]。每次同步的串行延迟不能直接推导并发 QPS；报告硬件、线程数、输入 Shape、精度、模型模式、样本数和负载。
+完整 CUDA/CPU 示例：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/06-训练故障与性能诊断#7. 程序正确后，再决定“快”怎么量|预热、重复测量和同步]]。每次同步的串行延迟不能直接推导并发 QPS；报告硬件、线程数、输入 Shape、精度、模型模式、样本数和负载。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，确认数据、损失和指标链路正确。
@@ -221,15 +221,15 @@ print(total, seconds >= 0)  # 输出: 49995000 True
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/05-检查点恢复与推理|04-PyTorch 模型持久化与推理（PyTorch Model Persistence and Inference）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/05-检查点恢复与推理|04-PyTorch 模型持久化与推理（PyTorch Model Persistence and Inference）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
 ## 官方参考（Official References）
 - [PyTorch 安装选择器](https://pytorch.org/get-started/locally/)
 - [PyTorch API 文档](https://docs.pytorch.org/docs/stable/)

@@ -33,7 +33,7 @@ Token 表示
 
 第一次必须掌握 Transformer、预训练、微调、SFT、PEFT/LoRA、Loss 与评估指标的职责区别。
 
-需要完整原理时，可进入[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/00-SFT数据与训练目标知识笔记|SFT数据与目标]]及[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/00-LoRA知识笔记|LoRA知识笔记]]；本页保留术语定位，不替代训练讲义。
+需要完整原理时，可进入[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/00-SFT数据与训练目标知识笔记|SFT数据与目标]]及[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/00-LoRA知识笔记|LoRA知识笔记]]；本页保留术语定位，不替代训练讲义。
 
 ## 1. 从统计模型到神经序列模型（Model Families）
 
@@ -94,7 +94,7 @@ Transformer 是架构，不等于 Hugging Face `transformers` 库，也不等于
 > [!tip] 大白话理解（Plain-language Intuition）
 > RNN 像按顺序传话，每一步都依赖上一人；Transformer 像让所有词同时查看相关词。后者更容易并行和捕捉远距离关系，但长文本中“所有人互相查看”会变得昂贵。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 ### 用一次 Attention 恢复 Q、K、V 的职责
 
@@ -108,13 +108,13 @@ weights = torch.softmax(scores, dim=-1)  # 结果: (B, L, L)，每行和约为 1
 context = weights @ v  # 结果: (B, L, Dv)，每个位置得到加权汇总。
 ```
 
-生成模型还要在 softmax 前遮住未来位置；变长批次需要处理 padding。这里省略的是多头拆分、输出投影和 mask 实现，不是说真实模型可以忽略它们。详见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+生成模型还要在 softmax 前遮住未来位置；变长批次需要处理 padding。这里省略的是多头拆分、输出投影和 mask 实现，不是说真实模型可以忽略它们。详见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 ### 稀疏专家与单 Token 计算
 
 混合专家（MoE）在部分层放置多组前馈网络（FFN），路由器根据每个 Token 的隐藏向量选择少量专家，再加权合并成同宽输出。它增加总参数容量，但单 Token 只使用部分专家；不是把一句话交给多个完整聊天机器人。
 
-要区分总参数、激活参数、专家总数和 Top-K。部署仍要存储或访问所有可能用到的专家；跨卡通信、负载失衡和小批次利用率可能抵消计算收益。路由数值例与容量诊断：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/03-参数很多却不全算：混合专家与路由|混合专家模型与稀疏路由（Mixture of Experts and Sparse Routing）]]。
+要区分总参数、激活参数、专家总数和 Top-K。部署仍要存储或访问所有可能用到的专家；跨卡通信、负载失衡和小批次利用率可能抵消计算收益。路由数值例与容量诊断：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/03-参数很多却不全算：混合专家与路由|混合专家模型与稀疏路由（Mixture of Experts and Sparse Routing）]]。
 
 
 ## 3. 预训练与微调（Pretraining and Fine-tuning）
@@ -156,7 +156,7 @@ context = weights @ v  # 结果: (B, L, Dv)，每个位置得到加权汇总。
 
 DPO 输入同提示的优选/劣选回答对和冻结参考策略，直接优化相对序列概率。GRPO 对同一问题生成一组回答，用组内奖励差构造优势，省掉独立 Critic，但没有省掉奖励或采样。蒸馏把教师输出或分布变成学生学习信号，不是复制教师内部思考。
 
-先判断有可靠示范、偏好对还是可验证奖励，再选方法；奖励升高不保证事实正确率升高。公式、确定输出与边界：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/偏好优化与推理蒸馏/00-后训练目标与方法选择知识笔记|偏好优化、强化学习与推理蒸馏（Preference Optimization, Reinforcement Learning, and Reasoning Distillation）]]。
+先判断有可靠示范、偏好对还是可验证奖励，再选方法；奖励升高不保证事实正确率升高。公式、确定输出与边界：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/偏好优化与推理蒸馏/00-后训练目标与方法选择知识笔记|偏好优化、强化学习与推理蒸馏（Preference Optimization, Reinforcement Learning, and Reasoning Distillation）]]。
 
 
 ### SFT 数据、微调评测与 DeepSpeed（SFT Data, Fine-tuning Evaluation, and DeepSpeed）
@@ -165,7 +165,7 @@ DPO 输入同提示的优选/劣选回答对和冻结参考策略，直接优化
 - 微调前后必须在独立任务集比较质量、安全、格式遵循、遗忘、延迟和成本；训练 Loss 下降不等于实际应用提升。
 - DeepSpeed 的 ZeRO 按阶段分片：Stage 1分片优化器状态，Stage 2再分片梯度，Stage 3进一步分片参数；不能把任一ZeRO配置都说成参数已分片。它降低相应状态的单卡内存负担，但不消除激活与通信缓冲，并增加通信、配置和恢复复杂度。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
 
 ## 5. PEFT、Adapter 与 LoRA
 
@@ -196,7 +196,7 @@ LoRA 在目标线性层用两个低秩矩阵表达上面的权重更新；QLoRA 
 > [!tip] 大白话理解（Plain-language Intuition）
 > 全量微调像重写整本书，LoRA 像在关键章节增加一组可训练批注；QLoRA 还把原书压缩保存，从而减少显存，但批注是否有效仍要通过任务评测验证。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/01-SFT：从示范回答到可验证的学习|监督微调、指令数据、LoRA 与 Adapter（Supervised Fine-Tuning, Instruction Data, LoRA, and Adapters）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/01-SFT：从示范回答到可验证的学习|监督微调、指令数据、LoRA 与 Adapter（Supervised Fine-Tuning, Instruction Data, LoRA, and Adapters）]]。
 
 ### 软提示、Prefix-Tuning 与 P-Tuning（Soft Prompt Methods）
 
@@ -218,7 +218,7 @@ update(trainable_prompt, task_loss(prediction, target))
 > [!answer]- 参考答案
 > 软提示提供额外向量/前缀状态，LoRA 提供目标层的权重增量。前者在输入或中间层接入提示状态，后者挂载适配分支或在支持条件下合并权重；两者都需要匹配基座，不能把任一产物当中文提示词直接发给任意 API。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/01-SFT：从示范回答到可验证的学习|监督微调、指令数据、LoRA 与 Adapter]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/01-SFT：从示范回答到可验证的学习|监督微调、指令数据、LoRA 与 Adapter]]。
 
 
 ### 自适应参数预算与训练状态（Adaptive Budget and Training State）
@@ -227,7 +227,7 @@ update(trainable_prompt, task_loss(prediction, target))
 
 **RMSNorm**按均方根缩放单个表示、不减均值，常出现在模型块内部；**SwiGLU**是门控 FFN，把一个激活分支与另一分支逐元素相乘后投影。它们改变模型内部运算，不是 LoRA 的替代训练流程。**DeepNorm**涉及残差缩放和初始化，不能仅理解成另一种统计归一化公式。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/02-参数高效适配：从冻结基座到LoRA与软提示#6. 固定预算怎样分配：AdaLoRA与Compacter|AdaLoRA 与 Compacter]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/05-归一化层与运行状态|04-批归一化与常见归一化方法（Batch Normalization and Common Normalization Methods）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力#逐位置前馈网络：材料拿到了，还要加工|FFN 与 SwiGLU]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/监督微调与参数高效适配/02-参数高效适配：从冻结基座到LoRA与软提示#6. 固定预算怎样分配：AdaLoRA与Compacter|AdaLoRA 与 Compacter]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/05-归一化层与运行状态|04-批归一化与常见归一化方法（Batch Normalization and Common Normalization Methods）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力#逐位置前馈网络：材料拿到了，还要加工|FFN 与 SwiGLU]]。
 
 ## 6. 训练状态术语（Training State Terms）
 
@@ -278,7 +278,7 @@ update(trainable_prompt, task_loss(prediction, target))
 - 文本分类（Text Classification）为输入分配标签；语言建模（Language Modeling）预测 Token 概率；文本生成（Text Generation）按条件逐步采样后续 Token。
 - 用混淆矩阵查看每类真实标签与预测标签的组合，再按误报与漏报的代价选择上面的 Precision、Recall 或 F1；多数类占 99% 时，全猜多数类就有 99% Accuracy，却找不到少数类。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 深入资料：[Hugging Face PEFT](https://huggingface.co/docs/peft/en/index)。
 

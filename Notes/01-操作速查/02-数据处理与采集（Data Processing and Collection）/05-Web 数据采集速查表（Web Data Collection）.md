@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`requests`。
 - **安装命令（Installation）**：`python -m pip install -U requests`。
 - **用途（Purpose）**：同步 HTTP 请求、会话、Cookie 与流式下载。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
+- **正式笔记（Detailed Note）**：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -43,7 +43,7 @@ print(prepared.method, prepared.url)  # 输出: GET https://example.com/?page=1
 - **导入模块（Import Module）**：`httpx`。
 - **安装命令（Installation）**：`python -m pip install -U httpx`。
 - **用途（Purpose）**：统一同步/异步客户端、连接池、HTTP/2 与细粒度超时。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
+- **正式笔记（Detailed Note）**：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -64,7 +64,7 @@ print(request.method, request.headers["content-type"])  # 输出: POST applicati
 - **导入模块（Import Module）**：`bs4`。
 - **安装命令（Installation）**：`python -m pip install -U beautifulsoup4`；常与 `lxml` 解析器配合。
 - **用途（Purpose）**：容错 HTML/XML 树解析和 CSS 选择器查询。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -87,7 +87,7 @@ print(link.get_text(strip=True), link.get("href"))  # 输出: 标题 /p
 - **导入模块（Import Module）**：`lxml`。
 - **安装命令（Installation）**：`python -m pip install -U lxml`。
 - **用途（Purpose）**：高性能 HTML/XML 解析、XPath 和 CSSSelector。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -107,7 +107,7 @@ print(root.xpath("//li/text()"))  # 输出: ['A', 'B']
 - **导入模块（Import Module）**：`selenium`。
 - **安装命令（Installation）**：`python -m pip install -U selenium`。
 - **用途（Purpose）**：控制真实浏览器、等待动态页面、执行交互与获取渲染后 DOM。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/03-浏览器自动化与页面状态|03-浏览器自动化与页面状态]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/03-浏览器自动化与页面状态|03-浏览器自动化与页面状态]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -130,7 +130,7 @@ print(locator)  # 输出: ('css selector', 'article a.title')
 - **导入模块（Import Module）**：`scrapy`、`itemadapter`。
 - **安装命令（Installation）**：`python -m pip install -U Scrapy itemadapter`。
 - **用途（Purpose）**：事件驱动爬虫、请求调度、中间件、Item 管线与统一 Item 访问。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -156,7 +156,7 @@ print(adapter["title"], request.method)  # 输出: Example GET
 - **导入模块（Import Module）**：`scrapy_redis`。
 - **安装命令（Installation）**：`python -m pip install -U scrapy-redis`。
 - **用途（Purpose）**：用 Redis 共享请求队列、去重集合和起始 URL。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -181,7 +181,7 @@ print(ProductSpider.name, ProductSpider.redis_key)  # 输出: products products:
 - **导入模块（Import Module）**：`ddddocr`。
 - **安装命令（Installation）**：`python -m pip install -U ddddocr`。
 - **用途（Purpose）**：本地图片验证码分类与滑块匹配。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
+- **正式笔记（Detailed Note）**：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -201,7 +201,7 @@ ocr = ddddocr.DdddOcr(show_ad=False)
 - **导入模块（Import Module）**：`execjs`、`Crypto`。
 - **安装命令（Installation）**：`python -m pip install PyExecJS pycryptodome`；`PyExecJS` 还需要 Node.js 等 JavaScript 运行时。
 - **用途（Purpose）**：复用页面 JavaScript 算法，以及执行标准加密/编码操作。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]。
+- **正式笔记（Detailed Note）**：[[Notes/计算机科学（Computer Science）/安全基础（Security Foundations）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -225,7 +225,7 @@ print(SHA256.new(b"abc").hexdigest())  # 输出: ba7816bf8f01cfea414140de5dae222
 - **导入模块（Import Module）**：`cryptography`、`OpenSSL`。
 - **安装命令（Installation）**：`python -m pip install -U cryptography pyOpenSSL`；不要长期固定正式笔记中的旧版本作为通用解法。
 - **用途（Purpose）**：现代密码学原语、证书与 OpenSSL Python 绑定；Scrapy/Twisted 的 TLS 链路可能间接依赖它们。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]、[[Notes/计算机科学（Computer Science）/安全基础（Security Foundations）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -249,7 +249,7 @@ print(hasattr(SSL, "Context"))  # 输出: True
 - **导入模块（Import Module）**：按功能为 `win32api`、`win32com`、`win32service` 等，不存在统一 `import pywin32`。
 - **安装命令（Installation）**：在 Windows 环境执行 `python -m pip install -U pywin32`。
 - **用途（Purpose）**：访问 Win32 API、COM、服务和 Windows 特有系统能力；部分旧工具链可能间接需要。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]] ；这些讲义解释采集框架，不提供完整Windows集成教程。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]] ；这些讲义解释采集框架，不提供完整Windows集成教程。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -271,7 +271,7 @@ else:
 - **导入模块（Import Module）**：`twisted`。
 - **安装命令（Installation）**：通常由 Scrapy 自动解析兼容版本；需要直接使用时执行 `python -m pip install -U Twisted`。
 - **用途（Purpose）**：Scrapy 底层的事件循环、异步网络协议和 Deferred 回调模型。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
+- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]。
 
 ```python
 from twisted.internet.defer import succeed
@@ -281,7 +281,7 @@ deferred.addCallback(lambda value: value * 3)
 deferred.addCallback(lambda value: print(value))  # 输出: 6
 ```
 - **版本边界（Version Boundary）**：不要从历史笔记复制某个旧 wheel 文件名；让当前 Python、Scrapy、Twisted 与 OpenSSL 依赖解析为兼容组合。
-概念主线：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/00-网页数据采集知识笔记|网页采集知识笔记]]；密码与协议说明：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/协议表示与密码机制/00-协议表示与密码机制知识笔记|协议表示与密码机制]]。本页保留工具操作职责，不替代教学讲义。
+概念主线：[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/00-网页数据采集知识笔记|网页采集知识笔记]]；密码与协议说明：[[Notes/计算机科学（Computer Science）/安全基础（Security Foundations）/协议表示与密码机制/00-协议表示与密码机制知识笔记|协议表示与密码机制]]。本页保留工具操作职责，不替代教学讲义。
 
 ## HTTP 请求与会话（Requests and Sessions）
 先处理超时、状态码、编码、重试与限速，再解析内容。
@@ -461,7 +461,7 @@ retry_after = 3.0  # 示例: 已把服务端 Retry-After: 3 解析为秒。
 print(retry_after < remaining_budget)  # 输出: False；当前预算不允许再次重试。
 ```
 
-详细机制与可运行离线重试示例：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载#6. 安全重做与不要扎堆：幂等、退避和抖动|状态码、超时与安全重试]]。
+详细机制与可运行离线重试示例：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载#6. 安全重做与不要扎堆：幂等、退避和抖动|状态码、超时与安全重试]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -498,14 +498,14 @@ print(cookie is None or isinstance(cookie, str))
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/01-从响应到可信记录|01-从响应到可信记录]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约|HTML、CSS 与 DOM 页面结构]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/03-浏览器自动化与页面状态|03-浏览器自动化与页面状态]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/01-从响应到可信记录|01-从响应到可信记录]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约|HTML、CSS 与 DOM 页面结构]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约|02-从页面结构到字段契约]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/03-浏览器自动化与页面状态|03-浏览器自动化与页面状态]]
+- [[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
+- [[Notes/计算机科学（Computer Science）/安全基础（Security Foundations）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]
 ## 官方参考（Official References）
 - [Requests 文档](https://requests.readthedocs.io/en/latest/)
 - [Beautiful Soup 文档](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)

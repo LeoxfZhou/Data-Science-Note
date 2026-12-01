@@ -22,7 +22,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`torchtext`。
 - **安装命令（Installation）**：按 PyTorch 兼容矩阵安装与 `torch` 匹配的版本。
 - **用途（Purpose）**：文本数据集、词表和既有 NLP 数据处理组件；新项目需注意其维护状态和版本兼容性。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -43,7 +43,7 @@ print(tokens(["data", "missing"]))  # 输出: [1, 0]
 - **导入模块（Import Module）**：`torchaudio`。
 - **安装命令（Installation）**：按 PyTorch 兼容矩阵安装与 `torch` 匹配的版本。
 - **用途（Purpose）**：音频读取、特征变换、数据集和预训练音频管线。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -65,7 +65,7 @@ print(mel.shape[0], mel.shape[1])  # 输出: 1 40
 - **导入模块（Import Module）**：`torchinfo`。
 - **安装命令（Installation）**：`python -m pip install -U torchinfo`。
 - **用途（Purpose）**：根据输入尺寸统计层级输出形状与参数量。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -86,7 +86,7 @@ print(report.total_params)  # 输出: 10
 - **导入模块（Import Module）**：训练端通常从 `torch.utils.tensorboard` 导入 `SummaryWriter`；查看器命令为 `tensorboard`。
 - **安装命令（Installation）**：`python -m pip install -U tensorboard`。
 - **用途（Purpose）**：记录标量、图、直方图、图像和嵌入，并在浏览器查看。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -108,7 +108,7 @@ writer.close()
 - **导入模块（Import Module）**：`deepspeed`。
 - **安装命令（Installation）**：`python -m pip install -U deepspeed`，安装前核对 CUDA、PyTorch 和编译工具链。
 - **用途（Purpose）**：ZeRO 分片、混合精度、分布式训练、检查点和大模型内存优化。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/01-训练内存：从混合精度到分布式状态分片|混合精度、梯度累积与分布式训练]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|DeepSpeed 分布式训练、ZeRO 与性能评测]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/01-训练内存：从混合精度到分布式状态分片|混合精度、梯度累积与分布式训练]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|DeepSpeed 分布式训练、ZeRO 与性能评测]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -304,7 +304,7 @@ print(torch.isfinite(x).all().item())
 
 常见 Hugging Face `attention_mask` 的 1 表示有效，而 `nn.MultiheadAttention.key_padding_mask` 的布尔 True 表示忽略；不能把同一布尔矩阵不经核对传给所有 API。注意力 Mask、池化 Mask 和逐 Token 损失屏蔽各有职责，不会自动替代。
 
-带确定输出的完整示例：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载#4. 两条序列长度不同，补零只是解决了形状|长度、Mask 与均值池化]]。
+带确定输出的完整示例：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载#4. 两条序列长度不同，补零只是解决了形状|长度、Mask 与均值池化]]。
 
 ## 种子与续跑状态（Seeds and Resume State）
 
@@ -312,7 +312,7 @@ print(torch.isfinite(x).all().item())
 
 `torch.use_deterministic_algorithms(True)` 控制算子选择，不设置种子；无可用确定性实现时可能报错。不要每批重置随机序列，也不要承诺跨版本逐位复现。
 
-详细示例：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载#6. 固定随机起点，不等于保存了当前读取位置|CPU 随机状态恢复与边界]]。
+详细示例：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载#6. 固定随机起点，不等于保存了当前读取位置|CPU 随机状态恢复与边界]]。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，确认数据、损失和指标链路正确。
@@ -329,19 +329,19 @@ print(torch.isfinite(x).all().item())
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/05-检查点恢复与推理|04-PyTorch 模型持久化与推理（PyTorch Model Persistence and Inference）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
-- [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/01-训练内存：从混合精度到分布式状态分片|混合精度、梯度累积与分布式训练]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|DeepSpeed 分布式训练、ZeRO 与性能评测]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/03-样本、批处理与数据加载|01-PyTorch 数据集、变换与加载器（PyTorch Datasets, Transforms, and DataLoaders）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|02-PyTorch 模型工程结构与环境（PyTorch Model Engineering Structure and Environment）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/04-训练、验证与工程入口|03-PyTorch 训练与评估循环（PyTorch Training and Evaluation Loops）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/05-检查点恢复与推理|04-PyTorch 模型持久化与推理（PyTorch Model Persistence and Inference）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/01-张量形状、运算与存储|05-PyTorch 张量基础（PyTorch Tensor Fundamentals）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/02-自动微分与模型状态|06-PyTorch 自动微分与神经网络组件（PyTorch Autograd and Neural Network Components）]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/07-线性回归训练闭环实践|PyTorch 线性回归实战]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/08-手机价格分类与推理回放实践|PyTorch 全连接网络与手机价格分类实践]]
+- [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/01-训练内存：从混合精度到分布式状态分片|混合精度、梯度累积与分布式训练]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|DeepSpeed 分布式训练、ZeRO 与性能评测]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/01-把注意力接成可组合的编码器|Transformer PyTorch 核心组件实现]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/Transformer实现与训练生成/02-把编码器和解码器接成训练与生成|Transformer PyTorch 模型组装与执行流]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/语言分析工具与接口/00-HanLP语言分析与接口知识笔记|HanLP 本地推理与 RESTful 调用]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API、身份与应用服务/04-FastAPI 推理服务：可复制的运行闭环|FastAPI 机器学习推理服务模板]]
+- [[Notes/软件工程（Software Engineering）/后端与API（Backend and APIs）/API与跨语言服务/01-Flask图像推理服务模板|Flask 机器学习推理服务模板]]
 ## 官方参考（Official References）
 - [PyTorch Data 文档](https://docs.pytorch.org/docs/stable/data.html)
 - [TorchAudio 文档](https://docs.pytorch.org/audio/stable/)

@@ -30,9 +30,9 @@ updated: 2026-10-02
 
 模型通常在服务准备时加载并跨请求复用，不应每个请求都重新加载；冷启动或切换模型另行记录成本。
 
-第一次必须掌握推理、上下文窗口、Prefill、Decode、KV Cache、量化、运行时与模型服务的区别。详细专题见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]。
+第一次必须掌握推理、上下文窗口、Prefill、Decode、KV Cache、量化、运行时与模型服务的区别。详细专题见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]。
 
-容量、缓存、制品与测量的完整概念整理见[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/00-推理运行时与容量知识笔记|推理运行时与容量知识笔记]]。
+容量、缓存、制品与测量的完整概念整理见[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/00-推理运行时与容量知识笔记|推理运行时与容量知识笔记]]。
 
 ## 1. 推理与自回归生成（Inference and Autoregressive Generation）
 
@@ -60,7 +60,7 @@ updated: 2026-10-02
 - 幻觉（Hallucination）是模型生成流畅但缺乏可靠依据或与事实冲突的内容；知识截止表示训练知识不覆盖较新信息；上下文污染表示错误、恶意或无关输入影响模型判断。
 - 改善方法包括检索可信资料、要求引用、结构化验证、工具调用、拒答策略和人工复核，但不能承诺完全消除幻觉。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 2. Temperature、Top-k 与 Top-p
 
@@ -76,7 +76,7 @@ updated: 2026-10-02
 
 Temperature 在实现上通常先缩放 logits；Top-p 再筛选候选范围。两者决定怎么选下一个 Token，而 **Stop** 决定何时结束。**Seed** 固定部分随机源，只在供应商和执行路径支持时提高可重复性，不保证跨版本完全一致。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 3. 上下文窗口（Context Window）
 
@@ -95,14 +95,14 @@ Temperature 在实现上通常先缩放 logits；Top-p 再筛选候选范围。�
 - 预算按 Token 而不是字数计；最大输出长度只限制生成端，不会扩大上面的总窗口。
 - System、User、Assistant 等消息角色用于表达指令层级和历史对话，但具体优先级与支持方式取决于模型和 API。应用仍必须在代码层执行权限和数据校验。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ### Prompt、Few-shot 与结构化输出（Prompting, Few-shot, and Structured Output）
 
 - 稳定 Prompt 应明确任务、输入边界、约束、输出 Schema 和失败行为。Few-shot 示例通过展示输入输出对帮助模型理解标签边界和格式。
 - 结构化输出必须由程序解析并通过 Schema 校验；语法正确不代表业务正确，仍要检查枚举、范围、权限和资源存在性。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ## 4. Prefill、Decode 与 KV Cache
 
@@ -127,13 +127,13 @@ KV Cache 用显存换计算，序列更长、并发更高或层数更多时占�
 - 容量规划要把并发、序列长度、层数、KV 头数与缓存精度一起计算；“权重放得下”并不意味着还有足够空间缓存所有请求。
 - 吞吐量（Throughput）衡量单位时间完成的 Token 或请求，延迟（Latency）衡量单请求等待。增大批次通常提高吞吐，但可能增加排队和首 Token 延迟。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/00-推理运行时与容量知识笔记|大语言模型推理服务架构与选型（LLM Inference Serving Architecture and Selection）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/00-推理运行时与容量知识笔记|大语言模型推理服务架构与选型（LLM Inference Serving Architecture and Selection）]]。
 
 ### 共享头与潜在缓存：保存的东西变了
 
 MHA 为每个查询头保存 K/V；MQA 让所有查询头共用一组 K/V；GQA 让每组查询头共享 K/V。查询头仍各自计算匹配，只是历史状态的存储量不同。例如同样 8 个查询头，K/V 头数可分别是 8、1、2，不能把共享理解为只做一次查询。
 
-MLA（多头潜在注意力）的压缩缓存方案保存联合K/V潜变量，并在DeepSeek-V2设计中额外保存解耦的位置键，不能套普通GQA公式随便换头数。实际实现也可能展开并缓存完整K/V，估算容量应核对实现版本、真实缓存形状与数据类型，不能只凭架构名称宣称节省了多少显存。FlashAttention 改的是分块与显存读写，不直接改变这些缓存结构。应先定位权重、KV 容量还是临时内存瓶颈，再检查模型与内核支持：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/01-长对话怎样继续读：位置表示与KV缓存|现代注意力、KV 压缩与长上下文（Modern Attention, KV Compression, and Long Context）]]。
+MLA（多头潜在注意力）的压缩缓存方案保存联合K/V潜变量，并在DeepSeek-V2设计中额外保存解耦的位置键，不能套普通GQA公式随便换头数。实际实现也可能展开并缓存完整K/V，估算容量应核对实现版本、真实缓存形状与数据类型，不能只凭架构名称宣称节省了多少显存。FlashAttention 改的是分块与显存读写，不直接改变这些缓存结构。应先定位权重、KV 容量还是临时内存瓶颈，再检查模型与内核支持：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/长上下文与稀疏计算/01-长对话怎样继续读：位置表示与KV缓存|现代注意力、KV 压缩与长上下文（Modern Attention, KV Compression, and Long Context）]]。
 
 
 ## 5. 模型制品、Checkpoint 与格式（Artifacts and Formats）
@@ -174,7 +174,7 @@ MLA（多头潜在注意力）的压缩缓存方案保存联合K/V潜变量，�
 - 上面的量化思路也能用于 KV Cache；它与权重量化是不同配置。除质量损失外，还要考虑校准成本、算子限制和硬件兼容。
 - 权重量化不等于 KV Cache 量化，也不保证所有硬件都加速。必须用目标任务、延迟、吞吐和显存实测。
 
-详细学习：[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/训练内存与分布式执行/02-训练系统验证：从梯度等价到DeepSpeed恢复|06-DeepSpeed 分布式训练、ZeRO 与性能评测（DeepSpeed Distributed Training, ZeRO, and Performance Evaluation）]]、[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/02-模型量化：从表示误差到容量与质量验收|02-模型量化、数值精度与内存权衡（Model Quantization, Numerical Precision, and Memory Trade-offs）]]。
 
 ## 7. 推理运行时与模型服务（Runtime and Model Serving）
 
@@ -195,7 +195,7 @@ Python / Web 客户端
 
 - **PyTorch**：通用张量、训练和推理框架。
 - **Transformers**：模型配置、Tokenizer、预训练模型和生成接口库，通常建立在 PyTorch 等后端上。
-- **Ollama**：偏向本地模型获取、管理和易用服务入口，详见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|02-Ollama 本地模型服务与客户端调用（Ollama Local Model Service and Client Calls）]]。
+- **Ollama**：偏向本地模型获取、管理和易用服务入口，详见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|02-Ollama 本地模型服务与客户端调用（Ollama Local Model Service and Client Calls）]]。
 - **vLLM**：面向高吞吐 LLM 服务的推理引擎与服务层，重点优化调度、KV Cache 和批处理。
 - **ONNX Runtime**：执行 ONNX 图的跨平台运行时。
 - **TensorRT**：面向 NVIDIA GPU 的优化与推理工具链，可生成硬件相关 Engine。
@@ -207,14 +207,14 @@ Python / Web 客户端
 - 托管模型API通常降低运行维护门槛，但仍有网络、配额、供应商、价格与数据处理边界；自租云GPU属于自建服务，不能因在云端就省略加载、容量和运维责任。
 - 本地模型提供更强的数据和运行控制，但需要显存、吞吐规划、模型更新、监控和安全维护。选型应同时衡量质量、延迟、吞吐、成本、隐私、可用性和团队运维能力。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/01-大模型推理、上下文与生成控制|01-大语言模型推理、上下文与生成参数（LLM Inference, Context, and Generation Parameters）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/04-模型 API、流式响应与供应商切换|03-OpenAI 兼容接口、鉴权与多厂商切换（OpenAI-compatible APIs, Authentication, and Provider Switching）]]。
 
 ### vLLM 与推理服务（vLLM and Model Serving）
 
 - vLLM 面向大语言模型高吞吐推理，核心目标是高效管理模型权重、请求批处理和键值缓存（Key-Value Cache, KV Cache）。
 - 连续批处理（Continuous Batching）在已有请求生成过程中动态加入新请求，减少 GPU 空闲；调度仍需在吞吐、公平性和单请求延迟之间权衡。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/00-推理运行时与容量知识笔记|大语言模型推理服务架构与选型（LLM Inference Serving Architecture and Selection）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/00-推理运行时与容量知识笔记|大语言模型推理服务架构与选型（LLM Inference Serving Architecture and Selection）]]。
 
 ### KV 分页、算子融合与阶段分离
 
@@ -222,7 +222,7 @@ Python / Web 客户端
 
 **Prefill/Decode 分离**把处理输入与逐 Token 生成安排到不同服务实例，中间需要传递 KV 状态。长输入造成排队干扰时可能有价值，但网络传输也可能抵消收益。判断顺序应是：先定位排队、计算、内存或通信瓶颈，再选方法，最后同时验收首字、后续输出速度与总成本。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/模型制品与推理运行时/04-LLM推理服务：从加载模型到并发容量#5. 缓存管理、注意力内核、分离部署各解决不同瓶颈|推理优化的三个层次]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/模型推理与应用系统（Inference and Application Systems）/模型制品与推理运行时/04-LLM推理服务：从加载模型到并发容量#5. 缓存管理、注意力内核、分离部署各解决不同瓶颈|推理优化的三个层次]]。
 
 ### 模型文件、运行时和 HTTP 服务不要混成一个东西
 
@@ -237,7 +237,7 @@ response = model_service.generate(request)
 # 服务端负责选择权重和运行时；这个客户端调用不会在本机加载权重。
 ```
 
-先查服务是否存活和模型是否加载，再查请求合同与生成参数，最后看模型质量；把端口连接失败归因于 Prompt 是查错层。操作细节见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|02-Ollama 本地模型服务与客户端调用（Ollama Local Model Service and Client Calls）]]。
+先查服务是否存活和模型是否加载，再查请求合同与生成参数，最后看模型质量；把端口连接失败归因于 Prompt 是查错层。操作细节见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/大模型调用与输出契约/03-Ollama 本地服务与调用实践|02-Ollama 本地模型服务与客户端调用（Ollama Local Model Service and Client Calls）]]。
 
 ## 8. 性能术语（Performance Terms）
 
@@ -258,9 +258,9 @@ response = model_service.generate(request)
 - 单次成本通常由输入 Token、输出 Token、Embedding、重排和基础设施共同构成；缓存命中率和上下文长度会显著影响成本。
 - P50是中位延迟，P95是声明统计口径下的95%分位数；有限样本及插值方法影响具体取值，不能当作未来请求保证。固定窗口、请求范围与分位数算法，并单列超时和失败，避免丢弃慢失败请求后宣称提速。平均值会掩盖尾延迟（Tail Latency）。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
+详细学习：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/00-交付安全与运行恢复知识笔记|07-可观测性、安全与故障恢复（Observability, Security, and Recovery）]]。
 
-深入资料：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
+深入资料：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|02-Hugging Face Transformers（Hugging Face Transformers）]]。
 
 深入资料：[vLLM 官方文档](https://docs.vllm.ai/)。
 

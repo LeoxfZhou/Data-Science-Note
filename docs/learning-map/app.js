@@ -356,7 +356,12 @@
   });
   const routeSelect=$("#route-select");
   D.routes.forEach((r,i)=>routeSelect.append(el("option",{value:String(i)},r.name)));
-  routeSelect.onchange=()=>{state.goal=routeSelect.value===""?[]:D.routes[Number(routeSelect.value)].ids;drawFocus();Overview.render();};
+  routeSelect.onchange=()=>{
+    const route=routeSelect.value===""?null:D.routes[Number(routeSelect.value)];
+    state.goal=route?route.ids:[];
+    $("#route-note").textContent=route?route.note:"自由探索：路线只选择并连接主题，所有内容均可阅读。";
+    drawFocus();Overview.render();
+  };
   Overview.init({data:D, targetIds:()=>state.goal, planIds:()=>[...routeSets().required], recommendedIds:()=>[...routeSets().recommended],
     enterLane:(id)=>{showView("map");focusLaneInMap(id);},pickSkill:navigate});
   window.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(e.key==="0") (view==="map"?fit():Overview.fit());if(e.key==="Escape")back();});

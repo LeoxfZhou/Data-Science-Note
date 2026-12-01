@@ -32,9 +32,9 @@ updated: 2026-09-29
 → 模型
 ```
 
-第一次必须掌握 Token、Tokenizer、Vocabulary、Token ID、Attention Mask 和 Embedding。详细传统表示见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|04-文本向量表示与 Word2Vec（Text Vectorization and Word2Vec）]]。
+第一次必须掌握 Token、Tokenizer、Vocabulary、Token ID、Attention Mask 和 Embedding。详细传统表示见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/03-从上下文预测学到词向量|04-文本向量表示与 Word2Vec（Text Vectorization and Word2Vec）]]。
 
-完整概念与中间计算见[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/00-文本表示与分词知识笔记|文本表示知识笔记]]；检索证据与近邻召回的区别见[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/00-RAG检索证据与评估知识笔记|RAG知识笔记]]。
+完整概念与中间计算见[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/文本输入与向量表示/00-文本表示与分词知识笔记|文本表示知识笔记]]；检索证据与近邻召回的区别见[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/00-RAG检索证据与评估知识笔记|RAG知识笔记]]。
 
 ## 1. 字符、词、子词与 Token（Character, Word, Subword, and Token）
 
@@ -102,7 +102,7 @@ Tokenizer 把字符串和模型可接受的离散序列连接起来。它通常�
 
 把上面的组件连起来：Tokenizer 先按配套词表产生 ID，再按长度限制截断和组批填充，同时生成标记有效位置的 Mask。ID 是查表地址而不是大小有意义的特征；Mask 也不是词的情感标签。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/上下文读取与Transformer/01-Transformer 架构与注意力|01-Transformer 架构与注意力（Transformer Architecture and Attention）]]。
 
 ### Tokenizer 的返回值怎样送进模型
 
@@ -116,7 +116,7 @@ batch = tokenizer(["short text", "a slightly longer text"],
 # ID 值由词表决定；mask 的 0 通常表示填充位置，不是“负面词”。
 ```
 
-`max_length` 以 Token 数计，不是中文字数；截断可能丢掉答案或指令。传给生成式聊天模型前，还应按该模型的聊天模板组织角色与特殊 Token，不能把普通字符串模板视为所有模型都通用。详细过程见 [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|03-Hugging Face Tokenizer 与 Datasets 数据管线（Hugging Face Tokenizer and Datasets Pipeline）]]。
+`max_length` 以 Token 数计，不是中文字数；截断可能丢掉答案或指令。传给生成式聊天模型前，还应按该模型的聊天模板组织角色与特殊 Token，不能把普通字符串模板视为所有模型都通用。详细过程见 [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/模型制品与数据执行/00-语料、模型制品与任务评测知识笔记|03-Hugging Face Tokenizer 与 Datasets 数据管线（Hugging Face Tokenizer and Datasets Pipeline）]]。
 
 ## 3. 子词算法（Subword Algorithms）
 
@@ -226,7 +226,7 @@ print(int(scores.argmax()))  # 期望输出: 0
 
 真实检索还要用分数对应的 ID 取回原文；分数不是“答案正确的概率”。
 
-详细学习：[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
+详细学习：[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/01-RAG：从资料到有依据的回答|04-RAG 原理、文档切分、嵌入与检索（RAG Principles, Chunking, Embeddings, and Retrieval）]]、[[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/02-RAG 评估、更新与失败定位|05-RAG 评估、索引更新与故障诊断（RAG Evaluation, Index Updates, and Troubleshooting）]]。
 
 ## 8. 复习题（Review Questions）
 

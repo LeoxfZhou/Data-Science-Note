@@ -21,7 +21,7 @@ verified_at: 2026-09-26
 - **导入模块（Import Module）**：`ultralytics`。
 - **安装命令（Installation）**：`python -m pip install -U ultralytics`。
 - **用途（Purpose）**：YOLO 模型训练、验证、预测、追踪和导出。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/06-YOLOv8 项目：数据验证、训练与推理闭环|01-YOLOv8 自定义目标检测项目模板（YOLOv8 Custom Detection Project Template）]]。
+- **正式笔记（Detailed Note）**：[[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/06-YOLOv8 项目：数据验证、训练与推理闭环|01-YOLOv8 自定义目标检测项目模板（YOLOv8 Custom Detection Project Template）]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -145,19 +145,19 @@ print(tuple(target["boxes"].shape),target["labels"].dtype)
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/00-目标检测基础知识笔记|对应知识笔记与讲义入口]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/01-目标检测：从图片到可解释的框|01-目标检测任务、范式与系统流程（Object Detection Tasks, Paradigms, and Pipeline）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/03-检测评估：从一次匹配到 AP 与业务指标|02-目标检测评估指标：IoU、Precision、Recall、AP 与 mAP（Object Detection Metrics）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/区域检测与像素分割/01-从候选区域到共享特征的两阶段检测|03-候选区域与选择性搜索（Region Proposals and Selective Search）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|04-锚框、样本匹配与边界框回归（Anchors, Label Assignment, and Box Regression）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|05-非极大值抑制与 Soft-NMS（Non-Maximum Suppression and Soft-NMS）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/区域检测与像素分割/01-从候选区域到共享特征的两阶段检测|06-R-CNN 系列两阶段检测器演化（Evolution of Two-stage R-CNN Detectors）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/01-从网格责任到多尺度密集预测|07-YOLOv1、YOLOv2 与 YOLOv3 演化（YOLOv1-v3 Evolution）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/02-检测结构与训练配方怎样协作|08-YOLOv4 架构、训练策略与检测头（YOLOv4 Architecture and Training）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/04-YOLOv8：从多尺度特征到类别和边界|10-YOLOv8 网络结构、标签分配与损失（YOLOv8 Architecture and Losses）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/区域检测与像素分割/02-从多尺度特征到对齐的像素分割|01-目标检测关联视觉模块：FCN、实例分割、RoIAlign 与 FPN（Related Vision Modules）]]
-- [[Notes/数据科学（Data Science）/05-计算机视觉（Computer Vision）/目标检测到视频事件/06-YOLOv8 项目：数据验证、训练与推理闭环|01-YOLOv8 自定义目标检测项目模板（YOLOv8 Custom Detection Project Template）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/00-目标检测基础知识笔记|对应知识笔记与讲义入口]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/01-目标检测：从图片到可解释的框|01-目标检测任务、范式与系统流程（Object Detection Tasks, Paradigms, and Pipeline）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/03-检测评估：从一次匹配到 AP 与业务指标|02-目标检测评估指标：IoU、Precision、Recall、AP 与 mAP（Object Detection Metrics）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/区域检测与像素分割/01-从候选区域到共享特征的两阶段检测|03-候选区域与选择性搜索（Region Proposals and Selective Search）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|04-锚框、样本匹配与边界框回归（Anchors, Label Assignment, and Box Regression）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/02-框怎样学习与去重：锚框、回归与 NMS|05-非极大值抑制与 Soft-NMS（Non-Maximum Suppression and Soft-NMS）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/区域检测与像素分割/01-从候选区域到共享特征的两阶段检测|06-R-CNN 系列两阶段检测器演化（Evolution of Two-stage R-CNN Detectors）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/01-从网格责任到多尺度密集预测|07-YOLOv1、YOLOv2 与 YOLOv3 演化（YOLOv1-v3 Evolution）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/02-检测结构与训练配方怎样协作|08-YOLOv4 架构、训练策略与检测头（YOLOv4 Architecture and Training）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测/YOLO密集预测与工程边界/03-YOLOv5训练到部署的一致性验证|09-YOLOv5 架构、训练与部署边界（YOLOv5 Architecture, Training, and Deployment）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/04-YOLOv8：从多尺度特征到类别和边界|10-YOLOv8 网络结构、标签分配与损失（YOLOv8 Architecture and Losses）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/区域检测与像素分割/02-从多尺度特征到对齐的像素分割|01-目标检测关联视觉模块：FCN、实例分割、RoIAlign 与 FPN（Related Vision Modules）]]
+- [[Notes/人工智能（Artificial Intelligence）/05-计算机视觉（Computer Vision）/目标检测到视频事件/06-YOLOv8 项目：数据验证、训练与推理闭环|01-YOLOv8 自定义目标检测项目模板（YOLOv8 Custom Detection Project Template）]]
 ## 官方参考（Official References）
 - [Ultralytics Python 使用文档](https://docs.ultralytics.com/usage/python/)
 - [PyTorch 文档](https://docs.pytorch.org/docs/stable/)

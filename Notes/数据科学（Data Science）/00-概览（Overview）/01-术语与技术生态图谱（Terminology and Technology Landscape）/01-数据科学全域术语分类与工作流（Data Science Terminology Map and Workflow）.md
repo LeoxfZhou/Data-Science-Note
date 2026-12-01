@@ -152,7 +152,7 @@ labels = pipeline.predict(X_test)  # 结果: 每个测试样本一个预测标�
 # 不给固定类别输出；它依赖训练数据和参数。测试数据不会参与 fit。
 ```
 
-交叉验证（Cross-validation）是轮流用不同子集训练与验证；应把整条 Pipeline 交给验证器，让每一折只从该折训练数据学习预处理状态。它减少泄漏风险，但不能修复把标签信息提前写进特征的问题。详见 [[Notes/数据科学（Data Science）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|02-数据预处理与特征工程（Data Preprocessing and Feature Engineering）]]。
+交叉验证（Cross-validation）是轮流用不同子集训练与验证；应把整条 Pipeline 交给验证器，让每一折只从该折训练数据学习预处理状态。它减少泄漏风险，但不能修复把标签信息提前写进特征的问题。详见 [[Notes/人工智能（Artificial Intelligence）/03-机器学习（Machine Learning）/数据预处理与特征工程/00-数据预处理与特征工程知识笔记|02-数据预处理与特征工程（Data Preprocessing and Feature Engineering）]]。
 
 ## 6. 深度学习层（Deep Learning）
 
@@ -176,7 +176,7 @@ Batch 输入
 - **批量（Batch）**：一次共同计算的一组样本。
 - **检查点（Checkpoint）**：保存权重以及可选优化器、调度器和训练进度的恢复制品。
 
-详细原理见 [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播|01-人工神经网络与前向传播（Artificial Neural Networks and Forward Propagation）]]、[[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播#5. 怎样知道该改谁：沿计算过程传回梯度|04-反向传播与链式法则（Backpropagation and the Chain Rule）]] 和 [[Notes/数据科学（Data Science）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]。
+详细原理见 [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播|01-人工神经网络与前向传播（Artificial Neural Networks and Forward Propagation）]]、[[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/神经网络怎样学习/01-神经网络怎样学习：从预测到反向传播#5. 怎样知道该改谁：沿计算过程传回梯度|04-反向传播与链式法则（Backpropagation and the Chain Rule）]] 和 [[Notes/人工智能（Artificial Intelligence）/04-深度学习（Deep Learning）/PyTorch 训练与扩展/优化器与学习率调度|01-梯度下降、优化器与学习率调度（Gradient Descent, Optimizers, and Learning-rate Scheduling）]]。
 
 ## 7. 计算机视觉层（Computer Vision）
 

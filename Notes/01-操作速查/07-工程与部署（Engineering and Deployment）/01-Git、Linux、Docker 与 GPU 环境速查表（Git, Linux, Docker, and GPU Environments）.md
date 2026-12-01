@@ -44,7 +44,7 @@ python3 -m venv .verify-env
 # 副作用: 创建环境并联网安装；还需运行项目测试，不能只看安装成功。
 ```
 
-这里的 `requirements.txt` 应先由表中解析命令生成。哈希不是漏洞扫描；精确版本不是跨系统兼容承诺。声明和生成结果都应保留，升级后在干净环境验证。细节见 [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4.1 环境能运行，还要能从声明重建|依赖交付完整流程]]。
+这里的 `requirements.txt` 应先由表中解析命令生成。哈希不是漏洞扫描；精确版本不是跨系统兼容承诺。声明和生成结果都应保留，升级后在干净环境验证。细节见 [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4.1 环境能运行，还要能从声明重建|依赖交付完整流程]]。
 
 ## Git 日常与恢复（Git Workflow and Recovery）
 提交是快照；分支是可移动引用；远端操作前先查看状态和差异。
@@ -149,14 +149,14 @@ printf "b\na\n" | sort | uniq -c
 - `docker build -t app:demo .` 中的点是构建上下文；`.dockerignore` 与 Git 忽略规则独立。先复制依赖清单、再复制源码有利于复用依赖层缓存。
 - `RUN` 在构建时执行，`CMD` 指定容器默认入口，`USER` 决定运行用户，`EXPOSE` 不负责发布宿主端口；多阶段只复制必要产物，仍需兼容运行时与系统库。
 - `depends_on: condition: service_healthy` 等待启动时健康条件，不负责运行期业务重试；`pg_isready` 不是业务表和权限测试。
-- 完整示例：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用#9. 现成镜像跑通了，怎样交付自己的程序|构建、权限与秘密边界]]；[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用#8. 服务启动了，不代表依赖已经准备好|Compose 探测和就绪]]。
+- 完整示例：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用#9. 现成镜像跑通了，怎样交付自己的程序|构建、权限与秘密边界]]；[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用#8. 服务启动了，不代表依赖已经准备好|Compose 探测和就绪]]。
 
 ### 发布门禁与回滚（Release Gates and Rollback）
 
 - 检查状态必须明确 passed；失败、跳过、取消和缺失都不能直接放行。Job 的排列顺序不是依赖，GitHub Actions 使用 `needs` 表达必要前置。
 - 测试证据绑定具体镜像 digest；测试通过后推进同一产物，不在生产重新构建。配置、数据库与模型/索引版本也要记录。
 - 回退镜像不能恢复被删数据或撤销外部通知；数据库迁移保留新旧代码兼容窗口。Compose up 不自动提供灰度、零停机或自动回滚。
-- 详细例子：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/05-发布与恢复：让每次变更都有退路#1. 构建成功，只说明拿到了产物|门禁代码]]；[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/05-发布与恢复：让每次变更都有退路#2. 名字没变，不代表运行的内容没变|制品推进与回滚边界]]。
+- 详细例子：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/05-发布与恢复：让每次变更都有退路#1. 构建成功，只说明拿到了产物|门禁代码]]；[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/05-发布与恢复：让每次变更都有退路#2. 名字没变，不代表运行的内容没变|制品推进与回滚边界]]。
 
 ### 网络与服务名（Networking and Service Names）
 - **`HOST:CONTAINER`**：`-p 8000:8080` 表示访问宿主机 8000 会转发到容器 8080；应用仍需在容器内监听 `0.0.0.0:8080`。
@@ -216,7 +216,7 @@ strategy:
 # 终止中的旧副本也可能暂时占资源，不能把该配置当绝对峰值资源上限。
 ```
 
-完整清单与推演：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/02-Kubernetes：让副本、流量与更新持续协调|Kubernetes 部署、存储、探针与GPU调度]]。
+完整清单与推演：[[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/02-Kubernetes：让副本、流量与更新持续协调|Kubernetes 部署、存储、探针与GPU调度]]。
 
 ## 高频工作模式（Common Workflows）
 - **基线（Baseline）**：先用最小可解释模型和极小数据过拟合测试，确认数据、损失和指标链路正确。
@@ -233,14 +233,14 @@ strategy:
 - **资源泄漏**：及时关闭文件、图像、客户端与进程；长任务持续观察 CPU/GPU/内存。
 - **版本漂移**：固定主要依赖并以官方迁移说明处理弃用，不静默忽略警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/00-可复现工程与验证知识笔记|01-Git、Linux 与 GPU 工程环境（Git, Linux, and GPU Environments）]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|Docker Desktop、容器、存储、网络与 Compose]]
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/00-可复现工程与验证知识笔记|01-Git、Linux 与 GPU 工程环境（Git, Linux, and GPU Environments）]]
+- [[Notes/软件工程（Software Engineering）/部署与运维（Deployment and Operations）/容器交付与运行恢复/01-容器与Compose：从一个进程到多服务应用|Docker Desktop、容器、存储、网络与 Compose]]
 ## 用差异定位回归（Regression Diagnosis）
 
 `git diff -- path` 比较工作区与暂存区，`git diff --cached -- path` 比较暂存区与 HEAD；二者不展示未跟踪文件正文。`git log --oneline -- path` 帮助找到影响此路径的提交，但“改过这里”不是故障证据。先固定输入、预期和环境，再用最小复现验证，最后保留回归测试；不要为诊断直接丢弃未提交工作。
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#3. 先固定“跑的是哪份代码”：Git 的三个位置|Git 差异、运行环境与回归证据]]。
+详细学习：[[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#3. 先固定“跑的是哪份代码”：Git 的三个位置|Git 差异、运行环境与回归证据]]。
 
 ## 官方参考（Official References）
 - [Docker Compose 参考](https://docs.docker.com/compose/compose-file/)

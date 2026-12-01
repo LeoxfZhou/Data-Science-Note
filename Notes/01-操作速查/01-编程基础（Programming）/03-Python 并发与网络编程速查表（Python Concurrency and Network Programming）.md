@@ -127,7 +127,7 @@ asyncio.run(main())
 - 信号量不限制已创建 Task 总数；大量输入使用固定 worker 与有界队列。
 - `TaskGroup` 与 `asyncio.timeout` 需要 Python 3.11+；任务组也不撤销远端副作用。
 
-完整收尾示例：[[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/01-Python并发：任务、共享状态与收尾#8. 名额有限还不够：把排队与收尾一起管理|并发名额、任务创建失败与取消收尾]]。
+完整收尾示例：[[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/01-Python并发：任务、共享状态与收尾#8. 名额有限还不够：把排队与收尾一起管理|并发名额、任务创建失败与取消收尾]]。
 
 ## HTTP 客户端（HTTP Clients）
 请求必须设置连接和读取超时；状态码、内容类型和响应体共同决定是否成功。
@@ -254,24 +254,24 @@ q.join()
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与通信：概念参考]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/01-Python并发：任务、共享状态与收尾|并发任务、共享状态与收尾讲义]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/02-Socket：从字节流恢复消息|Socket 消息完整性讲义]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/01-从响应到可信记录]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约|HTML、CSS 与 DOM 页面结构]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/02-从页面结构到字段契约]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/03-浏览器自动化与页面状态]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与通信：概念参考]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/01-Python并发：任务、共享状态与收尾|并发任务、共享状态与收尾讲义]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/02-Socket：从字节流恢复消息|Socket 消息完整性讲义]]
+- [[Notes/软件工程（Software Engineering）/工程基础与测试（Engineering Foundations and Testing）/工程起步与可复现执行/01-换一台机器仍能运行：文件、Git与GPU环境#4. 路径对了，还要确认谁在执行 Python|Python环境与重建]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python数据表达与控制流/00-Python数据表达与控制流知识笔记|Python数据表达与控制流]]、[[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python函数、资源与状态]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/01-异常与资源生命周期|异常与资源生命周期]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/Python程序与状态/00-Python对象、数据与资源知识笔记|Python对象、数据与资源知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/对象协议与组合设计/00-Python对象协议与组合设计知识笔记|Python对象协议与组合设计知识笔记]]
+- [[Notes/计算机科学（Computer Science）/编程语言（Programming Languages）/Python/文本模式与正则表达式/00-文本模式与正则表达式知识笔记|文本模式与正则表达式知识笔记]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/00-并发与HTTP可靠通信知识笔记|并发与HTTP可靠通信知识笔记]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/01-从响应到可信记录]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约|HTML、CSS 与 DOM 页面结构]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/02-从页面结构到字段契约]]
+- [[Notes/计算机科学（Computer Science）/计算机系统与网络（Systems and Networks）/并发与网络通信/03-HTTP客户端：会话、重试与完整下载|HTTP 请求、会话与合规采集]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/03-浏览器自动化与页面状态]]
+- [[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
+- [[Notes/计算机科学（Computer Science）/安全基础（Security Foundations）/协议表示与密码机制/00-协议表示与密码机制知识笔记|授权协议分析、编码与密码学基础]]
 ## 官方参考（Official References）
 - [执行器与池 Future](https://docs.python.org/3/library/concurrent.futures.html)
 - [asyncio Future 与池 Future 的区别](https://docs.python.org/3/library/asyncio-future.html)

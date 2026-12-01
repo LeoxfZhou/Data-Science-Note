@@ -25,7 +25,7 @@ SHOW CREATE TABLE article;
 -- 输出：实际列、默认值、约束及表选项；先与 INSERT 列清单核对，不修改数据。
 ```
 
-详细合同：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/01-SQL：从关系记录到查询计划#1. 把一份资料变成可约束的记录|表结构与长 URL 索引边界]]。
+详细合同：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/01-SQL：从关系记录到查询计划#1. 把一份资料变成可约束的记录|表结构与长 URL 索引边界]]。
 
 ## 2. Python 数据库驱动包（Python Database Driver Packages）
 ### 2.1 PyMySQL（PyMySQL）
@@ -33,7 +33,7 @@ SHOW CREATE TABLE article;
 - **导入模块（Import Module）**：`pymysql`。
 - **安装命令（Installation）**：`python -m pip install -U PyMySQL`。
 - **用途（Purpose）**：通过 Python DB-API 访问 MySQL/MariaDB。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -65,7 +65,7 @@ print(pymysql.paramstyle)  # 输出: pyformat
 - **导入模块（Import Module）**：`redis`。
 - **安装命令（Installation）**：`python -m pip install -U redis`。
 - **用途（Purpose）**：访问 Redis 字符串、哈希、集合、队列、事务和连接池。
-- **正式笔记（Detailed Note）**：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]。
+- **正式笔记（Detailed Note）**：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]。
 
 |功能（Operation）|实际写法（Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -196,14 +196,14 @@ UPDATE counters SET value = value + 1 WHERE id = 17;
 -- 静态示例: 需要相应表和行，仅演示更新语义，不连接数据库。
 ```
 
-详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#3. 两次提交同一个请求，怎样只创建一份工作|并发认领]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#4. 出错之后，先判定已经发生了什么|错误分类与恢复]]。
+详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#3. 两次提交同一个请求，怎样只创建一份工作|并发认领]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#4. 出错之后，先判定已经发生了什么|错误分类与恢复]]。
 
 ### 迁移顺序（Migration Order）
 
-先增加兼容结构，再更新写入与读取逻辑，然后分批回填、核验并收紧约束。应用回退不自动恢复被删字段；MySQL 许多 DDL 隐式提交，不能依赖普通 ROLLBACK 撤销。详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#6. 程序升级时让新旧结构一起过渡|迁移、回填与回退]]。
+先增加兼容结构，再更新写入与读取逻辑，然后分批回填、核验并收紧约束。应用回退不自动恢复被删字段；MySQL 许多 DDL 隐式提交，不能依赖普通 ROLLBACK 撤销。详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#6. 程序升级时让新旧结构一起过渡|迁移、回填与回退]]。
 
 ## MySQL 索引、执行计划与 Python 驱动（MySQL and Drivers）
-索引可能加速读取，但增加写入成本；以真实查询计划验证。`EXPLAIN ANALYZE` 真正执行查询，不能在生产环境当作无成本的查看命令。比较同一节点的估计与实测，结合循环次数；父子节点时间不能直接相加。还要检查 N+1 是否使接口发送大量查询，而不只看单条速度。详细学习：[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/01-SQL：从关系记录到查询计划#5. 查询变慢后先看它走了哪条路|查询计划与慢查询排查]]。
+索引可能加速读取，但增加写入成本；以真实查询计划验证。`EXPLAIN ANALYZE` 真正执行查询，不能在生产环境当作无成本的查看命令。比较同一节点的估计与实测，结合循环次数；父子节点时间不能直接相加。还要检查 N+1 是否使接口发送大量查询，而不只看单条速度。详细学习：[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/01-SQL：从关系记录到查询计划#5. 查询变慢后先看它走了哪条路|查询计划与慢查询排查]]。
 
 |功能（Operation）|实际写法（SQL / Python Usage）|返回值与状态变化|
 |---|---|---|
@@ -267,9 +267,9 @@ print(result)  # 依赖本地 Redis，典型结果为 [1, True]
 ```
 ### 缓存与消费恢复入口（Cache and Consumer Recovery）
 
-- 数据库提交后删缓存仍可能被慢读者回填旧值；TTL 不等于强一致。[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性#3. 副本活多久，和副本是否正确，是两件事|缓存一致性示例]]。
-- 热点锁内再次读缓存，避免排队后重复回源；释放锁要核对本次令牌，但这不阻止过期执行者继续工作。[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性#4. 缓存没了，怎样不把数据库一起压垮|回源与锁边界]]。
-- `XREADGROUP ... >` 的普通新消息消费不会代替 pending 恢复；`XACK` 在核实业务持久完成后执行，不等于删除消息正文。[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/04-可靠队列：从领取任务到确认与恢复#3. 工作者没有回来，怎样接手而不重复业务|消费组恢复命令与状态]]。
+- 数据库提交后删缓存仍可能被慢读者回填旧值；TTL 不等于强一致。[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性#3. 副本活多久，和副本是否正确，是两件事|缓存一致性示例]]。
+- 热点锁内再次读缓存，避免排队后重复回源；释放锁要核对本次令牌，但这不阻止过期执行者继续工作。[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性#4. 缓存没了，怎样不把数据库一起压垮|回源与锁边界]]。
+- `XREADGROUP ... >` 的普通新消息消费不会代替 pending 恢复；`XACK` 在核实业务持久完成后执行，不等于删除消息正文。[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/04-可靠队列：从领取任务到确认与恢复#3. 工作者没有回来，怎样接手而不重复业务|消费组恢复命令与状态]]。
 
 ## 高频工作模式（Common Workflows）
 - **最小闭环（Minimum Loop）**：先用最小输入跑通读取、转换、验证与输出，再替换真实数据。
@@ -282,9 +282,9 @@ print(result)  # 依赖本地 Redis，典型结果为 [1, True]
 - **边界遗漏**：至少覆盖空输入、单元素、重复值、极端值和非法参数。
 - **版本漂移**：遇到弃用警告时查询当前官方迁移说明，不长期屏蔽警告。
 ## 相关详细笔记（Detailed Notes）
-- [[Notes/数据科学（Data Science）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector#P1. 扩展、模型与数据库分别做什么（Responsibilities）|PostgreSQL 与 pgvector：向量表、过滤与索引边界]]
-- [[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/数据科学（Data Science）/07-工程与部署（Engineering and Deployment）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
-- [[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/01-编程基础（Programming）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
+- [[Notes/人工智能（Artificial Intelligence）/06-自然语言处理与大模型（NLP and LLM）/RAG检索证据与评估/04-向量存储：Milvus 与 pgvector#P1. 扩展、模型与数据库分别做什么（Responsibilities）|PostgreSQL 与 pgvector：向量表、过滤与索引边界]]
+- [[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/00-SQL与Redis存储知识笔记|SQL 与 MySQL 持久化]]、[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性|Redis 缓存、去重与队列]]
+- [[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/04-Scrapy请求流与数据管线|Scrapy 核心工作流与扩展]]、[[Notes/数据科学（Data Science）/数据处理与分析（Data Processing and Analysis）/网页数据采集/05-共享采集队列与崩溃恢复|Scrapy-Redis 分布式抓取]]
 ## 官方参考（Official References）
 - [PyMySQL 文档](https://pymysql.readthedocs.io/)
 - [redis-py 文档](https://redis.readthedocs.io/)
