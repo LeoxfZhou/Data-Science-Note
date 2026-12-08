@@ -599,3 +599,59 @@ dialog.guide[open] { display: flex; }
 .card.dim.sel .c-name { color: var(--text); font-weight: 600; }
 
 .rg-mini .mini-target{fill:#bf841d}
+
+/* Architecture shares the existing theme tokens and the detail panel. */
+.topbar > div:first-child h1 { font-size: 20px; }
+.topbar > div:first-child > span { font-size: 12px; color: var(--text-3); }
+.topbar .seg { flex-shrink: 0; }
+.actions:has(> :not([hidden])) { min-height: 34px; }
+.actions select { width: 200px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); }
+.legend-item { display: inline-flex; align-items: center; gap: 8px; }
+.legend-sample { display: inline-block; flex: none; width: 28px; height: 18px; border-radius: 4px; background: var(--surface); }
+.legend-arch { border: 1px solid var(--accent); }
+.legend-arrow { position: relative; height: 0; border-top: 2px solid var(--edge); border-radius: 0; background: none; color: var(--edge); }
+.legend-arrow::after { content: ""; position: absolute; right: -1px; top: -5px; border-left: 6px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.legend-arrow.dashed { border-top-style: dashed; }
+.legend-arrow.required { border-color: var(--req); color: var(--req); }
+.legend-arrow.recommended { border-color: var(--rec); color: var(--rec); }
+#search-results li { padding: 2px; }
+#search-results button { border-radius: 6px; }
+#search-results button:hover { background: var(--accent-soft); }
+#arch-wrap { min-width: 0; }
+.arch-lane { position: absolute; left: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); }
+.arch-lane h2 { padding: 12px 24px; font-size: 19px; color: var(--text-2); }
+.arch-edges { position: absolute; inset: 0; pointer-events: none; }
+.arch-edge { fill: none; stroke: var(--edge); stroke-width: 2; }
+.arch-edge.branch { stroke-dasharray: 7 5; }
+.arch-edge.is-muted { opacity: .25; }
+.arch-edge.is-active { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.arch-card { position: absolute; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; text-align: left; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); cursor: pointer; color: var(--text); }
+.arch-card strong { font-size: 16px; line-height: 1.4; }
+.arch-alias { color: var(--accent-ink); font-size: 12px; font-weight: 650; }
+.arch-desc { font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.arch-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.arch-tag { font-size: 10px; padding: 1px 5px; background: var(--surface-2); border-radius: 4px; }
+.arch-badge { position: absolute; top: -12px; right: 8px; padding: 2px 7px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--surface); color: var(--text-2); font-size: 11px; }
+:is(.arch-card, .legend-arch).is-muted { background: var(--surface-2); border-color: var(--line-strong); border-style: dashed; }
+.arch-card.is-muted .arch-alias { color: var(--text-3); }
+.arch-card.is-muted .arch-tag { background: var(--surface-3); }
+:is(.arch-card, .legend-arch).is-emphasis { border-width: 2px; background: var(--accent-soft); }
+:is(.arch-card, .legend-arch).is-neighbor { border: 2px solid var(--out); }
+.arch-card.is-selected { outline: 3px solid var(--accent); outline-offset: 3px; background: var(--surface); }
+.arch-card:hover { background: var(--accent-soft); }
+.arch-choice { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.arch-choice h4 { margin: 0; font-size: 15px; }
+.arch-choice h4 .chip { display: inline-block; margin-left: 8px; font-weight: 400; }
+.arch-choice p { margin: 6px 0; font-size: 13px; }
+.arch-debug { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.7 var(--font); padding: 12px; background: var(--surface-2); border-radius: 8px; }
+.arch-meta { color: var(--text-3); font-size: 12px; }
+.arch-sources { margin-top: 24px; font-size: 12px; }
+#layout[data-view="arch"] .panel h2 { margin-top: 18px; font-size: 21px; }
+#layout[data-view="arch"] .panel h4 { margin-bottom: 6px; }
+#layout[data-view="arch"] .panel a { overflow-wrap: anywhere; }
+@media(max-width:900px) {
+  .actions #btn-fit { display: block; }
+  .actions select { max-width: 190px; }
+  #layout[data-view="arch"] .panel { max-height: 62%; max-width: none; }
+}

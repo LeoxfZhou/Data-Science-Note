@@ -196,6 +196,7 @@
   const panel = $("#panel");
   const narrow = () => matchMedia("(max-width: 900px)").matches;
   const Overview = window.SkillTreeOverview;
+  const Arch = window.ArchitectureMap;
   const snapshots = [];
   function routeSets() {
     const targets = new Set(state.goal), required = new Set(planFor(state.goal));
@@ -302,7 +303,7 @@
     const p = pos(id);
     panTo(r.width / 2, r.height / 2, p.x + CW / 2, p.y + CH / 2, true);
   }
-  $("#btn-fit").addEventListener("click", () => (view === "map" ? fit() : Overview.fit()));
+  $("#btn-fit").addEventListener("click", () => (view === "arch" ? Arch.fit() : view === "map" ? fit() : Overview.fit()));
   $("#btn-zoom-in").addEventListener("click", () => pz.zoomIn());
   $("#btn-zoom-out").addEventListener("click", () => pz.zoomOut());
   // Show one lane from its top at the fit-to-width scale, and flash it so the eye lands on it.
@@ -320,6 +321,27 @@
   // #overview · #map · #map/<lane> · #skill/<id> · #skill/<id>/guide (knowledge map open)
   const layoutEl = $("#layout");
   const ovWrap = $("#ov-wrap");
+  function renderLegend(v) {
+    const items = v === "arch" ? [
+      ["legend-arch is-emphasis", "本场景重点"],
+      ["legend-arch", "常规保留"],
+      ["legend-arch is-muted", "托管 / 可跳过 / 按需扩展"],
+      ["legend-arch is-neighbor", "选中节点的上下游"],
+      ["legend-arrow", "主干请求 / 交付"],
+      ["legend-arrow dashed", "分支 / 异步 / 部署 / 遥测"],
+    ] : [
+      ["legend-arrow required", "实线：必须前置"],
+      ["legend-arrow recommended dashed", "虚线：推荐前置"],
+      ["route-target", "金色框：路线目标"],
+      ["route-required", "蓝框：必要前置"],
+      ["route-recommended", "紫虚线框：推荐前置"],
+    ];
+    $(".map-legend").replaceChildren(...items.map(([cls, label]) =>
+      el("span", {class:"legend-item", role:"listitem"},
+        el("span", {class:`legend-sample ${cls}`, "aria-hidden":"true"}), label)));
+    $(".map-legend").setAttribute("role", "list");
+    $(".map-legend").setAttribute("aria-label", v === "arch" ? "架构地图图例" : "技能地图图例");
+  }
   let view = "";
   let mapFitted = false;
   function showView(v) {
@@ -327,26 +349,53 @@
     view = v;
     layoutEl.dataset.view = v;
     ovWrap.hidden = v !== "overview";
+    $("#arch-wrap").hidden = v !== "arch";
+    $("#route-select").hidden = v === "arch";
+    $("#arch-preset-select").hidden = v !== "arch";
+    $("#btn-fit").hidden = false;
+    $(".map-legend").hidden = v === "overview";
+    $("#route-note").hidden = false;
+    renderLegend(v);
+    const route = $("#route-select").value;
+    $("#route-note").textContent = v === "arch" ? Arch.getNote() : route === "" ? "自由探索：路线只选择并连接主题，所有内容均可阅读。" : D.routes[Number(route)].note;
+    $("#search-input").placeholder = v === "arch" ? "搜索架构节点或技术栈（如 Redis、Nginx、安检门）" : "搜索主题";
+    $("#search-input").setAttribute("aria-label", v === "arch" ? "搜索架构节点或技术栈" : "搜索主题");
+    $("#search-results").hidden = true;
+    // Results contain view-specific callbacks; never retain them across tabs.
+    $("#search-results").replaceChildren();
+    $("#tab-arch").setAttribute("aria-pressed", String(v === "arch"));
     wrap.hidden = v !== "map";
     $("#tab-overview").setAttribute("aria-pressed", String(v === "overview"));
     $("#tab-map").setAttribute("aria-pressed", String(v === "map"));
     if (v === "overview") { panel.hidden = true; Overview.show(); return; }
-    if (selected) panel.hidden = false;
+    if (v === "arch") { Arch.show(); return; }
+    panel.setAttribute("aria-label", "主题详情");
+    if (selected) renderPanel(selected); else panel.hidden = true;
     if (!mapFitted) { mapFitted = true; fit(false); }
   }
 
   $("#tab-overview").onclick=()=>showView("overview");
   $("#tab-map").onclick=()=>showView("map");
+  $("#tab-arch").onclick=()=>showView("arch");
+  const archPreset=$("#arch-preset-select");
+  window.ARCHMAP.presets.forEach(p=>archPreset.append(el("option",{value:p.id},p.name)));
+  archPreset.onchange=()=>{Arch.setPreset(archPreset.value);$("#route-note").textContent=Arch.getNote();};
   const input=$("#search-input"), results=$("#search-results");
   input.addEventListener("input",()=>{
     const q=input.value.trim().toLowerCase();results.replaceChildren(); results.hidden=!q;
+    if(view === "arch") {
+      const hits=Arch.search(q);
+      for(const n of hits) results.append(el("li",{},el("button",{onclick:()=>{Arch.select(n.id);results.hidden=true;}},`${n.alias} · ${n.name}`)));
+      if(q && !hits.length) results.append(el("li",{},"没有找到"));
+      return;
+    }
     const hits=D.skills.filter(s=>[s.name,s.en,s.desc].join(" ").toLowerCase().includes(q));
     for(const s of hits.slice(0,12)) results.append(el("li",{},el("button",{onclick:()=>{navigate(s.id);results.hidden=true;}},s.name)));
     if(q && !hits.length) results.append(el("li",{},"没有找到"));
   });
   input.addEventListener("keydown",e=>{
-    if(e.key==="ArrowDown"){e.preventDefault();results.querySelector("button")?.focus();}
-    if(e.key==="Enter"){e.preventDefault();results.querySelector("button")?.click();}
+    if(e.key==="ArrowDown"){e.preventDefault();if(!results.hidden)results.querySelector("button")?.focus();}
+    if(e.key==="Enter"){e.preventDefault();if(!results.hidden)results.querySelector("button")?.click();}
     if(e.key==="Escape"){results.hidden=true;input.blur();}
   });
   results.addEventListener("keydown",e=>{
@@ -364,6 +413,6 @@
   };
   Overview.init({data:D, targetIds:()=>state.goal, planIds:()=>[...routeSets().required], recommendedIds:()=>[...routeSets().recommended],
     enterLane:(id)=>{showView("map");focusLaneInMap(id);},pickSkill:navigate});
-  window.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(e.key==="0") (view==="map"?fit():Overview.fit());if(e.key==="Escape")back();});
+  window.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(e.key==="0") (view==="arch"?Arch.fit():view==="map"?fit():Overview.fit());if(e.key==="Escape") {if(view==="arch")Arch.close();else back();}});
   layout();showView("overview");drawFocus();
 })();
