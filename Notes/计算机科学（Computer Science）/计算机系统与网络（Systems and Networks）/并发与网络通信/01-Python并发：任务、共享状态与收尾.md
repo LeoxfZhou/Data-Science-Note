@@ -139,6 +139,44 @@ GIL不是这把业务锁，不能依赖某版本恰巧没有复现竞争来证�
 
 `threading.local()`给每个线程提供独立属性，适合线程自己的上下文；不是跨线程共享结果的容器。`threading.Semaphore(n)`限制同时进入某区域的数量，不能替代保护一次读改写的互斥锁。
 
+### 3.1 计数器也可以在写回时检查
+
+上例让线程先取得独占资格再读计数，这属于**悲观并发控制 (Pessimistic Concurrency Control)**。同一个计数也可以采用**乐观并发控制 (Optimistic Concurrency Control)**：计算时允许别人修改，只在写回时验证依据。**比较并交换 (Compare-and-Swap, CAS)** 接收共享位置、期望旧值和拟写新值。比较与条件写入必须由一个原子操作完成，分开写成 Python 的判断和赋值会重新打开竞争窗口。
+
+```mermaid
+flowchart TD
+    R["A、B 都读到完成数 0，各算出 1"] --> A["A 比较 0 并写 1，成功"]
+    A --> B["B 期望 0，实际为 1，写入失败"]
+    B --> C["B 重读 1，重新算出 2"]
+    C --> D["B 比较 1 并写 2，成功"]
+```
+图 1　两份资料各完成一次。B 第一次失败没有改变计数；重试时要用新读数重新计算。
+
+如果这个位置保存的是“当前空闲的数据缓冲区”，只比值还可能遇到 **ABA 问题 (ABA Problem)**。线程记住缓冲区 A 的引用后暂停，别人取走 A、换上 B、又放回已改写内容的 A。原引用仍匹配，原先依据内容做出的判断却已过时。可把引用与版本作为一个整体比较，例如 Java 的 `AtomicStampedReference` 同时核对引用和标记。每次变更都须更新标记，并避免旧观察仍有效期间标记回绕。单纯累计完成数只关心当前数值时，未必需要追踪这段历史。
+
+例如 Java 的原子整数 (AtomicInteger) 提供 `compareAndSet(expected, update)`：当前值等于 `expected` 才写入 `update` 并返回 `true`。下面按图中次序交错两次调用，可观察到竞争失败后保留了哪一个值：
+
+```java
+// 可在 JShell 中逐行执行；用固定调用顺序重现图中的旧读数。
+var finished = new java.util.concurrent.atomic.AtomicInteger(0);
+int a = finished.get(), b = finished.get();
+System.out.println(finished.compareAndSet(a, a + 1)); // 输出: true
+System.out.println(finished.compareAndSet(b, b + 1)); // 输出: false
+System.out.println(finished.incrementAndGet());       // 输出: 2
+```
+
+最后一次原子加一直接按当前位置更新。在必须自行重算的 CAS 循环中，高争用会使许多线程不断失败重试；一次重算只应处理能安全重复的计算，把发通知等副作用留到更新成功以后。
+
+### 3.2 在 Java 服务里，先找出大家拿的是哪把锁
+
+把同一段共享计数逻辑移到 Java，`synchronized` 保护的是指定对象的**监视器 (Monitor)**。实例同步方法使用当前实例，静态同步方法使用声明类的 `Class` 对象，同步块使用括号里的对象。若每个请求都新建一个锁对象，两名工作者仍可同时修改同一计数。对同一监视器解锁后，随后取得它的线程也能看到之前受保护的写入。
+
+同一线程持锁调用另一个使用同一监视器的方法时，可重入意味着持有次数从 1 到 2；内层退出后回到 1，外层退出才释放。`synchronized` 在正常返回与异常退出时都会释放本层持有。显式可重入锁 `ReentrantLock` 还支持限时尝试和可中断等待；只有获取成功才进入受保护区域，并在 `finally` 中解锁。若很多线程只是读取一份很少更新的配置，可以改用读写锁 (Read-Write Lock)：读锁之间兼容，写锁排他。Java 的 `ReentrantReadWriteLock` 不支持持读锁直接升级为写锁，须释放读锁、取得写锁、重新检查配置。写者可先获读锁再释放写锁，完成降级。[Java 读写锁合同](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html)
+
+还要区分两种“升级”。读者申请写权限改变的是访问资格；HotSpot 所说的**锁膨胀 (Lock Inflation)** 改变的是实现。无争用时可走轻量级快速路径，需要管理竞争和等待时可转入重量级监视器。较早的 HotSpot 还用偏向锁 (Biased Locking) 降低同一线程重复进入的开销，JDK 15 起默认禁用偏向锁。业务正确性依赖同一监视器的互斥与可见性，无需假设每次都经历固定升级序列。[OpenJDK JEP 374](https://openjdk.org/jeps/374)
+
+若两名工作者分属不同进程，即便使用同名字段也各有一把锁。真正共享的对象若是数据库行，用[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/02-可靠写入：事务、幂等与结构迁移#锁住哪条索引记录，哪次读取还能继续|锁定读或条件更新]]；若是一个待重建的缓存键，见[[Notes/软件工程（Software Engineering）/数据库应用（Database Applications）/SQL与Redis存储链/03-Redis：从重复读取到缓存一致性#释放自己的锁，不等于阻止旧工作|跨实例的租约与旧写入]]。
+
 ## 4. 不让所有工作者抢数据：用队列交接任务
 
 我们可以把资料放入**队列（Queue）**，工作者每次取一份。队列负责安全交接，但还需要回答两个问题：任务何时算结束？工作者何时退出？
